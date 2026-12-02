@@ -453,11 +453,22 @@ function handleAuth_(d) {
       if (LEGACY_SHEETS.indexOf(n) < 0) { const h = sh.getRange(1, 1, 1, Math.max(1, sh.getLastColumn())).getDisplayValues()[0] || []; if (!(h.indexOf('ID') >= 0 && h.indexOf('ชื่อโครงการ') >= 0)) return; }
       out[n] = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues().map(r => r.map(v => v instanceof Date ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : v));
     });
-    return { ok: true, modified: mod, name: ss.getName(), sheets: out };
+    return { ok: true, modified: mod, name: ss.getName(), by: legacyBy_(), sheets: out };
   }
   throw new Error('ไม่รู้จักคำสั่ง');
 }
 /* ชีตระบบติดตามจัดซื้อจัดจ้างเดิม (ซิงก์โครงการ ID คณะกรรมการ ผู้ควบคุมงาน เข้าแอป) */
+/* ผู้แก้ไขชีตเดิมล่าสุด (ระดับไฟล์ จาก Drive API) — ครั้งแรกต้องกด Run ฟังก์ชัน authLegacyBy ในหน้าแก้โค้ด 1 ครั้งเพื่ออนุญาตสิทธิ์ */
+function legacyBy_() {
+  try {
+    const r = UrlFetchApp.fetch('https://www.googleapis.com/drive/v3/files/' + LEGACY_SHEET_ID + '?fields=lastModifyingUser(displayName,emailAddress),modifiedTime&supportsAllDrives=true',
+      { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return '';
+    const u = (JSON.parse(r.getContentText()).lastModifyingUser) || {};
+    return String(u.displayName || u.emailAddress || '');
+  } catch (e) { return ''; }
+}
+function authLegacyBy() { DriveApp.getFileById(LEGACY_SHEET_ID); Logger.log('ผู้แก้ไขชีตเดิมล่าสุด: ' + (legacyBy_() || '(อ่านไม่ได้)')); }
 const LEGACY_SHEET_ID = '1HHXkVyUYeQXlM4ZvDzQbxcD1WExjIIIqbh_vnurM0Gc';
 const LEGACY_SHEETS = ['รายชื่อกรรมการ', 'ข้อมูลและผลงาน', 'มาตรฐาน'];
 /* ไฟล์แนบของโครงการ: เก็บใน Drive โฟลเดอร์ DOC_FOLDER เปิดได้เฉพาะผ่านแอปที่เข้าสู่ระบบแล้ว */
