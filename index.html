@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">238</span> · <span id="appDate">8 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">239</span> · <span id="appDate">8 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='238',APP_DATE='8 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='239',APP_DATE='8 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3425,6 +3425,7 @@ function rOrders(){const el=$('#v-orders');if(needProject(el))return;const p=P()
     ${people.length?'':'<div class="s12 muted" style="font-size:13px">ยังไม่มีรายชื่อบุคลากรให้เลือก · เลือก “พิมพ์ชื่อใหม่” ได้ หรือนำเข้าไฟล์ระบบติดตามเดิม</div>'}
    </div></div>
    ${card('tor',1)}${card('price',2)}${card('result',3)}${card('inspect',4)}
+   <div class="card"><div class="card-h"><h2>รายชื่อคณะกรรมการ (Excel)</h2><div class="row" style="gap:8px;margin:0"><button class="btn sm" data-cmxl="one" type="button">⬇ โครงการนี้</button><button class="btn sm pri" data-cmxl="all" type="button">⬇ ทุกโครงการ (${(S.projects||[]).length})</button></div></div><div class="card-b muted" style="font-size:13.5px">ชื่อโครงการ · รหัสงาน · คณะกรรมการ (TOR / ราคากลาง / พิจารณาผล / ตรวจรับและผู้ควบคุมงาน) · เลขที่คำสั่ง · ลงวันที่ · ชื่อ-สกุล · ตำแหน่ง · ตำแหน่งในคณะกรรมการ — แผ่นที่ 2 สรุปรายบุคคลว่าอยู่คณะไหนบ้าง</div></div>
    <div class="card"><div class="card-h"><h2>ข้อความในคำสั่ง</h2><button class="btn sm" id="oTplEdit" type="button">✎ แก้ไขข้อความคำสั่ง</button></div><div class="card-b muted" style="font-size:13.5px">ข้อความในคำสั่งทั้ง 4 ชุดแก้ได้ที่ปุ่มนี้ · แก้ครั้งเดียวใช้กับทุกโครงการและทุกเครื่อง${S.settings.ordTpl&&Object.keys(S.settings.ordTpl).length?' · <b>มีการแก้ไขจากต้นฉบับแล้ว</b>':''}</div></div></div>`;
   const R=()=>{touch(p);rOrders()};
   if($('#oSigner'))$('#oSigner').onchange=e=>{O.signer=+e.target.value;touch(p);const y=window.scrollY;rOrders();window.scrollTo(0,y)};
@@ -3440,6 +3441,7 @@ function rOrders(){const el=$('#v-orders');if(needProject(el))return;const p=P()
   $$('[data-oinsp]',el).forEach(r=>r.onchange=()=>{O.inspector=+r.dataset.oinsp;const mi=O.inspect.members[O.inspector];inspLogApp(p,mi&&mi.name?'มอบหมายออกตรวจ: '+mi.name:'');touch(p)});
   $$('[data-oprint]',el).forEach(b=>b.onclick=()=>{reportSel=b.dataset.oprint;go('report')});
   $('#oTplEdit').onclick=ordTplDialog;
+  $$('[data-cmxl]',el).forEach(b=>b.onclick=()=>committeeXlsx(b.dataset.cmxl==='all'?(S.projects||[]):[p],b.dataset.cmxl==='all'));
   const pa=$('#oPullAssign');if(pa)pa.onclick=()=>{if(O.inspect.members.some(m=>m.name)&&!confirm('แทนที่รายชื่อคณะกรรมการตรวจรับ/ผู้ควบคุมงานที่มีอยู่ ด้วยรายชื่อจากตารางผู้รับผิดชอบเดิม?'))return;O.inspect.members=inspFromAssign(p);O.inspector=-1;R()};
   if(!el._ig){el._ig=1;['mousedown','click','focusin','keydown'].forEach(t=>el.addEventListener(t,inspGuard,true))}
   $('#oLoad').onclick=inspLoadDialog;if($('#oPeople',el))$('#oPeople',el).onclick=()=>peopleDialog(p);$$('#oLgSync,#oLgSync2',el).forEach(ls=>ls.onclick=async()=>{ls.disabled=true;await legacySync(true);rOrders()});
@@ -4293,6 +4295,24 @@ async function papersToXlsx(html,title){const X=await loadExcelJS();const wb=new
       walk(pp)});
     const buf=await wb.xlsx.writeBuffer();return new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
   finally{host.remove()}}
+/* ส่งออกรายชื่อคณะกรรมการทุกคณะเป็น Excel (โครงการเดียว/ทุกโครงการ) */
+async function committeeXlsx(list,all){try{toast('กำลังสร้างไฟล์ Excel…');const X=await loadExcelJS();const wb=new X.Workbook();
+  const FONT={name:'TH SarabunIT๙',size:16};const thin={style:'thin'};const box={top:thin,left:thin,bottom:thin,right:thin};
+  const KS=['tor','price','result','inspect'];const rows=[];
+  list.forEach(p=>{const O=ordersOf(p);KS.forEach(k=>{const c=(k==='result'?O.result:O[k])||{};const L=ordMembers(p,k).filter(m=>m&&String(m.name||'').trim());
+    L.forEach((m,i)=>rows.push({proj:p.name||'',code:ordCode(p),kind:ORD_KINDS[k].t,no:'ที่ '+ordNo(c),noRaw:ordNum(c),date:c.date?D(c.date):'',i:i+1,name:fName(m.name).replace(/\s+/g,' '),pos:m.position||'',role:m.role||''}))})});
+  if(!rows.length)return toast('ยังไม่มีรายชื่อคณะกรรมการ');
+  const sheet=(name,head,widths,data)=>{const ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:1}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+    ws.columns=widths.map(w=>({width:w}));const h=ws.addRow(head);h.eachCell(c=>{c.font=Object.assign({},FONT,{bold:true});c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=box;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF3E3E6'}}});
+    data.forEach(v=>{const r=ws.addRow(v);r.eachCell({includeEmpty:true},(c,i)=>{c.font=FONT;c.border=box;c.alignment={vertical:'top',wrapText:true,horizontal:(i===1||i===7&&head.length>7)?'center':'left'}})});
+    ws.autoFilter={from:{row:1,column:1},to:{row:1,column:head.length}};return ws};
+  sheet('รายชื่อคณะกรรมการ',['ลำดับ','ชื่อโครงการ','รหัสงาน','คณะกรรมการ','เลขที่คำสั่ง','ลงวันที่','ลำดับในคณะ','ชื่อ-สกุล','ตำแหน่ง','ตำแหน่งในคณะกรรมการ'],[7,55,12,34,30,18,9,28,40,20],
+    rows.map((r,i)=>[i+1,r.proj,r.code,r.kind,r.no,r.date,r.i,r.name,r.pos,r.role]));
+  const per=new Map();rows.forEach(r=>{const k=r.name;if(!per.has(k))per.set(k,{name:r.name,pos:r.pos,n:0,list:[]});const x=per.get(k);x.n++;x.list.push(`${r.role} · ${r.kind.replace(/^คณะกรรมการ/,'')} · ${r.proj}`)});
+  sheet('สรุปรายบุคคล',['ลำดับ','ชื่อ-สกุล','ตำแหน่ง','จำนวน','คณะกรรมการ / โครงการ'],[7,28,40,9,110],[...per.values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name,'th')).map((x,i)=>[i+1,x.name,x.pos,x.n,x.list.join('\n')]));
+  const buf=await wb.xlsx.writeBuffer();const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`รายชื่อคณะกรรมการ_${!all?String(list[0].name||'โครงการ').slice(0,40).replace(/[\\/:*?"<>|]/g,'-'):'ทุกโครงการ'}.xlsx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(`ส่งออก ${rows.length} รายชื่อแล้ว`)}
+  catch(e){toast(e.message||'สร้างไฟล์ Excel ไม่ได้')}}
 async function downloadXlsx(p,key,label){const ANX={attach:'attach',boqform:'boqform',annex3_con:'con'};
   try{toast('กำลังสร้างไฟล์ Excel…');if(ANX[key])return await anxXlsx(p,ANX[key]);
     const html=$('#printArea').innerHTML;const blob=await papersToXlsx(html,label||'เอกสาร');const name=`${label||'เอกสาร'}_${String(p.inviteNo||p.projectNo||'').replace(/[\\/:*?"<>|]/g,'-')}.xlsx`;
