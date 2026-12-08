@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">236</span> · <span id="appDate">8 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">237</span> · <span id="appDate">8 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='236',APP_DATE='8 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='237',APP_DATE='8 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3876,6 +3876,8 @@ function bxPage(p,no,title,body,o={}){const F=letterFont();body=bxNB(body);title
 const BX_NB=['จัดซื้อจัดจ้าง','ภาครัฐ','เจ้าหน้าที่','ดาวน์โหลด','แผ่นป้าย','รายละเอียด','ผู้รับจ้าง','ผู้ว่าจ้าง','กรมทางหลวง','แขวงทางหลวงกระบี่','ผู้ยื่นข้อเสนอ','ผู้เสนอราคา','ห้างหุ้นส่วน','บริษัทจำกัด','บริษัทมหาชนจำกัด','หุ้นส่วนผู้จัดการ','กรรมการผู้จัดการ','ผู้ถือหุ้นรายใหญ่','อิเล็กทรอนิกส์','ประกวดราคา','งานก่อสร้าง','หมายเลขโทรศัพท์','โทรศัพท์','ทะเบียน','จดทะเบียน','วงเงินสินเชื่อ','ผู้ประกอบการ','นิติบุคคล','บุคคลธรรมดา','ภาษีอากร','ประชาชน','ความชำรุดบกพร่อง','เทอร์โมพลาสติก','แอสฟัลต์คอนกรีต','โรงงาน','ผังเมือง','กรมโยธาธิการ','สัญญา','ลายลักษณ์อักษร','ครุภัณฑ์','ภายในประเทศ','ต่างประเทศ','จำนวนเงิน','ธนาคาร','เส้นทาง','ระยะเวลา','วิศวกรที่ปรึกษา','ส่วนราชการ','ผู้ควบคุมงาน','ชุมชนเมือง','จราจร','ผลประโยชน์','ประทุษร้าย','ทรัพย์สิน','ได้เปรียบ','ข้อเท็จจริง','คู่สัญญาฝ่ายผู้รับจ้าง'].sort((a,b)=>b.length-a.length);
 const BX_NB_RE=new RegExp('('+BX_NB.join('|')+')','g');
 function bxNB(h){return String(h).replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(BX_NB_RE,'<span class="nw">$1</span>')+'<').replace(/^([^<]+)/,(m,t)=>t.replace(BX_NB_RE,'<span class="nw">$1</span>'))}
+/* ช่องลงชื่อ: วงเล็บชื่ออยู่กึ่งกลางใต้เส้นจุด */
+function sigLine(role,name,mt){const td='border:none;padding:0;background:none';return `<table style="margin:${mt||'12mm'} 0 0 auto;border-collapse:collapse;border:none;width:auto"><tr><td style="${td};white-space:nowrap">ลงชื่อ</td><td style="${td};text-align:center;white-space:nowrap">...........................................</td><td style="${td};white-space:nowrap">${role}</td></tr><tr><td style="${td}"></td><td style="${td};text-align:center;white-space:nowrap;padding-top:2mm">(${name?esc(name):'...........................................'})</td><td style="${td}"></td></tr></table>`}
 const bxP=t=>`<p class="bxp">${t}</p>`,bxPL=t=>`<p class="bxp" style="text-align:left">${t}</p>`,bxL=(t,ind=1)=>`<div class="bxl" style="padding-left:${ind*12}mm">${t}</div>`;
 /* --- ๑.๖ บทนิยาม --- */
 function repBxDef(p){const no=bidNoOf(p,/^บทนิยาม/,'๑.๖');
@@ -3895,7 +3897,7 @@ function bxPlanTable(steel){const rows=steel?[['๑','เหล็กเส้�
    ${rows.map(r=>`<tr><td class="c">${r[0]}</td><td>${r[1]}</td><td class="c">${r[2]}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}
    <tr><td class="c">รวม</td><td></td><td></td><td></td><td></td><td class="c">xxx</td><td class="c">xxx</td><td class="c">xxx</td></tr>
    <tr><td class="c">อัตรา<br>(ร้อยละ)</td><td></td><td></td><td></td><td></td><td class="c">๑๐๐</td><td class="c">๗๐</td><td class="c">๓๐</td></tr></tbody></table>`}
-function repBxLocal(p){const no=bidNoOf(p,/แผนการใช้พัสดุที่ผลิตภายในประเทศ/,'๑.๙');const sig='<div style="margin:12mm 0 0 35%;text-align:center;white-space:nowrap">ลงชื่อ...........................................(คู่สัญญาฝ่ายผู้รับจ้าง)<br>(...........................................)</div>';
+function repBxLocal(p){const no=bidNoOf(p,/แผนการใช้พัสดุที่ผลิตภายในประเทศ/,'๑.๙');const sig=sigLine('(คู่สัญญาฝ่ายผู้รับจ้าง)');
   const pg=(steel)=>bxPage(p,no,`ตารางการจัดทำแผนการใช้${steel?'เหล็ก':'พัสดุ'}ที่ผลิตภายในประเทศ<br><span style="font-weight:400">โครงการ ${esc(p.name||'.............................................................')}</span>`,
     `<div style="margin-top:6mm">รายการพัสดุหรือครุภัณฑ์ที่ใช้ในโครงการ<br>แผนการใช้${steel?'เหล็ก':'พัสดุ'}ที่ผลิตภายในประเทศ${steel?'<br>ปริมาณเหล็กทั้งโครงการ .............. (ตัน)':''}</div>${bxPlanTable(steel)}${sig}`);
   return thDig(pg(false)+pg(true))}
@@ -3978,7 +3980,7 @@ function repBxGreen(p){const no=bidNoOf(p,/เป็นมิตรกับส�
     `<div style="margin-top:3mm">ชื่อโครงการ ${esc(p.name||'.........................................................................')}</div>`,
     '<div>รายการพัสดุที่เป็นมิตรกับสิ่งแวดล้อมตามบัญชีรายชื่อสินค้าและบริการที่เป็นมิตรกับสิ่งแวดล้อมของกรมควบคุมมลพิษ ที่ใช้ในโครงการ</div>',
     greenTable(p),
-    '<div style="margin:10mm 0 0 38%;text-align:center;white-space:nowrap">ลงชื่อ...........................................ประธานกรรมการตรวจรับพัสดุ<br>(...........................................)</div>'].join(''),{ref:'bid'}))}
+    sigLine('(คู่สัญญาฝ่ายผู้รับจ้าง)','','10mm')].join(''),{ref:'bid'}))}
 BX_DOCS.push(['bx_green','พัสดุที่เป็นมิตรกับสิ่งแวดล้อม (ว 831)',repBxGreen,p=>greenOn(p)]);
 /* ตารางรายงานผลการใช้พัสดุที่เป็นมิตรกับสิ่งแวดล้อม (ว 831 ข้อ 6.2) — คณะกรรมการตรวจรับพัสดุเสนอหัวหน้าหน่วยงานเพื่อทราบในแต่ละงวด */
 function greenTable(p){const L=greenItems(p);const rows=[...L,'','',''].slice(0,Math.max(L.length+2,5));
@@ -3992,7 +3994,7 @@ function repGreenRep(p){const F=letterFont();const ch=(ordersOf(p).inspect.membe
    <p style="text-indent:0;text-align:left">สัญญาเลขที่ ${esc((typeof conOf==='function'&&conOf(p).no)||'....................')} &emsp; งวดที่ .......... &emsp; ผู้รับจ้าง ${esc(p.winner||'..............................................')}</p>
    <p style="text-indent:0;text-align:left">รายการพัสดุที่เป็นมิตรกับสิ่งแวดล้อมตามบัญชีรายชื่อสินค้าและบริการที่เป็นมิตรกับสิ่งแวดล้อมของกรมควบคุมมลพิษ ที่ใช้ในโครงการ</p>
    ${greenTable(p)}
-   <div style="margin:14mm 0 0 38%;text-align:center;white-space:nowrap">ลงชื่อ...........................................ประธานกรรมการตรวจรับพัสดุ<br>(${ch.name?esc(fName(ch.name)):'...........................................'})</div>
+   ${sigLine('ประธานกรรมการตรวจรับพัสดุ','','14mm')}
    <p style="margin-top:8mm;font-size:.85em;text-indent:0;text-align:left">หมายเหตุ: เสนอหัวหน้าหน่วยงานของรัฐเพื่อทราบในแต่ละงวด แล้วให้เจ้าหน้าที่นำข้อมูลไปบันทึกในระบบ e-GP ตามคู่มือการจัดซื้อจัดจ้างพัสดุที่เป็นมิตรกับสิ่งแวดล้อม (หนังสือ ว 831 ลว. 22 ต.ค. 2569 ข้อ 6)</p></div>`)}
 function repBxAll(p){const ok=BX_DOCS.filter(d=>d[3](p)&&d[0]!=='bx_lstd'&&d[0]!=='bx_green');return ok.map(d=>d[2](p)).join('')+(dmgOn(p)?repDamage(p):'')+(lstdOn(p)?repBxLstd(p):'')+(greenOn(p)?repBxGreen(p):'')}
 
