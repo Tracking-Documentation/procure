@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">234</span> · <span id="appDate">8 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">235</span> · <span id="appDate">8 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='234',APP_DATE='8 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='235',APP_DATE='8 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3585,7 +3585,7 @@ function repTor(p,doc){let bondDone=false;const T=window.TOR_TPL;const F=letterF
   const vals=torVals(p),C=torConds(p);const out=[];const stack=[];let skip=0,empties=0;
   const mk=(cls,style,inner)=>`<p class="${cls}"${style?` style="${style}"`:''}>${inner||'&nbsp;'}</p>`;
   const para=(txt,lead,extra)=>{const ind=torIndent(txt,lead);return ind.startsWith('ti:')?`text-indent:${ind.slice(3)};${extra||''}`:(extra||'')};
-  let gPend=null,gDone=false;
+  let gPend=null,gDone=false,gNo='';
   for(const o of T[doc]){
     if(gPend){gPend.forEach(t=>out.push(`<p class="tp" style="${para(t,true)}">${torLabel(torEsc(t))}</p>`));gPend=null}
     if(o.k==='if'){const c=C[o.t.replace(/^IF_/,'')];stack.push(c!==false);if(c===false)skip++;continue}
@@ -3615,8 +3615,8 @@ function repTor(p,doc){let bondDone=false;const T=window.TOR_TPL;const F=letterF
     if(doc==='bid'&&!gDone&&greenOn(p)&&/^\s*๒\.\s+คุณสมบัติของผู้ยื่นข้อเสนอ/.test(plain)){gDone=true;
       const seg=out.join('').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ');const a=seg.search(/๑\.\s*เอกสารแนบท้ายเอกสารประกวดราคา/);let mx=0,m;const re=/๑\.([๐-๙]+)\s/g;const sg=seg.slice(a<0?0:a);
       while((m=re.exec(sg)))mx=Math.max(mx,+m[1].replace(/[๐-๙]/g,d=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(d)));
-      const t=`๑.${toTH(String(mx+1))}  ${GREEN_TITLE}`;out.push(`<p class="tp" style="${para(t,true)}">${torLabel(torEsc(t))}</p>`)}
-    if(greenOn(p)&&((doc==='tor'&&/^\s*๔\.๒\s+คู่สัญญาต้องใช้พัสดุ/.test(plain))||(doc==='bid'&&/^\s*๔\.๑๐\s+คู่สัญญาต้องจัดทำแผนการทำงาน/.test(plain))))gPend=greenParas(p,doc==='tor'?'๔.๓':'๔.๑๑',doc==='bid');
+      gNo=`๑.${toTH(String(mx+1))}`;const t=`${gNo}  ${GREEN_TITLE}`;out.push(`<p class="tp" style="${para(t,true)}">${torLabel(torEsc(t))}</p>`)}
+    if(greenOn(p)&&((doc==='tor'&&/^\s*๔\.๒\s+คู่สัญญาต้องใช้พัสดุ/.test(plain))||(doc==='bid'&&/^\s*๔\.๑๐\s+คู่สัญญาต้องจัดทำแผนการทำงาน/.test(plain))))gPend=greenParas(p,doc==='tor'?'๔.๓':'๔.๑๑',doc==='bid'?(gNo||'๑.....'):'');
     /* อัตราร้อยละของช่าง (แม่แบบบางฉบับเขียนตายตัว ๑๐) */
     if(/ไม่ต่ำกว่าร้อยละ/.test(plain)&&/ของแต่ละสาขาช่าง/.test(plain))R.forEach(x=>{x[0]=x[0].replace(/^๑๐$/,torCraftPct(p))});
     if(o.bg&&String(torOf(p).background||'').trim()){out.push(mk('tp','text-indent:25mm'+(o.b?';margin-top:'+(o.b/20)+'pt':''),torEsc(torOf(p).background.trim())));empties=0;continue}
@@ -3784,7 +3784,7 @@ const GREEN_RE={cement:/CEMENT|CONCRETE|MORTAR|GROUT|SHOTCRETE|PRECAST|BOX\s*CUL
 function greenItems(p){const T=torOf(p);return [...(T.greenCement!==false?['ปูนซีเมนต์และผลิตภัณฑ์ปูนซีเมนต์']:[]),...(T.greenPaint!==false?['สี']:[]),...String(T.greenOther||'').split('\n').map(x=>x.trim()).filter(Boolean)]}
 const greenOn=p=>!!torOf(p).green&&greenItems(p).length>0;
 function greenMatch(p){const L=torItems(p);return {cement:L.filter(i=>GREEN_RE.cement.test(i.name||'')),paint:L.filter(i=>GREEN_RE.paint.test(i.name||''))}}
-function greenParas(p,no,bid){const L=greenItems(p);const ref=bid?` รายละเอียดตามเอกสารแนบท้ายเอกสารประกวดราคา ข้อ ${bidNoOf(p,/เป็นมิตรกับสิ่งแวดล้อม/,'๑.....')}`:'';
+function greenParas(p,no,refNo){const L=greenItems(p);const ref=refNo?` รายละเอียดตามเอกสารแนบท้ายเอกสารประกวดราคา ข้อ ${refNo}`:'';
   return [`\t${no} คู่สัญญาต้องใช้พัสดุที่เป็นมิตรกับสิ่งแวดล้อมตามบัญชีรายชื่อสินค้าและบริการที่เป็นมิตรกับสิ่งแวดล้อมของกรมควบคุมมลพิษ สำหรับรายการพัสดุประเภทวัสดุหรือครุภัณฑ์ที่ต้องใช้ในงานก่อสร้าง ดังนี้`,
     ...L.map((t,i)=>`\t\t(${toTH(String(i+1))}) ${t}`),
     `\t\tทั้งนี้ พัสดุดังกล่าวต้องมีรายชื่ออยู่ในบัญชีรายชื่อสินค้าและบริการที่เป็นมิตรกับสิ่งแวดล้อมของกรมควบคุมมลพิษ (https://gp.pcd.go.th) และต้องไม่หมดอายุในขณะยื่นข้อเสนอ${ref}`]}
