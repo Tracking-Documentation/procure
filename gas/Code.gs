@@ -198,19 +198,19 @@ function resetAdminPassword() {
 const OTP_MIN = 10, DEVICE_DAYS = 30;
 function maskMail_(m) { m = String(m || ''); const [a, b] = m.split('@'); return b ? a.slice(0, 2) + '***@' + b : '***'; }
 function otpHash_(code, salt) { return b64_(Utilities.computeHmacSha256Signature(String(code) + '|' + salt, secret_())); }
-function otpSend_(to, code, why) {
+function otpSend_(to, code, why, subj) {
   const html = '<div style="font-family:Tahoma,sans-serif;font-size:15px;line-height:1.7"><p>' + why + '</p><p style="font-size:30px;font-weight:700;letter-spacing:6px;margin:12px 0">' + code + '</p>' +
     '<p>รหัสนี้ใช้ได้ ' + OTP_MIN + ' นาที และใช้ได้ครั้งเดียว · ห้ามบอกรหัสนี้กับผู้อื่น เจ้าหน้าที่จะไม่ขอรหัสนี้จากคุณ</p>' +
     '<p style="color:#a00">ถ้าคุณไม่ได้เป็นคนเข้าสู่ระบบ ให้เปลี่ยนรหัสผ่านทันทีและแจ้งผู้ดูแลระบบ</p></div>';
-  MailApp.sendEmail({ to: to, subject: 'รหัสยืนยันเข้าสู่ระบบ: ' + code, htmlBody: html, name: 'ระบบติดตามงานจ้างก่อสร้าง' });
+  MailApp.sendEmail({ to: to, subject: (subj || 'รหัสยืนยันเข้าสู่ระบบ') + ': ' + code, htmlBody: html, name: 'ระบบติดตามงานจ้างก่อสร้าง' });
 }
-function otpNew_(key, extra, to, why) {
+function otpNew_(key, extra, to, why, subj) {
   const c = CacheService.getScriptCache();
   if (c.get(key + ':sent')) throw new Error('เพิ่งส่งรหัสไปแล้ว กรุณารอสักครู่แล้วลองใหม่');
   const code = String(Math.floor(100000 + Math.random() * 900000)), salt = Utilities.getUuid();
   const rec = Object.assign({ cid: (extra && extra.cid) || Utilities.getUuid().slice(0, 12), h: otpHash_(code, salt), s: salt, n: 0 }, extra || {});
   c.put(key, JSON.stringify(rec), OTP_MIN * 60); c.put(key + ':sent', '1', 45);
-  otpSend_(to, code, why);
+  otpSend_(to, code, why, subj);
   return rec;
 }
 function otpCheck_(key, cid, code) {
@@ -333,6 +333,22 @@ function handleAuth_(d) {
   /* ยืนยันรหัสผ่านซ้ำระหว่างใช้งาน (เช่น ปลดล็อกขั้นตอนที่บันทึกแล้ว) ไม่ต้องใช้รหัส 2 ชั้นอีก */
   if (a === 'auth.recheck') {
     if (hashPw_(d.password, me.salt) !== me.hash) { audit_(me.username, 'recheck', 'รหัสผ่านไม่ถูกต้อง', false); Utilities.sleep(800); throw new Error('รหัสผ่านไม่ถูกต้อง'); }
+    return { ok: true, token: makeToken_(me), user: pubUser_(me), days: SESSION_DAYS };
+  }
+  /* ติดตั้งแอปบนเครื่องใหม่: ตรวจรหัสผ่าน แล้วส่งรหัสติดตั้งไปอีเมลของผู้ดูแลระบบ (บัญชี admin ที่ใช้งานอยู่และมีอีเมล) */
+  if (a === 'install.start') {
+    if (hashPw_(d.password, me.salt) !== me.hash) { audit_(me.username, 'install', 'ขอติดตั้งแอป · รหัสผ่านไม่ถูกต้อง', false); Utilities.sleep(800); throw new Error('รหัสผ่านไม่ถูกต้อง'); }
+    const ad = users_().filter(function (u) { return u.role === 'admin' && u.active === 'Y' && /@/.test(String(u.email || '')); });
+    if (!ad.length) throw new Error('ยังไม่มีอีเมลของผู้ดูแลระบบสำหรับส่งรหัสติดตั้ง (จัดการผู้ใช้ → ใส่อีเมลของบัญชีผู้ดูแลระบบ)');
+    const dev = String(d.device || '').replace(/[<>]/g, '').slice(0, 160);
+    const rec = otpNew_('inst:' + normUser_(me.username), {}, ad.map(function (u) { return u.email; }).join(','),
+      'มีคำขอติดตั้งแอปบนเครื่องใหม่ โดยบัญชี <b>' + me.username + '</b> (' + String(me.name || '').replace(/[<>]/g, '') + ')' + (dev ? '<br>อุปกรณ์: ' + dev : '') + '<br>ถ้าอนุมัติ ให้แจ้งรหัสนี้กับผู้ขอเพื่อใช้ติดตั้ง', 'รหัสติดตั้งแอประบบติดตามงานจ้างก่อสร้าง');
+    audit_(me.username, 'install', 'ขอรหัสติดตั้งแอป · ส่งไปอีเมลผู้ดูแลระบบ');
+    return { ok: true, challenge: rec.cid, to: ad.map(function (u) { return maskMail_(u.email); }).join(', ') };
+  }
+  if (a === 'install.confirm') {
+    otpCheck_('inst:' + normUser_(me.username), d.challenge, d.code);
+    audit_(me.username, 'install', 'ติดตั้งแอปบนเครื่องใหม่ (ยืนยันรหัสติดตั้งแล้ว)');
     return { ok: true, token: makeToken_(me), user: pubUser_(me), days: SESSION_DAYS };
   }
   /* เปิดยืนยัน 2 ชั้นด้วยตัวเอง: ส่งรหัสทดสอบไปอีเมลก่อน เพื่อยืนยันว่าอีเมลถูกต้อง (กันล็อกตัวเองออก) */

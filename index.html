@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">245</span> · <span id="appDate">11 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">246</span> · <span id="appDate">11 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='245',APP_DATE='11 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='246',APP_DATE='11 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -2596,7 +2596,7 @@ function rManual(){const el=$('#v-manual');const H=(id,t)=>`<h2 id="man-${id}" c
  <li><b>ออกทุกเครื่อง</b> — บังคับออกจากระบบทุกอุปกรณ์ทันที · <b>ลบ</b> — ลบบัญชีถาวร</li>
  <li><b>ยืนยัน 2 ชั้น</b> — เปิดให้บัญชีนั้นต้องใส่รหัสจากอีเมลเมื่อเข้าจากเครื่องใหม่ (บัญชีผู้ดูแลที่ยังไม่เปิดจะมี ⚠)</li></ul>
  <p><b>7.3 การติดตั้งแอป</b></p>
- <ul class="man-ol"><li>กดปุ่ม <b>ติดตั้ง</b> → ต้องเข้าสู่ระบบก่อน แล้ว<b>ใส่รหัสผ่านของบัญชีอีกครั้ง</b> จึงติดตั้งได้ (กรอกผิดนับรวมการล็อกบัญชี)</li>
+ <ul class="man-ol"><li>กดปุ่ม <b>ติดตั้ง</b> → เข้าสู่ระบบ → <b>ใส่รหัสผ่านของบัญชีอีกครั้ง</b> → ระบบส่ง<b>รหัสติดตั้ง 6 หลัก</b>ไปที่อีเมลของบัญชีผู้ดูแลระบบ (ใช้ได้ 10 นาที) → ผู้ดูแลระบบแจ้งรหัสให้ผู้ขอ → กรอกรหัสแล้วจึงติดตั้งได้ · ทุกคำขอบันทึกไว้ในบันทึกการเข้าใช้งาน (ติดตั้งแอป)</li>
  <li>เครื่องที่ติดตั้งไว้แล้วใช้ได้ตามเดิม · ติดตั้งแล้วยังต้องเข้าสู่ระบบตามปกติ</li></ul>
  <p><b>7.4 ระบบป้องกันที่มีอยู่</b></p>
  <ul class="man-ol"><li>รหัสผ่านอย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข</li>
@@ -2772,10 +2772,20 @@ function lockGuard(e){if(!isLocked())return;const t=e.target.closest&&e.target.c
 setInterval(lockUI,20000);
 /* ================= install / offline ================= */
 /* ติดตั้งแอป (โหมดเซิร์ฟเวอร์): ยืนยันรหัสผ่านบัญชีที่เข้าระบบอยู่ก่อน */
-function instRecheck(cb){const u=me()||{};const m=modal('ยืนยันตัวตนก่อนติดตั้งแอป',`<p style="margin:0 0 8px">กรอกรหัสผ่านของบัญชี <b>${esc(u.username||'')}</b> เพื่อติดตั้งแอปบนเครื่องนี้</p><input class="i" type="password" id="inPw" autocomplete="current-password" style="width:100%"><div id="inErr" class="gate-err"></div>`,`<button class="btn" data-mc type="button">ยกเลิก</button><button class="btn pri" data-mo type="button">ยืนยันและติดตั้ง</button>`);
-  const q=s=>m.root.querySelector(s),i=q('#inPw');setTimeout(()=>i.focus(),50);
-  const go_=async()=>{q('#inErr').textContent='กำลังตรวจสอบ…';try{const j=await srvCall({action:'auth.recheck',password:i.value});saveAuth(j);m.close();cb()}catch(e){q('#inErr').textContent=e.message;i.select()}};
-  q('[data-mc]').onclick=m.close;q('[data-mo]').onclick=go_;i.onkeydown=e=>{if(e.key==='Enter')go_()}}
+/* ติดตั้งแอปบนเครื่องใหม่: (1) รหัสผ่านของบัญชี → (2) รหัสติดตั้งที่ส่งไปอีเมลผู้ดูแลระบบ */
+function instRecheck(cb){const u=me()||{};const m=modal('ยืนยันตัวตนก่อนติดตั้งแอป',`<div id="inS1"><p style="margin:0 0 8px">กรอกรหัสผ่านของบัญชี <b>${esc(u.username||'')}</b> เพื่อขอติดตั้งแอปบนเครื่องนี้ ระบบจะส่ง<b>รหัสติดตั้ง</b>ไปที่อีเมลของผู้ดูแลระบบ</p><input class="i" type="password" id="inPw" autocomplete="current-password" style="width:100%"></div>
+   <div id="inS2" hidden><p style="margin:0 0 8px">ส่งรหัสติดตั้งไปที่อีเมลผู้ดูแลระบบ <b id="inTo"></b> แล้ว · ขอรหัส 6 หลักจากผู้ดูแลระบบ (ใช้ได้ 10 นาที)</p><input class="i" id="inCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="รหัส 6 หลัก" style="width:100%;font-size:22px;letter-spacing:6px;text-align:center"></div><div id="inErr" class="gate-err"></div>`,
+   `<button class="btn" data-mc type="button">ยกเลิก</button><button class="btn pri" data-mo type="button">ขอรหัสติดตั้ง</button>`);
+  const q=s=>m.root.querySelector(s),i=q('#inPw'),btn=q('[data-mo]');let ch=null;setTimeout(()=>i.focus(),50);
+  const dev=()=>{try{const ua=navigator.userAgent;return (/(Windows|Mac OS X|Android|iPhone|iPad|Linux)[^;)]*/.exec(ua)||[''])[0]+' · '+((/(Edg|Chrome|Firefox|Safari)\/[\d.]+/.exec(ua)||[''])[0])}catch(e){return ''}};
+  const go_=async()=>{const er=q('#inErr');btn.disabled=true;try{
+      if(!ch){er.textContent='กำลังตรวจสอบและส่งรหัส…';let j;
+        try{j=await srvCall({action:'install.start',password:i.value,device:dev()})}
+        catch(e){if(/ไม่รู้จักคำสั่ง/.test(e.message||'')){/* เซิร์ฟเวอร์ยังไม่อัปเดต: ใช้การยืนยันรหัสผ่านอย่างเดียวไปก่อน */const k=await srvCall({action:'auth.recheck',password:i.value});saveAuth(k);m.close();toast('ติดตั้งด้วยการยืนยันรหัสผ่าน · อัปเดต Code.gs เพื่อเปิดใช้รหัสติดตั้งทางอีเมล');return cb()}throw e}
+        ch=j.challenge;q('#inS1').hidden=true;q('#inS2').hidden=false;q('#inTo').textContent=j.to||'';btn.textContent='ยืนยันและติดตั้ง';er.textContent='';setTimeout(()=>q('#inCode').focus(),50)}
+      else{er.textContent='กำลังตรวจสอบ…';const j=await srvCall({action:'install.confirm',challenge:ch,code:q('#inCode').value});saveAuth(j);m.close();cb()}}
+    catch(e){er.textContent=e.message;(ch?q('#inCode'):i).select()}finally{btn.disabled=false}};
+  q('[data-mc]').onclick=m.close;btn.onclick=go_;i.onkeydown=e=>{if(e.key==='Enter')go_()};q('#inCode').onkeydown=e=>{if(e.key==='Enter')go_()}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
 window.addEventListener('appinstalled',()=>{$('#btnInstall').hidden=true;toast('ติดตั้งแอปแล้ว')});
 if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)$('#btnInstall').hidden=true;
@@ -3006,7 +3016,7 @@ function trashDialog(){const m=modal('โครงการที่ถูกล
 /* นโยบายรหัสผ่าน (ตรงกับเซิร์ฟเวอร์): อย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข ไม่ซ้ำชื่อผู้ใช้ */
 function pwBad(p,u){p=String(p||'');if(p.length<8||!/[A-Za-zก-๙]/.test(p)||!/[0-9]/.test(p))return 'รหัสผ่านต้องยาวอย่างน้อย 8 ตัว และมีทั้งตัวอักษรและตัวเลข';if(u&&p.trim().toLowerCase()===String(u).trim().toLowerCase())return 'รหัสผ่านต้องไม่เหมือนชื่อผู้ใช้';if(/^(12345678|password1|qwerty12)/i.test(p))return 'รหัสผ่านเดาง่ายเกินไป';return ''}
 function auditDialog(){const m=modal('บันทึกการเข้าใช้งานระบบ','<p class="muted">กำลังโหลด…</p>','<button class="btn" data-mc type="button">ปิด</button>');m.root.querySelector('[data-mc]').onclick=m.close;m.root.querySelector('.modal').style.maxWidth='900px';
-  const EV={login:'เข้าสู่ระบบ',changePw:'เปลี่ยนรหัสผ่าน','users.save':'แก้ไขผู้ใช้','users.delete':'ลบผู้ใช้','users.revoke':'บังคับออกจากระบบ','data.restore':'กู้คืนโครงการ'};
+  const EV={install:'ติดตั้งแอป',login:'เข้าสู่ระบบ',changePw:'เปลี่ยนรหัสผ่าน','users.save':'แก้ไขผู้ใช้','users.delete':'ลบผู้ใช้','users.revoke':'บังคับออกจากระบบ','data.restore':'กู้คืนโครงการ'};
   srvCall({action:'audit.list'}).then(j=>{const L=j.items||[];const bad=L.filter(x=>!x.ok&&x.event==='login');const box=m.root.querySelector('.muted');
     box.outerHTML=`<p class="muted" style="margin-top:0">300 รายการล่าสุด · เข้าสู่ระบบไม่สำเร็จ ${bad.length} ครั้ง${bad.length>=10?' — <b style="color:var(--bad)">มีการพยายามเข้าระบบผิดจำนวนมาก ควรตรวจสอบ</b>':''}</p><div style="max-height:60vh;overflow:auto"><table class="t"><thead><tr><th>เวลา</th><th>ผู้ใช้</th><th>เหตุการณ์</th><th>รายละเอียด</th></tr></thead><tbody>${L.map(x=>`<tr${x.ok?'':' style="color:var(--bad)"'}><td style="white-space:nowrap">${esc(String(x.time).replace('T',' ').slice(0,16))}</td><td>${esc(x.user)}</td><td>${esc(EV[x.event]||x.event)}</td><td>${x.ok?'':'✕ '}${esc(x.detail)}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">ยังไม่มีบันทึก</td></tr>'}</tbody></table></div>`}).catch(e=>{const b=m.root.querySelector('.muted');if(b)b.textContent=e.message})}
 function usersDialog(list){
