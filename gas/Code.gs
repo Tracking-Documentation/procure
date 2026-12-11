@@ -531,8 +531,8 @@ function doGet(e) {
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents || '{}');
-    if (/^(auth|users|data|files|legacy|audit)\./.test(d.action || '')) {
-      const write = !/^(auth\.login|auth\.me|auth\.verify|auth\.resend|auth\.recheck|auth\.mfaStart|users\.list|data\.pull|files\.get|files\.upload|legacy\.pull|audit\.list)$/.test(d.action);
+    if (/^(auth|users|data|files|legacy|audit|install)\./.test(d.action || '')) {
+      const write = !/^(auth\.login|auth\.me|auth\.verify|auth\.resend|auth\.recheck|auth\.mfaStart|users\.list|data\.pull|files\.get|files\.upload|legacy\.pull|audit\.list|install\.start|install\.confirm)$/.test(d.action);
       const lk = write ? LockService.getScriptLock() : null; if (lk) lk.waitLock(25000);
       try { return json_(handleAuth_(d)); }
       catch (err) { return json_({ ok: false, error: String(err.message || err), relogin: !!err.relogin }); }
