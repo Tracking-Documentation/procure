@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">248</span> · <span id="appDate">11 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">249</span> · <span id="appDate">11 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='248',APP_DATE='11 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='249',APP_DATE='11 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -2793,14 +2793,29 @@ function instRecheck(cb,forced){const u=me()||{};const m=modal('ยืนยั�
     catch(e){er.textContent=e.message;(ch?q('#inCode'):i).select()}finally{btn.disabled=false}};
   q('[data-mc]').onclick=forced?()=>{m.close();logout()}:m.close;btn.onclick=go_;i.onkeydown=e=>{if(e.key==='Enter')go_()};q('#inCode').onkeydown=e=>{if(e.key==='Enter')go_()}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
-window.addEventListener('appinstalled',()=>{$('#btnInstall').hidden=true;toast('ติดตั้งแอปแล้ว')});
+window.addEventListener('appinstalled',()=>{try{localStorage.setItem(LS+'.appInstalled','1')}catch(e){}$('#btnInstall').hidden=true;toast('ติดตั้งแอปแล้ว · เปิดได้จากไอคอน “งานจ้างก่อสร้าง”')});
 if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)$('#btnInstall').hidden=true;
-$('#btnInstall').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;return}
-  modal('ติดตั้งแอป',`<div class="grid" style="font-size:14.5px">
-   <div><b>Chrome / Edge บนคอมพิวเตอร์:</b> กดไอคอน ⊕ “ติดตั้ง” ท้ายช่องที่อยู่เว็บ หรือเมนู ⋮ → “บันทึกและแชร์” → “ติดตั้งหน้าเว็บนี้เป็นแอป”</div>
-   <div><b>Android (Chrome):</b> เมนู ⋮ → “เพิ่มลงในหน้าจอหลัก” / “ติดตั้งแอป”</div>
-   <div><b>iPhone / iPad (Safari):</b> ปุ่มแชร์ → “เพิ่มไปยังหน้าจอโฮม”</div>
-   <div class="note warn">ถ้าไม่มีเมนูติดตั้ง แสดงว่ากำลังเปิดในหน้าตัวอย่าง ให้เปิดจากเว็บไซต์ที่อัปโหลดแพ็กเกจแอปไว้ (เช่น Netlify หรือ GitHub Pages) แล้วติดตั้งจากที่นั่น</div></div>`,'')};
+/* ติดตั้งแอปแบบง่าย: รอหน้าต่างติดตั้งของเบราว์เซอร์สักครู่ · ถ้าติดตั้งแล้วบอกวิธีเปิด · ถ้าไม่มีหน้าต่างให้ ขึ้นวิธีตามเบราว์เซอร์ที่ใช้อยู่ */
+const INSTALLEDK=LS+'.appInstalled';
+async function appInstalled(){try{if(localStorage.getItem(INSTALLEDK))return true}catch(e){}try{if(navigator.getInstalledRelatedApps){const L=await navigator.getInstalledRelatedApps();if(L&&L.length)return true}}catch(e){}return false}
+function browserName(){const u=navigator.userAgent;return /Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':/Firefox\//.test(u)?'Firefox':''}
+$('#btnInstall').onclick=async()=>{
+  if(!deferredPrompt){toast('กำลังเตรียมติดตั้ง…');for(let i=0;i<15&&!deferredPrompt;i++)await new Promise(r=>setTimeout(r,200))}
+  if(deferredPrompt){deferredPrompt.prompt();try{const c=await deferredPrompt.userChoice;if(c&&c.outcome==='accepted'){try{localStorage.setItem(INSTALLEDK,'1')}catch(e){}}}catch(e){}deferredPrompt=null;return}
+  const inst=await appInstalled(),b=browserName(),mob=/Android|iPhone|iPad/.test(navigator.userAgent),win=/Windows/.test(navigator.userAgent),mac=/Mac OS X/.test(navigator.userAgent)&&!mob;
+  const big=(n,t)=>`<div style="display:flex;gap:10px;align-items:flex-start;margin:8px 0"><span style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--tab-on,#7a1f2b);color:#fff;display:grid;place-items:center;font-weight:700">${n}</span><div style="padding-top:3px">${t}</div></div>`;
+  const openTip=win?'กดปุ่ม <b>⊞ Windows</b> บนแป้นพิมพ์ แล้วพิมพ์ <b>งานจ้างก่อสร้าง</b> → กด Enter':mac?'เปิด <b>Launchpad</b> หรือกด <b>⌘ + Space</b> แล้วพิมพ์ <b>งานจ้างก่อสร้าง</b>':'แตะไอคอน <b>งานจ้างก่อสร้าง</b> บนหน้าจอหลัก';
+  let steps;
+  if(b==='Safari'&&mob)steps=big(1,'แตะปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่างจอ')+big(2,'เลื่อนหา <b>“เพิ่มไปยังหน้าจอโฮม”</b>')+big(3,'แตะ <b>เพิ่ม</b>');
+  else if(mob)steps=big(1,'แตะเมนู <b>⋮</b> มุมขวาบน')+big(2,'แตะ <b>“ติดตั้งแอป”</b> หรือ <b>“เพิ่มลงในหน้าจอหลัก”</b>')+big(3,'แตะ <b>ติดตั้ง</b>');
+  else if(b==='Edge')steps=big(1,'คลิกปุ่ม <b>…</b> (จุด 3 จุด) มุมขวาบนของ Edge')+big(2,'เลือก <b>แอป</b> → <b>ติดตั้งไซต์นี้เป็นแอป</b>')+big(3,'กด <b>ติดตั้ง</b>');
+  else if(b==='Chrome')steps=big(1,'คลิกปุ่ม <b>⋮</b> (จุด 3 จุด) มุมขวาบนของ Chrome')+big(2,'เลือก <b>บันทึกและแชร์</b> → <b>ติดตั้ง “งานจ้างก่อสร้าง”…</b> <span class="muted">(บางเวอร์ชันอยู่ที่ “แคสต์ บันทึก และแชร์”)</span>')+big(3,'กด <b>ติดตั้ง</b>');
+  else steps='<p>เบราว์เซอร์นี้ติดตั้งแอปไม่ได้ · ให้เปิดลิงก์ระบบด้วย <b>Google Chrome</b> หรือ <b>Microsoft Edge</b> แล้วกดปุ่ม “ติดตั้งแอป” อีกครั้ง</p>';
+  const m=modal('ติดตั้งแอป',`<div style="font-size:15px">
+   ${inst?`<div class="note" style="background:#eaf6ea;border:1px solid #b9dfb9;border-radius:8px;padding:10px 12px;margin:0 0 10px">✅ <b>เครื่องนี้ติดตั้งแอปแล้ว</b> — ไม่ต้องติดตั้งซ้ำ<br>วิธีเปิดแอป: ${openTip}</div>`:''}
+   <div style="font-weight:700;margin-bottom:2px">${inst?'ถ้าต้องการติดตั้งใหม่':'ติดตั้งด้วยมือ 3 ขั้น'} ${b?`<span class="muted" style="font-weight:400">(${b})</span>`:''}</div>${steps}
+   ${inst?'':`<div class="muted" style="font-size:13px;margin-top:10px">ถ้าไม่เจอเมนูติดตั้ง อาจเป็นเพราะเครื่องนี้ติดตั้งไว้แล้ว — ลองเปิดแอป: ${openTip}</div>`}</div>`,
+   '<button class="btn pri" data-mc type="button">เข้าใจแล้ว</button>');m.root.querySelector('[data-mc]').onclick=m.close};
 const setNet=()=>syncChip();
 addEventListener('online',setNet);addEventListener('offline',setNet);setNet();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){

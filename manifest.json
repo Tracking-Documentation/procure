@@ -31,5 +31,11 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://tracking-documentation.github.io/procure/manifest.json"
+    }
   ]
 }
