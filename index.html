@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">244</span> · <span id="appDate">9 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">245</span> · <span id="appDate">11 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='244',APP_DATE='9 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='245',APP_DATE='11 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3029,7 +3029,20 @@ function usersDialog(list){
     run({action:'users.save',username:q('#nuU').value,name:q('#nuN').value,role:q('#nuR').value,password:p,active:true},'เพิ่มผู้ใช้แล้ว · แจ้งชื่อผู้ใช้และรหัสผ่านให้เจ้าของบัญชี')};
   m.root.querySelectorAll('[data-ua]').forEach(b=>b.onclick=()=>{const row=b.closest('.urow'),u=row.dataset.u,v=k=>row.querySelector(`[data-k="${k}"]`);
     if(b.dataset.ua==='save')run({action:'users.save',username:u,name:v('name').value,role:v('role').value,active:v('active').checked,email:v('email').value,mfa:v('mfa').checked},'บันทึกแล้ว');
-    if(b.dataset.ua==='pw'){const p=prompt('รหัสผ่านใหม่ของ '+u+' (อย่างน้อย 8 ตัว มีตัวอักษรและตัวเลข)');if(p===null)return;{const pb=pwBad(p,u);if(pb)return err(pb)}run({action:'users.save',username:u,name:v('name').value,role:v('role').value,active:v('active').checked,password:p},'ตั้งรหัสใหม่แล้ว')}
+    if(b.dataset.ua==='pw'){/* ใช้หน้าต่างของระบบแทน prompt() — บางเบราว์เซอร์/แอปที่ติดตั้งบล็อก prompt ทำให้กดแล้วไม่เกิดอะไร */
+      const nm=v('name').value,rl=v('role').value,ac=v('active').checked;
+      const pm=modal('ตั้งรหัสผ่านใหม่ · '+u,`<label class="f"><span>รหัสผ่านใหม่ (อย่างน้อย 8 ตัว มีทั้งตัวอักษรและตัวเลข)</span><input class="i" type="password" id="rpP1" autocomplete="new-password"></label>
+        <label class="f" style="margin-top:8px"><span>ยืนยันรหัสผ่านใหม่</span><input class="i" type="password" id="rpP2" autocomplete="new-password"></label>
+        <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13.5px"><input type="checkbox" id="rpShow"> แสดงรหัสผ่าน</label>
+        <div class="muted" style="font-size:13px;margin-top:8px">ตั้งแล้ว ระบบจะปลดล็อกบัญชีที่ถูกล็อกจากการกรอกผิดให้ด้วย และเครื่องที่เข้าระบบด้วยบัญชีนี้อยู่จะถูกออกจากระบบ</div><div class="gate-err" id="rpErr"></div>`,
+        `<button class="btn" data-mc type="button">ยกเลิก</button><button class="btn pri" data-mo type="button">ตั้งรหัสใหม่</button>`);
+      const q=x=>pm.root.querySelector(x);setTimeout(()=>q('#rpP1').focus(),50);q('[data-mc]').onclick=pm.close;
+      q('#rpShow').onchange=e=>{q('#rpP1').type=q('#rpP2').type=e.target.checked?'text':'password'};
+      const go=()=>{const p=q('#rpP1').value;const pb=pwBad(p,u);if(pb)return q('#rpErr').textContent=pb;if(p!==q('#rpP2').value)return q('#rpErr').textContent='รหัสผ่านทั้งสองช่องไม่ตรงกัน';
+        q('#rpErr').textContent='กำลังบันทึก…';q('[data-mo]').disabled=true;
+        srvCall({action:'users.save',username:u,name:nm,role:rl,active:ac,password:p}).then(j=>{pm.close();usersDialog(j.users);toast('ตั้งรหัสใหม่ของ '+u+' แล้ว · แจ้งรหัสให้เจ้าของบัญชี')})
+          .catch(e=>{q('#rpErr').textContent=e.message||'ตั้งรหัสไม่สำเร็จ';q('[data-mo]').disabled=false})};
+      q('[data-mo]').onclick=go;q('#rpP2').onkeydown=e=>{if(e.key==='Enter')go()}}
     if(b.dataset.ua==='revoke'&&confirm('บังคับให้บัญชี '+u+' ออกจากระบบทุกเครื่องทันที?'))run({action:'users.revoke',username:u},'ออกจากระบบทุกเครื่องของ '+u+' แล้ว');
     if(b.dataset.ua==='del'&&confirm('ลบผู้ใช้ '+u+' ?'))run({action:'users.delete',username:u},'ลบแล้ว')})}
 

@@ -371,7 +371,7 @@ function handleAuth_(d) {
     u.name = d.name || username; u.role = d.role; u.active = d.active === false ? '' : 'Y';
     if (d.email !== undefined) { const em = String(d.email || '').trim(); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) throw new Error('อีเมลไม่ถูกต้อง'); u.email = em; }
     if (d.mfa !== undefined) { if (d.mfa && !u.email) throw new Error('ต้องใส่อีเมลก่อนเปิดยืนยันตัวตน 2 ชั้น'); u.mfa = d.mfa ? 'Y' : ''; }
-    if (d.password) setPw_(u, d.password); else if (wasActive === 'Y' && u.active !== 'Y') u.ver = String((+u.ver || 0) + 1);
+    if (d.password) { setPw_(u, d.password); CacheService.getScriptCache().remove('fail:' + normUser_(username)); } else if (wasActive === 'Y' && u.active !== 'Y') u.ver = String((+u.ver || 0) + 1);
     write_('users', u); audit_(me.username, 'users.save', u.username + ' · สิทธิ์ ' + u.role + (u.active === 'Y' ? '' : ' · ปิดบัญชี') + (d.password ? ' · ตั้งรหัสใหม่' : ''));
     return { ok: true, users: users_().map(pubUser_) };
   }
