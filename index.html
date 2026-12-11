@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">246</span> · <span id="appDate">11 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">247</span> · <span id="appDate">11 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='246',APP_DATE='11 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='247',APP_DATE='11 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -2773,19 +2773,25 @@ setInterval(lockUI,20000);
 /* ================= install / offline ================= */
 /* ติดตั้งแอป (โหมดเซิร์ฟเวอร์): ยืนยันรหัสผ่านบัญชีที่เข้าระบบอยู่ก่อน */
 /* ติดตั้งแอปบนเครื่องใหม่: (1) รหัสผ่านของบัญชี → (2) รหัสติดตั้งที่ส่งไปอีเมลผู้ดูแลระบบ */
-function instRecheck(cb){const u=me()||{};const m=modal('ยืนยันตัวตนก่อนติดตั้งแอป',`<div id="inS1"><p style="margin:0 0 8px">กรอกรหัสผ่านของบัญชี <b>${esc(u.username||'')}</b> เพื่อขอติดตั้งแอปบนเครื่องนี้ ระบบจะส่ง<b>รหัสติดตั้ง</b>ไปที่อีเมลของผู้ดูแลระบบ</p><input class="i" type="password" id="inPw" autocomplete="current-password" style="width:100%"></div>
+/* ติดตั้งแล้วบนเครื่องนี้ต้องได้รับรหัสติดตั้ง — กันกรณีติดตั้งจากเมนู/แถบที่อยู่ของเบราว์เซอร์โดยไม่ผ่านปุ่มติดตั้ง */
+const INSTK=LS+'.instOk';const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+function instApproved(){try{return localStorage.getItem(INSTK)===String((me()||{}).username||'')}catch(e){return false}}
+function instMark(){try{localStorage.setItem(INSTK,String((me()||{}).username||''))}catch(e){}}
+function instRecheck(cb,forced){const u=me()||{};const m=modal('ยืนยันตัวตนก่อนติดตั้งแอป',`<div id="inS1"><p style="margin:0 0 8px">กรอกรหัสผ่านของบัญชี <b>${esc(u.username||'')}</b> เพื่อขอติดตั้งแอปบนเครื่องนี้ ระบบจะส่ง<b>รหัสติดตั้ง</b>ไปที่อีเมลของผู้ดูแลระบบ</p><input class="i" type="password" id="inPw" autocomplete="current-password" style="width:100%"></div>
    <div id="inS2" hidden><p style="margin:0 0 8px">ส่งรหัสติดตั้งไปที่อีเมลผู้ดูแลระบบ <b id="inTo"></b> แล้ว · ขอรหัส 6 หลักจากผู้ดูแลระบบ (ใช้ได้ 10 นาที)</p><input class="i" id="inCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="รหัส 6 หลัก" style="width:100%;font-size:22px;letter-spacing:6px;text-align:center"></div><div id="inErr" class="gate-err"></div>`,
-   `<button class="btn" data-mc type="button">ยกเลิก</button><button class="btn pri" data-mo type="button">ขอรหัสติดตั้ง</button>`);
+   `<button class="btn" data-mc type="button">${forced?'ออกจากระบบ':'ยกเลิก'}</button><button class="btn pri" data-mo type="button">ขอรหัสติดตั้ง</button>`);
+  if(forced){const x=m.root.querySelector('[data-mclose]');if(x)x.remove();const bg=m.root.querySelector('.modal-bg');if(bg){const nb=bg.cloneNode(true);bg.replaceWith(nb);nb.style.backdropFilter='blur(6px)';nb.style.background='rgba(40,0,10,.55)'}}
+  if(forced){const h=m.root.querySelector('#inS1 p');if(h)h.insertAdjacentHTML('beforebegin','<div class="note warn" style="margin:0 0 8px;font-size:13.5px">แอปนี้ถูกติดตั้งบนเครื่องนี้โดยยังไม่ได้รับรหัสติดตั้ง · ต้องยืนยันรหัสติดตั้งจากผู้ดูแลระบบก่อนใช้งาน</div>')}
   const q=s=>m.root.querySelector(s),i=q('#inPw'),btn=q('[data-mo]');let ch=null;setTimeout(()=>i.focus(),50);
   const dev=()=>{try{const ua=navigator.userAgent;return (/(Windows|Mac OS X|Android|iPhone|iPad|Linux)[^;)]*/.exec(ua)||[''])[0]+' · '+((/(Edg|Chrome|Firefox|Safari)\/[\d.]+/.exec(ua)||[''])[0])}catch(e){return ''}};
   const go_=async()=>{const er=q('#inErr');btn.disabled=true;try{
       if(!ch){er.textContent='กำลังตรวจสอบและส่งรหัส…';let j;
         try{j=await srvCall({action:'install.start',password:i.value,device:dev()})}
-        catch(e){if(/ไม่รู้จักคำสั่ง/.test(e.message||'')){/* เซิร์ฟเวอร์ยังไม่อัปเดต: ใช้การยืนยันรหัสผ่านอย่างเดียวไปก่อน */const k=await srvCall({action:'auth.recheck',password:i.value});saveAuth(k);m.close();toast('ติดตั้งด้วยการยืนยันรหัสผ่าน · อัปเดต Code.gs เพื่อเปิดใช้รหัสติดตั้งทางอีเมล');return cb()}throw e}
+        catch(e){if(/ไม่รู้จักคำสั่ง/.test(e.message||'')){/* เซิร์ฟเวอร์ยังไม่อัปเดต: ใช้การยืนยันรหัสผ่านอย่างเดียวไปก่อน */const k=await srvCall({action:'auth.recheck',password:i.value});saveAuth(k);instMark();m.close();toast('ติดตั้งด้วยการยืนยันรหัสผ่าน · อัปเดต Code.gs เพื่อเปิดใช้รหัสติดตั้งทางอีเมล');return cb()}throw e}
         ch=j.challenge;q('#inS1').hidden=true;q('#inS2').hidden=false;q('#inTo').textContent=j.to||'';btn.textContent='ยืนยันและติดตั้ง';er.textContent='';setTimeout(()=>q('#inCode').focus(),50)}
-      else{er.textContent='กำลังตรวจสอบ…';const j=await srvCall({action:'install.confirm',challenge:ch,code:q('#inCode').value});saveAuth(j);m.close();cb()}}
+      else{er.textContent='กำลังตรวจสอบ…';const j=await srvCall({action:'install.confirm',challenge:ch,code:q('#inCode').value});saveAuth(j);instMark();m.close();cb()}}
     catch(e){er.textContent=e.message;(ch?q('#inCode'):i).select()}finally{btn.disabled=false}};
-  q('[data-mc]').onclick=m.close;btn.onclick=go_;i.onkeydown=e=>{if(e.key==='Enter')go_()};q('#inCode').onkeydown=e=>{if(e.key==='Enter')go_()}}
+  q('[data-mc]').onclick=forced?()=>{m.close();logout()}:m.close;btn.onclick=go_;i.onkeydown=e=>{if(e.key==='Enter')go_()};q('#inCode').onkeydown=e=>{if(e.key==='Enter')go_()}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
 window.addEventListener('appinstalled',()=>{$('#btnInstall').hidden=true;toast('ติดตั้งแอปแล้ว')});
 if(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)$('#btnInstall').hidden=true;
@@ -2944,7 +2950,7 @@ function showGate(msg){if(!central())return;let g=$('#gate');document.body.class
       const prev=me()?.username;const j=await loginFlow(g.querySelector('#gUser').value,g.querySelector('#gPw').value);saveAuth(j);
       g.remove();document.body.classList.remove('gated');lockUI();toast('ยินดีต้อนรับ '+(j.user.name||j.user.username));afterLogin(prev&&prev!==j.user.username)}
     catch(x){err(x.message);b.disabled=false}}}
-function afterLogin(){if(applyExec()){try{go('cal')}catch(e){}}if(me()&&(me().role==='viewer'||me().role==='exec')){S.projects=[];cur=null;putSyncMeta({since:0,revs:{},hash:{},adopted:true,last:''});try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render();return syncNow()}
+function afterLogin(){if(central()&&isStandalone()&&!instApproved()){return instRecheck(()=>afterLogin(),true)}if(applyExec()){try{go('cal')}catch(e){}}if(me()&&(me().role==='viewer'||me().role==='exec')){S.projects=[];cur=null;putSyncMeta({since:0,revs:{},hash:{},adopted:true,last:''});try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render();return syncNow()}
   const sm=syncMeta();const isSample=p=>/\(ตัวอย่าง\)\s*$/.test(p.name||'');
   if(!sm.adopted&&S.projects.some(p=>!sm.revs[p.id]&&isSample(p))){S.projects=S.projects.filter(p=>sm.revs[p.id]||!isSample(p));if(!S.projects.find(p=>p.id===cur))cur=S.projects[0]?.id||null}
   const locals=S.projects.filter(p=>!sm.revs[p.id]);
