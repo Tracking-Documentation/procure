@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">250</span> · <span id="appDate">15 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">251</span> · <span id="appDate">15 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='250',APP_DATE='15 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='251',APP_DATE='15 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -2304,11 +2304,12 @@ function legalGroup(){const box=$('#v-legal .legal');if(!box||box.dataset.g)retu
     d.innerHTML=`<summary><span class="lg-c">${esc(LG_CAT[ci][0])}${x.cu?' · เพิ่มเอง':''}</span><span class="lg-t">${esc(i===0?'การปรับลดราคาในแบบแสดงรายการ ปริมาณงาน และราคา (หนังสือ ว 651) — '+t:t)}</span>${ref?`<span class="lg-r">${esc(ref.textContent.trim().slice(0,150))}${ref.textContent.trim().length>150?'…':''}</span>`:''}</summary><div class="lg-b"></div>`;
     const b=d.querySelector('.lg-b');x.body.forEach(n=>b.appendChild(n));x.h.replaceWith(d)});
   const idx=document.createElement('div');idx.className='lg-idx';idx.innerHTML=`<div class="row" style="gap:8px;margin-bottom:12px"><input class="i" id="lgQ" placeholder="ค้นหาในข้อกฎหมาย เช่น ผลงาน, หลักประกัน, ข้อ 26" style="flex:1;min-width:200px"><button class="btn sm" id="lgAll" type="button">เปิดทั้งหมด</button><button class="btn sm" id="lgNone" type="button">ปิดทั้งหมด</button>${canEdit()?'<button class="btn sm pri" id="lgAdd" type="button">+ เพิ่มระเบียบ</button>':''}</div>
-   <div class="lg-cats">${LG_CAT.map((c,ci)=>{const L=secs.filter(x=>x.ci===ci);return L.length?`<div class="lg-cat" style="--gc:${c[1]}"><b>${esc(c[0])}</b>${L.map(x=>`<button type="button" data-lgo="${x.id}">${x.cu?'📌 ':''}${esc(x.t)}</button>`).join('')}</div>`:''}).join('')}</div>`;
+   <div class="lg-cats">${LG_CAT.map((c,ci)=>{const L=secs.filter(x=>x.ci===ci);return `<div class="lg-cat" style="--gc:${c[1]}"><b>${esc(c[0])}</b>${L.map(x=>`<button type="button" data-lgo="${x.id}">${x.cu?'📌 ':''}${esc(x.t)}</button>`).join('')}${canEdit()?`<button type="button" data-lgaddc="${ci}" style="color:var(--gc);font-weight:600;opacity:.85">+ เพิ่มระเบียบในหมวดนี้</button>`:''}</div>`}).join('')}</div>`;
   {const ds=secs.map(x=>$('#'+x.id,box)||box.querySelector('#'+x.id));const anchor=ds[0];const ord=secs.map((x,i)=>[x.ci,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(z=>ds[z[1]]);const host=anchor.parentNode;const mk=document.createComment('lg');host.insertBefore(mk,anchor);ord.forEach(d=>host.insertBefore(d,mk));mk.remove()}
   box.prepend(idx);const op=id=>{const d=$('#'+id);if(!d)return;d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'})};
   idx.querySelectorAll('[data-lgo]').forEach(b=>b.onclick=()=>op(b.dataset.lgo));$('#lgAll').onclick=()=>$$('#v-legal details.lg').forEach(d=>d.open=true);$('#lgNone').onclick=()=>$$('#v-legal details.lg').forEach(d=>d.open=false);
   if($('#lgAdd'))$('#lgAdd').onclick=()=>legalEdit();
+  idx.querySelectorAll('[data-lgaddc]').forEach(b=>b.onclick=()=>legalEdit(null,b.dataset.lgaddc));
   box.querySelectorAll('[data-lgedit]').forEach(b=>b.onclick=e=>{e.preventDefault();legalEdit(b.dataset.lgedit)});
   box.querySelectorAll('[data-lgdel]').forEach(b=>b.onclick=e=>{e.preventDefault();const r=(S.settings.customRegs||[]).find(x=>x.id===b.dataset.lgdel);if(!r)return;confirmBox('ลบระเบียบ “'+r.title+'” ?','ลบ',()=>{S.settings.customRegs=(S.settings.customRegs||[]).filter(x=>x.id!==r.id);save();rLegal();toast('ลบแล้ว')})});
   $('#lgQ').oninput=e=>{const v=e.target.value.trim().toLowerCase();$$('#v-legal details.lg').forEach(d=>{const ok=!v||d.textContent.toLowerCase().includes(v);d.hidden=!ok;if(v&&ok)d.open=true})}}
@@ -2320,7 +2321,7 @@ function legalCustomHtml(){const L=(S.settings&&S.settings.customRegs)||[];const
   <div>${para(r.body)}</div>
   ${r.sys?`<p><b>ในระบบนี้:</b> ${esc(r.sys)}</p>`:''}
   <p class="muted" style="font-size:12.5px">📌 เพิ่มเองโดย ${esc(r.by||'-')}${r.at?' · '+esc(new Date(r.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})):''}${ed?` · <a href="#" data-lgedit="${esc(r.id)}">แก้ไข</a> · <a href="#" data-lgdel="${esc(r.id)}" style="color:var(--danger)">ลบ</a>`:''}</p>`).join('\n')}
-function legalEdit(id){const L=(S.settings.customRegs=S.settings.customRegs||[]);const r=L.find(x=>x.id===id)||{cat:0};
+function legalEdit(id,cat){const L=(S.settings.customRegs=S.settings.customRegs||[]);const r=L.find(x=>x.id===id)||{cat:+cat||0};
   const m=modal(id?'แก้ไขระเบียบ':'เพิ่มระเบียบ',`<div class="grid g12" style="gap:10px">
    <label class="f s12"><span>หมวด</span><select class="i" id="lgC">${LG_CAT.map((c,i)=>`<option value="${i}" ${+r.cat===i?'selected':''}>${esc(c[0])}</option>`).join('')}</select></label>
    <label class="f s12"><span>ชื่อเรื่อง *</span><input class="i" id="lgT" value="${esc(r.title||'')}" placeholder="เช่น หลักเกณฑ์การจ่ายเงินค่าจ้างงวดสุดท้าย"></label>
