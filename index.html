@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">252</span> · <span id="appDate">15 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">253</span> · <span id="appDate">15 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='252',APP_DATE='15 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='253',APP_DATE='15 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -4437,6 +4437,53 @@ function cmApplyDialog(src){const KS=['tor','price','result','inspect'];const cn
       if(ch){np++;touch(t)}});
     save();m.close();toast(`ใช้รายชื่อกับ ${np} โครงการแล้ว${sk?` · ข้าม ${sk} รายการที่บันทึกขั้นตอนแล้ว`:''}`)}}
 /* ส่งออกรายชื่อคณะกรรมการทุกคณะเป็น Excel (โครงการเดียว/ทุกโครงการ) */
+/* ---------- รายงานรายขั้นตอน (Excel) — 1 โครงการ = 1 แถว เหมือนรายชื่อคณะกรรมการ ---------- */
+const xD=v=>v?D(v):'',xN=v=>{const n=num(v);return n?n:''},xS=v=>String(v==null?'':v).replace(/\s+/g,' ').trim();
+const xNo=(no,dt)=>[xS(no)?'ที่ '+xS(no):'',dt?'ลงวันที่ '+D(dt):''].filter(Boolean).join('\n');
+const xCm=L=>(L||[]).filter(m=>m&&xS(m.name)).map((m,i)=>`${i+1}. ${fName(m.name).replace(/\s+/g,' ')} · ${m.position||'-'} · ${m.role||''}`).join('\n');
+const xMid=p=>{try{return totals(p).sumM/100}catch(e){return 0}};
+const xCp=p=>{try{p.rounds=p.rounds||[];return contractPrice(p)}catch(e){return null}};
+const RES_TH={accept:'ยินดีตามที่ขอ',pending:'รอตอบ',reject:'ไม่ยินดี',counter:'เสนอราคาใหม่'};
+const STEP_XL={
+ prep:[['เลขที่หนังสืออนุมัติ / ลงวันที่',30,p=>xNo(prepOf(p).approveNo,prepOf(p).approveDate)],['ผู้มีอำนาจ',22,p=>prepOf(p).authority],['แผนจัดซื้อจัดจ้าง',14,p=>prepOf(p).plan?'มี':'-'],['ร่าง TOR / ประกาศ',14,p=>prepOf(p).draft?'มี':'-'],
+   ['ไฟล์แนบ',40,p=>[...(prepOf(p).approveFiles||[]),...(prepOf(p).planFiles||[]),...(prepOf(p).xlsFiles||[])].map(x=>x&&x.name).filter(Boolean).join('\n')]],
+ req:[['เลขที่ / ลงวันที่ (พ.๑-๐๑)',28,p=>xNo(reqOf(p).no,reqOf(p).date)],['เรื่อง',40,p=>reqOf(p).subject||reqOf(p).title],['วิธีจัดจ้าง',26,p=>reqOf(p).hireMethod],['ผู้มีอำนาจ',14,p=>reqOf(p).authority],
+   ['ระยะเวลาดำเนินการ (วัน)',14,p=>xN(reqOf(p).days||p.workDays)],['ระยะเวลาเผยแพร่ประกาศ (วันทำการ)',16,p=>{const R=reqOf(p);return annDaysOf(p,R)+(xS(R.annDays)&&xS(R.annReason)?'\n('+xS(R.annReason)+')':'')}],
+   ['ผู้ขอ',32,p=>[reqOf(p).reqName,reqOf(p).reqPos].filter(Boolean).join('\n')],['ผู้ควบคุมงบประมาณ',32,p=>[reqOf(p).ctlName,reqOf(p).ctlPos].filter(Boolean).join('\n')],['ผู้อนุมัติ',32,p=>[reqOf(p).aprName,reqOf(p).aprPos].filter(Boolean).join('\n')]],
+ edit:[['ประเภทงาน',18,p=>p.type],['ช่วง กม.',22,p=>p.km],['ราคากลาง (บาท)',18,p=>xN(xMid(p))],['จำนวนรายการ BOQ',12,p=>(p.items||[]).length||''],['ระยะเวลา (วัน)',12,p=>xN(p.workDays)],['เลขที่ประกาศเชิญชวน / ลงวันที่',30,p=>xNo(p.inviteNo,p.inviteDate)]],
+ bid:[['จำนวนผู้เสนอ',10,p=>(p.bidders||[]).length||''],['ผู้เสนอราคา (ลำดับ · ชื่อ · เลขผู้เสียภาษี · ราคา · ผล)',80,p=>{try{return bidRank(p).map(b=>`${b.rank}. ${xS(b.name)} · ${xS(b.taxId)||'-'} · ${num(b.price)?fmt(num(b.price)):'-'}${b.qualified===false?' · ไม่ผ่าน':''}`).join('\n')}catch(e){return ''}}],
+   ['ผู้ชนะ',34,p=>{const w=bidWinner(p);return w?w.name:''}],['ราคาผู้ชนะ (บาท)',18,p=>{const w=bidWinner(p);return w?xN(w.price):''}],['ต่ำกว่าราคากลาง',12,p=>{const w=bidWinner(p),m=xMid(p);return w&&m&&num(w.price)?fmt((m-num(w.price))/m*100)+'%':''}]],
+ eval:[['คำสั่งคณะกรรมการ / ลงวันที่',28,p=>xNo(evOf(p).orderNo,evOf(p).orderDate)],['เผยแพร่ประกาศ',26,p=>{const e=evOf(p);return e.pubStart?xD(e.pubStart)+' – '+xD(e.pubEnd):''}],['วันยื่นข้อเสนอ',16,p=>xD(evOf(p).submitDate)],['วันเปิดซอง',16,p=>xD(evOf(p).openDate)],
+   ['ประชุมครั้งที่ 1',26,p=>xNo(evOf(p).m1.no,evOf(p).m1.date)],['ประชุมครั้งที่ 2',26,p=>xNo(evOf(p).m2.no,evOf(p).m2.date)],['ระยะเวลา (วัน)',11,p=>xN(evOf(p).duration)],['รับประกัน',12,p=>evOf(p).warranty],['รายงานขออนุมัติ / ลงวันที่',28,p=>xNo(evOf(p).apprNo,evOf(p).apprDate)],
+   ['คณะกรรมการพิจารณาผล',60,p=>{evOf(p);return xCm(p.committee)}]],
+ nego:[['ผู้ชนะ',30,p=>{const w=bidWinner(p);return w?w.name:''}],['ราคาที่เสนอ (บาท)',17,p=>{const w=bidWinner(p);return w?xN(w.price):''}],['จำนวนครั้งที่ต่อรอง',11,p=>(p.rounds||[]).length||''],
+   ['การต่อรอง (ครั้งที่ · วันที่ · ราคาที่ขอ · ผล · ราคาที่ตอบ)',70,p=>(p.rounds||[]).map((r,i)=>`ครั้งที่ ${i+1} · ${xD(r.date)} · ขอ ${fmt(num(r.requested))} · ${RES_TH[r.result]||r.result||''}${num(r.replyPrice)?' · ตอบ '+fmt(num(r.replyPrice)):''}`).join('\n')],['ราคาที่ตกลง (บาท)',17,p=>{const c=xCp(p);return c!=null?c:''}]],
+ result:[['ราคากลาง (บาท)',17,p=>xN(xMid(p))],['ผู้ชนะ',30,p=>{const w=bidWinner(p);return w?w.name:''}],['ราคาที่เสนอ (บาท)',17,p=>{const w=bidWinner(p);return w?xN(w.price):''}],['ราคาหลังปรับลด (บาท)',17,p=>{const c=xCp(p);return c!=null?c:''}],
+   ['ลดลง (บาท)',15,p=>{const w=bidWinner(p),c=xCp(p);return w&&c!=null&&num(w.price)>c?num(w.price)-c:''}],['ต่ำกว่าราคากลาง',12,p=>{const c=xCp(p),m=xMid(p);return c!=null&&m?fmt((m-c)/m*100)+'%':''}],['ประกาศผู้ชนะ',16,p=>xD(p.announceDate)]],
+ sign:[['ผู้รับจ้าง',30,p=>p.contractor||(bidWinner(p)||{}).name||''],['หนังสือเรียกลงนาม / ลงวันที่',28,p=>xNo((p.sign||{}).no,(p.sign||{}).date)],['วันที่ได้รับหนังสือ',16,p=>xD((p.sign||{}).received)],['กำหนดมาลงนามภายใน (วัน)',12,p=>xN((p.sign||{}).days)||7],
+   ['ราคาตามสัญญา (บาท)',17,p=>xN(finalPrice(p))],['หลักประกันสัญญา',14,p=>(p.sign||{}).cash!==false?'แนบใบแจ้งชำระเงิน':'-'],['เลขที่สัญญา',20,p=>p.contractNo],['วันที่ลงนามสัญญา',16,p=>xD(p.contractDate)]],
+ cert:[['ผู้รับจ้าง',30,p=>p.contractor],['เลขที่สัญญา / ลงวันที่',26,p=>xNo(p.contractNo,p.contractDate)],['ประเภทงาน',18,p=>certOf(p).workType],['เริ่ม – สิ้นสุดสัญญา',28,p=>{const d=certDates(p);return d.start?xD(d.start)+' – '+xD(d.end):''}],
+   ['หนังสือขอรับรอง / ลงวันที่',26,p=>xNo(certOf(p).reqNo,certOf(p).reqDate)],['หนังสือรับรองผลงาน / ลงวันที่',26,p=>xNo(certOf(p).certNo,certOf(p).certDate)],['มูลค่าที่รับรอง (บาท)',17,p=>xN(certAmount(p))],['หนังสือนำส่ง / ลงวันที่',26,p=>xNo(certOf(p).letterNo,certOf(p).letterDate)]]};
+async function stepXlsx(t,list,all){try{const spec=STEP_XL[t];if(!spec)return;if(!list.length)return toast('ยังไม่มีโครงการ');toast('กำลังสร้างไฟล์ Excel…');const X=await loadExcelJS();const wb=new X.Workbook();
+  const FONT={name:'TH SarabunIT๙',size:16};const thin={style:'thin'};const box={top:thin,left:thin,bottom:thin,right:thin};
+  const cols=[['ลำดับ',7,null],['ชื่อโครงการ',50,null],['รหัสงาน',12,null],['วงเงินงบประมาณ (บาท)',18,null],...spec,['สถานะขั้นตอน',14,null]];
+  const ws=wb.addWorksheet(STEPS[t].replace(/[\\/:*?\[\]]/g,'-').slice(0,31),{views:[{state:'frozen',xSplit:2,ySplit:1}],pageSetup:{paperSize:cols.reduce((a,c)=>a+c[1],0)>230?8:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'1:1'}});
+  ws.columns=cols.map(c=>({width:c[1]}));const h=ws.addRow(cols.map(c=>c[0]));
+  h.eachCell(c=>{c.font=Object.assign({},FONT,{bold:true});c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=box;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF3E3E6'}}});
+  let n=0,filled=0;list.forEach(p=>{const has=stepHasData(p,t);if(has)filled++;const st=p.saved&&p.saved[t]?'บันทึกแล้ว':has?'ยังไม่บันทึก':'ยังไม่มีข้อมูล';
+    const v=spec.map(c=>{try{const x=c[2](p);return x==null?'':x}catch(e){return ''}});
+    const r=ws.addRow([++n,p.name||'',ordCode(p),xN(p.budget),...v,st]);
+    r.eachCell({includeEmpty:true},(c,i)=>{c.font=FONT;c.border=box;const isNum=typeof c.value==='number';if(isNum&&i>1)c.numFmt='#,##0.00';c.alignment={vertical:'top',wrapText:true,horizontal:i===1||i===3||i===cols.length?'center':isNum?'right':'left'}})});
+  ws.autoFilter={from:{row:1,column:1},to:{row:1,column:cols.length}};
+  if(t==='bid'){const b=wb.addWorksheet('ผู้เสนอราคารายราย',{views:[{state:'frozen',ySplit:1}],pageSetup:{paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+    b.columns=[7,50,8,40,20,18,12].map(w=>({width:w}));const hh=b.addRow(['ลำดับ','ชื่อโครงการ','ลำดับราคา','ผู้เสนอราคา','เลขประจำตัวผู้เสียภาษี','ราคาที่เสนอ (บาท)','ผล']);
+    hh.eachCell(c=>{c.font=Object.assign({},FONT,{bold:true});c.alignment={horizontal:'center',vertical:'middle',wrapText:true};c.border=box;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE8F0FB'}}});let k=0;
+    list.forEach(p=>{let R=[];try{R=bidRank(p)}catch(e){}const w=bidWinner(p);R.forEach(x=>{const r=b.addRow([++k,p.name||'',x.rank,xS(x.name),xS(x.taxId),xN(x.price),w&&x.name===w.name&&num(w.price)===num(x.price)?'ผู้ชนะ':x.qualified===false?'ไม่ผ่าน':'']);
+      r.eachCell({includeEmpty:true},(c,i)=>{c.font=FONT;c.border=box;if(i===6)c.numFmt='#,##0.00';c.alignment={vertical:'top',wrapText:true,horizontal:i===1||i===3||i===7?'center':i===6?'right':'left'}})})});b.autoFilter={from:{row:1,column:1},to:{row:1,column:7}}}
+  const buf=await wb.xlsx.writeBuffer();const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`รายงาน${STEPS[t]}_${!all?String(list[0].name||'โครงการ').slice(0,40):'ทุกโครงการ'}.xlsx`.replace(/[\\/:*?"<>|]/g,'-');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+  toast(`ส่งออก “${STEPS[t]}” ${n} โครงการ (มีข้อมูล ${filled}) แล้ว`)}catch(e){toast(e.message||'สร้างไฟล์ Excel ไม่ได้')}}
+function stepXlCard(t){return `<div class="card stepxl no-print"><div class="card-h"><h2>รายงานขั้นตอน “${esc(STEPS[t])}” (Excel)</h2><div class="row" style="gap:8px;margin:0"><button class="btn sm" data-stxl="one" type="button">⬇ โครงการนี้</button><button class="btn sm pri" data-stxl="all" type="button">⬇ ทุกโครงการ (${(S.projects||[]).length})</button></div></div><div class="card-b muted" style="font-size:13.5px">1 โครงการ = 1 แถว · ชื่อโครงการ · รหัสงาน · วงเงิน · ${STEP_XL[t].map(c=>esc(c[0])).join(' · ')} · สถานะขั้นตอน${t==='bid'?' — แผ่นที่ 2 ผู้เสนอราคารายราย':''}</div></div>`}
 async function committeeXlsx(list,all){try{toast('กำลังสร้างไฟล์ Excel…');const X=await loadExcelJS();const wb=new X.Workbook();
   const FONT={name:'TH SarabunIT๙',size:16};const thin={style:'thin'};const box={top:thin,left:thin,bottom:thin,right:thin};
   const KS=['tor','price','result','inspect'];const rows=[];
@@ -4595,6 +4642,8 @@ function kmChanged(p,oldKm){const o=kmText(oldKm),n=kmText(p.km);if(o&&p._kmSeg=
 function ensureSaved(p){if(p&&p.saved===undefined){p.saved={};for(const t in STEPS)if(stepHasData(p,t))p.saved[t]=true}}
 function stepLocked(t){const p=P();return !!(p&&STEPS[t]&&canEdit()&&p.saved&&p.saved[t]&&!stepUnl.has(p.id+':'+t))}
 function stepBar(){try{const pv=P(),ev=$('#v-'+tab);if(pv&&ev&&PTABS.includes(tab)&&tab!=='report'&&!EXEC){ev.querySelectorAll('.hist').forEach(x=>x.remove());ev.insertAdjacentHTML('beforeend',histCard(pv,tab==='edit'))}
+    if(pv&&ev&&STEP_XL[tab]){ev.querySelectorAll(':scope>.stepxl').forEach(x=>x.remove());const hi=ev.querySelector(':scope>.hist');if(hi)hi.insertAdjacentHTML('beforebegin',stepXlCard(tab));else ev.insertAdjacentHTML('beforeend',stepXlCard(tab));
+      ev.querySelectorAll(':scope>.stepxl [data-stxl]').forEach(b=>b.onclick=()=>{const all=b.dataset.stxl==='all';stepXlsx(tab,all?(S.projects||[]):[pv],all)})}
     if(pv&&ev&&tab!=='report'){ev.querySelectorAll(':scope>.pdfc').forEach(x=>x.remove());const h=pdfCard(pv);if(h){ev.insertAdjacentHTML('afterbegin',h);bindDocPanel(ev,pv)}}}catch(e){}$$('.view').forEach(v=>v.classList.remove('step-locked'));const p=P();if(!p||!STEPS[tab]||!canEdit())return;const el=$('#v-'+tab);if(!el)return;
   el.querySelectorAll(':scope>.stepbar').forEach(x=>x.remove());const saved=!!(p.saved&&p.saved[tab]),lk=stepLocked(tab);el.classList.toggle('step-locked',lk);
   const b=document.createElement('div');b.className='stepbar '+(lk?'lk':saved?'ed':'new');
@@ -4611,7 +4660,7 @@ function stepUnlock(){const p=P();if(!p||document.querySelector('#stPw'))return;
       else if(pwRec()){if(!(await pwCheck(i.value)))throw new Error('รหัสผ่านไม่ถูกต้อง')}
       stepUnl.add(p.id+':'+t);m.close();render();toast('แก้ไขได้แล้ว · แก้เสร็จกดบันทึก')}catch(e){q('#stErr').textContent=e.message;i.select()}};
   q('[data-mc]').onclick=m.close;q('[data-mo]').onclick=go_;i.onkeydown=e=>{if(e.key==='Enter')go_()}}
-const STEP_OK='[data-dk],.dk summary,[data-pdf],[data-cbren],[data-cbplan],[data-tword],#btnDocx,#oPeople,#rqGoBoq,[data-axl],#oLgSync,#oLgSync2,#oLoad,[data-oprint],#oTplEdit,[data-fview],.stepbar,[data-goto],[data-print],[data-word],[data-signprint],[data-tab],#rqPrint,#evPrint,#btnPrint,#bPrint,#certPrint,#btnLetter,#btnSave,a[href],#modalRoot';
+const STEP_OK='[data-stxl],[data-cmxl],[data-dk],.dk summary,[data-pdf],[data-cbren],[data-cbplan],[data-tword],#btnDocx,#oPeople,#rqGoBoq,[data-axl],#oLgSync,#oLgSync2,#oLoad,[data-oprint],#oTplEdit,[data-fview],.stepbar,[data-goto],[data-print],[data-word],[data-signprint],[data-tab],#rqPrint,#evPrint,#btnPrint,#bPrint,#certPrint,#btnLetter,#btnSave,a[href],#modalRoot';
 function stepGuard(e){if(!STEPS[tab]||!stepLocked(tab))return;const t=e.target.closest&&e.target.closest('input,select,textarea,button,[contenteditable="true"]');
   if(!t||!t.closest('#v-'+tab)||t.closest(STEP_OK))return;if(e.type==='keydown'&&!['INPUT','TEXTAREA','SELECT'].includes(t.tagName))return;
   e.preventDefault();e.stopImmediatePropagation();if(e.type==='focusin')t.blur();if(e.type==='click'||e.type==='focusin')stepUnlock()}
