@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">255</span> · <span id="appDate">17 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">256</span> · <span id="appDate">17 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='255',APP_DATE='17 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='256',APP_DATE='17 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3683,6 +3683,7 @@ function torVals(p){const T=torOf(p),st=S.settings,bond=torBond(p),tm=ordMembers
     TOR_CHAIRMAN_NAME:ch.name?fName(ch.name):dots,TOR_CHAIRMAN_POSITION:ch.position||'',TOR_MEMBER1_NAME:m1.name?fName(m1.name):dots,TOR_MEMBER1_POSITION:m1.position||'',TOR_MEMBER2_NAME:m2.name?fName(m2.name):dots,TOR_MEMBER2_POSITION:m2.position||'',
     DIRECTOR_NAME:fName(st.director||''),DIRECTOR_POSITION:st.directorFull||'ผู้อำนวยการแขวงทางหลวงกระบี่',CRAFTSMAN_PCT:torCraftPct(p),APPROVED_BY:(t=>/^สำนัก/.test(t)&&!/กรมทางหลวง/.test(t)?t+' กรมทางหลวง':t)(String(T.approvedBy||'').trim())||'.............................',DIRECTOR_DEPT:'',
     ITEM_COUNT:String(torItems(p).length),BID_BOND_FIGURE:bond?bond.fig:'',BID_BOND_WORDS:bond?bond.words:''};
+  tm.slice(3).forEach((m,i)=>{v['TOR_MEMBER'+(i+3)+'_NAME']=m.name?fName(m.name):dots;v['TOR_MEMBER'+(i+3)+'_POSITION']=m.position||''});
   const n=torNums(p);for(const k in n)v[k]=String(n[k]);return v}
 function torConds(p){const pl=torPlant(p),k=!!torOf(p).k,b=!!torBond(p),mt=torOf(p).workType==='maintain';const dm=dmgOn(p);return {PLANT:pl,NO_PLANT:!pl,K:k,NO_K:!k,BID_BOND:b,NO_BID_BOND:!b,MAINTAIN:mt,CONSTRUCT:!mt,DMG_PLANT:dm&&pl,DMG_NO_PLANT:dm&&!pl}}
 /* จัดย่อหน้าตามเลขข้อ (ระดับ) แทนแท็บ/ช่องว่างในเทมเพลต */
@@ -3712,13 +3713,18 @@ function torRuns(r,vals,p){return (r||[]).map(x=>{const [t,f]=typeof x==='string
 /* เลขข้อนำหน้า + ช่องว่าง → กล่องเว้นระยะคงที่ (ไม่ให้การจัดชิดขอบไปถ่างช่องหลังเลขข้อ) */
 function torLabel(h){return h.replace(/^((?:<[bu]>)*)((?:[0-9๐-๙]+\.)+[0-9๐-๙]*|\((?:[0-9๐-๙.]+|[ก-ฮ])\)|[-✓])[ \u00a0]+/,(m,t,l)=>`${t}<span class="tlb">${l} </span>`)}
 function torHtmlRuns(R){return R.map(([t,f])=>{let h=torEsc(t);if(!h)return '';if(f&1)h=`<b>${h}</b>`;if(f&2)h=`<u>${h}</u>`;return h}).join('')}
+/* คณะกรรมการ TOR เกิน 3 คน: คัดลอกช่องลงนามกรรมการคนที่ 2 เพิ่มให้ครบทุกคน */
+function torTplList(T,doc,p){const src=T[doc];if(doc!=='tor')return src;const tm=ordMembers(p,'tor')||[];if(tm.length<=3)return src;
+  const i2=src.findIndex(o=>JSON.stringify(o).includes('TOR_MEMBER2_NAME'));if(i2<4)return src;const blk=src.slice(i2-4,i2+1);const add=[];
+  for(let k=3;k<tm.length;k++){const role=String(tm[k].role||'กรรมการ').replace(/ฯ$/,'');add.push(...blk.map(o=>JSON.parse(JSON.stringify(o).replace(/TOR_MEMBER2_/g,'TOR_MEMBER'+k+'_').replace(/กรรมการ"/g,role+'"'))))}
+  return [...src.slice(0,i2+1),...add,...src.slice(i2+1)]}
 function repTor(p,doc){let bondDone=false;const T=window.TOR_TPL;const F=letterFont();
   if(!T){loadTorTpl().then(()=>{if(tab==='report'||tab==='prep')render()}).catch(e=>toast(e.message));return '<div class="note">กำลังโหลดแม่แบบ TOR…</div>'}
-  const vals=torVals(p),C=torConds(p);const out=[];const stack=[];let skip=0,empties=0;
+  const vals=torVals(p),C=torConds(p);const TL=torTplList(T,doc,p);const out=[];const stack=[];let skip=0,empties=0;
   const mk=(cls,style,inner)=>`<p class="${cls}"${style?` style="${style}"`:''}>${inner||'&nbsp;'}</p>`;
   const para=(txt,lead,extra)=>{const ind=torIndent(txt,lead);return ind.startsWith('ti:')?`text-indent:${ind.slice(3)};${extra||''}`:(extra||'')};
   let gPend=null,gDone=false,gNo='';
-  for(const o of T[doc]){
+  for(const o of TL){
     if(gPend){gPend.forEach(t=>out.push(`<p class="tp" style="${para(t,true)}">${torLabel(torEsc(t))}</p>`));gPend=null}
     if(o.k==='if'){const c=C[o.t.replace(/^IF_/,'')];stack.push(c!==false);if(c===false)skip++;continue}
     if(o.k==='fi'){const v=stack.pop();if(v===false)skip--;continue}
@@ -3754,7 +3760,7 @@ function repTor(p,doc){let bondDone=false;const T=window.TOR_TPL;const F=letterF
     if(o.bg&&String(torOf(p).background||'').trim()){out.push(mk('tp','text-indent:25mm'+(o.b?';margin-top:'+(o.b/20)+'pt':''),torEsc(torOf(p).background.trim())));empties=0;continue}
     if(!plain.trim()){
       /* บรรทัดว่างในแม่แบบ: เก็บไว้ไม่เกิน 1 บรรทัด และไม่เว้นก่อนข้อย่อย (เช่น ๓.๑๓ (๑) ๙.๑) เพื่อไม่ให้เกิดช่องโหว่ */
-      const nx=T[doc].slice(T[doc].indexOf(o)+1).find(x=>x.r&&(x.r||[]).map(y=>typeof y==='string'?y:y[0]).join('').trim());
+      const nx=TL.slice(TL.indexOf(o)+1).find(x=>x.r&&(x.r||[]).map(y=>typeof y==='string'?y:y[0]).join('').trim());
       const nt=nx?(nx.r||[]).map(y=>typeof y==='string'?y:y[0]).join('').trim():'';
       if(new RegExp('^(?:'+TOR_NUM+'\\.'+TOR_NUM+'|\\(('+TOR_NUM+'|[ก-ฮ])\\))').test(nt))continue;
       if(++empties<=1)out.push(mk('tp e',''));continue}
