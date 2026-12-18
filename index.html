@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">262</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">263</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='262',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='263',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -2534,6 +2534,10 @@ function rLegal(){$('#v-legal').innerHTML=`<div class="two"><div class="card car
   <h3>อัตราและหลักประกัน</h3><blockquote>การซื้อหรือจ้างโดยวิธีประกาศเชิญชวนทั่วไป วิธีคัดเลือก หรือวิธีเฉพาะเจาะจง จ่ายเงินล่วงหน้าได้<b>ไม่เกินร้อยละ 15</b> ของราคาค่าจ้าง โดยต้อง<b>กำหนดไว้ในเอกสารเชิญชวน</b>ด้วย · ผู้รับจ้างต้องวาง<b>หลักประกันเงินล่วงหน้า</b>เป็นพันธบัตรรัฐบาลไทย หรือหนังสือค้ำประกัน / หนังสือค้ำประกันอิเล็กทรอนิกส์ของธนาคารในประเทศ เต็มจำนวนเงินล่วงหน้า ก่อนรับเงิน</blockquote>
   <h3>การหักคืน</h3><blockquote>หักคืนจากเงินค่าจ้างแต่ละงวดตามอัตราที่กำหนดในสัญญา จนครบจำนวนเงินล่วงหน้า · คืนหลักประกันเงินล่วงหน้าเมื่อหักคืนครบแล้ว</blockquote>
   <p><b>ในระบบนี้:</b> สัญญาข้อ 5 แสดงทุกโครงการ กรอกเองว่ามีหรือไม่ และกี่เปอร์เซ็นต์ (จำนวนเงินและอัตราหักคืนคำนวณให้ · ว่าง = เว้นจุดไว้เขียน) · เอกสารประกวดราคามีข้อ “การจ่ายเงินล่วงหน้า” อัตราไม่เกินร้อยละ ๑๕ และแบบหนังสือค้ำประกันเงินล่วงหน้าในข้อ ๑.๔</p>
+  <h2 style="font-size:22px;color:var(--tab-on);margin-top:28px" data-cat="3">อัตราค่าปรับรายวัน (ระเบียบฯ ข้อ 162)</h2>
+  <p class="muted">ระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. 2560 ข้อ 162</p>
+  <h3>อัตราตามระเบียบ</h3><blockquote>การทำสัญญาหรือข้อตกลงเป็นหนังสือ (นอกจากจ้างที่ปรึกษา) ค่าปรับรายวันอัตราตายตัวร้อยละ 0.01–0.20 ของราคาพัสดุที่ยังไม่ได้รับมอบ · <b>การจ้างที่ต้องการผลสำเร็จของงานทั้งหมดพร้อมกัน (งานจ้างก่อสร้าง)</b> ค่าปรับรายวันเป็นจำนวนเงินตายตัวร้อยละ 0.01–0.10 ของราคางานจ้าง แต่ไม่ต่ำกว่าวันละ 100 บาท · <b>งานก่อสร้างสาธารณูปโภคที่มีผลกระทบต่อการจราจร</b> ร้อยละ 0.25 ของราคางานจ้าง</blockquote>
+  <p><b>ในระบบนี้:</b> การ์ด TOR เลือกค่าปรับรายวัน 0.10 / 0.25 หรือกำหนดเองในช่วง 0.01–0.10 · ระบบคำนวณค่าปรับวันละ … บาท จากราคาตามสัญญา (ไม่ต่ำกว่า 100 บาท) ใส่ใน TOR ข้อ ๙.๒ เอกสารประกวดราคา และแบบสัญญา · ถ้าอัตราไม่อยู่ในช่วงระเบียบ ระบบเตือนในการ์ด TOR</p>
   <h2 style="font-size:22px;color:var(--tab-on);margin-top:28px" data-cat="4">การปรับราคาค่างานก่อสร้าง (สูตรค่า K · ว 109)</h2>
   <p class="muted">มติคณะรัฐมนตรี เมื่อวันที่ 22 สิงหาคม 2532 เรื่อง การพิจารณาช่วยเหลือผู้ประกอบอาชีพงานก่อสร้าง ตามหนังสือสำนักเลขาธิการคณะรัฐมนตรี ที่ นร 0203/ว 109 ลงวันที่ 24 สิงหาคม 2532 (เงื่อนไข หลักเกณฑ์ สูตร และวิธีคำนวณสัญญาแบบปรับราคาได้)</p>
   <h3>หลักการ</h3><blockquote>ใช้กับสัญญาจ้างก่อสร้างที่กำหนดเป็นสัญญาแบบปรับราคาได้ (สัญญาแบบ K) — คำนวณเงินเพิ่มหรือลดค่างานตามดัชนีราคาวัสดุก่อสร้างที่เปลี่ยนไป ตามสูตรของทางราชการที่ระบุในเอกสารประกวดราคา · ค่า K ต้องคงที่ที่ระดับในวันแล้วเสร็จตามสัญญา หรือภายในระยะเวลาที่ขยายออกไป</blockquote>
@@ -3666,6 +3670,10 @@ function torStdLines(p){const T=torOf(p);if(String(T.standards||'').trim())retur
   if(!L.some(x=>/คู่มือเครื่องหมายควบคุมการจราจร/.test(x)))TOR_STD_ALWAYS.forEach(s=>{if(!seen.has(s)){seen.add(s);L.push(s)}});return L}
 function torNums(p){const bond=torBond(p)?1:0,k=torOf(p).k?1:0;const c=5+bond,res=c+7,cr=res+1+k;
   return {N_CRITERIA:c,N_CONTRACT:c+1,N_PAYMENT:c+2,N_PENALTY:c+3,N_WARRANTY:c+4,N_ADVANCE:c+5,N_RETENTION:c+6,N_RESERVED:res,N_K:res+1,N_CRAFT:cr,N_LAW:cr+1,N_EVAL:cr+2,N_G_CONTRACT:1+bond,N_G_ADVANCE:2+bond,N_G_RETENTION:3+bond}}
+/* ค่าปรับรายวัน ตามระเบียบกระทรวงการคลังฯ พ.ศ. 2560 ข้อ 162: งานจ้างที่ต้องการผลสำเร็จพร้อมกัน ร้อยละ 0.01–0.10 ของราคางานจ้าง ไม่ต่ำกว่าวันละ 100 บาท ·
+   งานก่อสร้างสาธารณูปโภคที่มีผลกระทบต่อการจราจร ร้อยละ 0.25 */
+function fineBaht(p,base){const b=num(base);if(!b)return 0;return Math.max(100,Math.round(b*num(torOf(p).fineDaily||'0.10')/100*100)/100)}
+function fineCheck(p){const r=num(torOf(p).fineDaily||'0.10');if(r===0.25)return '';if(r<0.01||r>0.10)return `ค่าปรับรายวันร้อยละ ${r} ไม่อยู่ในช่วงตามระเบียบฯ ข้อ 162 (ร้อยละ 0.01–0.10 หรือ 0.25 กรณีงานสาธารณูปโภคที่มีผลกระทบต่อการจราจร)`;return ''}
 function torMoney(a){a=Math.round(num(a));return {fig:a.toLocaleString('en-US')+'.-',words:'เงิน'+bahtText(a)}}
 function torQual(p,no){const T=torOf(p),m=torMode(p);
   if(m==='other')return String(T.otherQual||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map((x,i)=>(i?'':no+'  ')+x).concat(String(T.otherQual||'').trim()?[]:[no+'  ..................................................']);
@@ -3812,7 +3820,7 @@ function torWarn(p){const T=torOf(p),w=[];const mb=num(p.budget)/1e6;
   if(T.workType==='maintain'&&!torMtText(p))w.push('ยังไม่ได้เลือกประเภทงานบำรุงทาง');
   if(T.workType==='other'&&!String(T.otherQual||'').trim())w.push('ยังไม่ได้พิมพ์คุณสมบัติผู้ยื่นข้อเสนอ (อื่น ๆ)');
   if(T.useRecord&&T.workType!=='maintain'&&T.workType!=='other'&&torRecAmt(p)>num(p.budget)*0.5+0.001)w.push(`วงเงินผลงาน ${fmt(torRecAmt(p))} บาท เกินร้อยละ 50 ของวงเงินงบประมาณ (${fmt(num(p.budget)*0.5)} บาท) — ว 214 กำหนดได้ไม่เกินร้อยละ 50`);
-  if(!torItems(p).length)w.push('ยังไม่มีรายการ BOQ (ตารางข้อ ๔.๑ จะว่าง)');
+  if(!torItems(p).length)w.push('ยังไม่มีรายการ BOQ (ตารางข้อ ๔.๑ จะว่าง)');{const fc=fineCheck(p);if(fc)w.push(fc)}
   if(!ordMembers(p,'tor').some(m=>m.name))w.push('ยังไม่มีรายชื่อคณะกรรมการจัดทำ TOR (แท็บคำสั่งแต่งตั้ง)');
   if(!p.workDays&&!(p.legacy&&p.legacy.duration))w.push('ยังไม่ได้กรอกระยะเวลาดำเนินการ (วัน) ในข้อมูลโครงการ');
   return w}
@@ -3835,7 +3843,8 @@ function torCard(p){const T=torOf(p);const bond=torBond(p);const tm=ordMembers(p
        <div class="muted" style="font-size:12.5px;margin-top:4px">${greenItems(p).length?'ขึ้นใน: ร่าง TOR ข้อ ๔.๓ · เอกสารประกวดราคา ข้อ ๔.๑๑ และเอกสารแนบท้ายข้อ ๑ (รายการสุดท้าย) · ผนวกแนบท้ายสัญญา · คำสั่งตรวจรับพัสดุ · แบบรายงานผลการใช้ (การ์ดคำสั่งตรวจรับ)':'<span style="color:var(--danger)">ยังไม่ได้เลือกรายการพัสดุ — จะไม่ขึ้นในเอกสาร</span>'}${hint?` · BOQ ที่อาจเข้าข่าย: <span title="${esc(tip)}" style="text-decoration:underline dotted">${esc(hint)}</span>`:''}</div></div>`})()}
     ${torPlant(p)?(()=>{const a=torHaulAuto(p);return `<label class="f s3"><span>ระยะขนส่งจากโรงงานถึงกึ่งกลางโครงการ ไม่เกิน (กม.)</span><input class="i r" data-tv="haulKm" inputmode="numeric" value="${esc(T.haulKm||'')}" placeholder="${a.km}"></label><div class="s9 muted" style="font-size:12.5px;align-self:end;padding-bottom:6px">ว่าง = <b>${a.km} กม.</b> ตาม${esc(a.why)}${a.item?` — พบรายการ “${esc(a.item.slice(0,60))}”`:''} · AC 60-70 (ทล.-ม.408) ≤ 110 · Modified (ทล.-ม.409) / ยางพารา (ทล.-ม.416) / AC 40-50 ≤ 100 กม.</div>`})():''}
     <label class="f s3"><span>รับประกันความชำรุดบกพร่อง (ปี)</span><select class="i" data-tv="warranty">${['1','2','3','5'].map(y=>`<option ${String(T.warranty)===y?'selected':''}>${y}</option>`).join('')}</select></label>
-    ${tx('fineSub','ค่าปรับจ้างช่วง (ร้อยละ)','s3')}${tx('fineDaily','ค่าปรับรายวัน (ร้อยละ)','s3')}${tx('hwy','ทางหลวงหมายเลข (ข้อ ๑ ความเป็นมา)','s3',torHwy(p))}
+    ${tx('fineSub','ค่าปรับจ้างช่วง (ร้อยละ)','s3')}${(()=>{const r=String(T.fineDaily||'0.10');const pre=['0.10','0.25'];const cus=!pre.includes(r);const b=num(contractPrice(p))||num(p.budget);const fb=fineBaht(p,b);const bad=fineCheck(p);
+   return `<label class="f s3"><span>ค่าปรับรายวัน (ร้อยละ) <small class="muted">ระเบียบฯ ข้อ 162</small></span><select class="i" id="fineSel"><option value="0.10" ${r==='0.10'?'selected':''}>0.10 — งานจ้างก่อสร้าง (ช่วง 0.01–0.10)</option><option value="0.25" ${r==='0.25'?'selected':''}>0.25 — สาธารณูปโภคที่กระทบการจราจร</option><option value="c" ${cus?'selected':''}>กำหนดเอง (0.01–0.10)</option></select>${cus?`<input class="i" data-tv="fineDaily" value="${esc(r)}" inputmode="decimal" style="margin-top:4px">`:''}<small class="${bad?'':'muted'}" style="font-size:12px;${bad?'color:#c0392b':''}">${bad?esc(bad):b?`≈ วันละ ${fmt(fb)} บาท${fb===100?' (ขั้นต่ำ 100 บาท)':''}`:'ไม่ต่ำกว่าวันละ 100 บาท'}</small></label>`})()}${tx('hwy','ทางหลวงหมายเลข (ข้อ ๑ ความเป็นมา)','s3',torHwy(p))}
     ${tx('approvedBy','ได้รับความเห็นชอบจาก (เลือกหรือพิมพ์เอง)','s6','เลือกจากรายการ หรือพิมพ์ชื่อหน่วยงาน').replace('data-tv="approvedBy"','data-tv="approvedBy" list="dlApprovedBy" autocomplete="off"')}<datalist id="dlApprovedBy">${['สำนักอำนวยความปลอดภัย กรมทางหลวง','สำนักบริหารบำรุงทาง กรมทางหลวง','สำนักแผนงาน กรมทางหลวง'].map(x=>`<option value="${x}">`).join('')}</datalist>${tx('planTitle','ชื่อแผน ตามปก BREAKDOWN (ขึ้นต้นด้วย “แผนรายประมาณการ…”)','s9','ว่าง = แผนรายประมาณการ ประจำปีงบประมาณ พ.ศ. '+fyNow())}<div class="f s3"><span>ดึงจากปก BREAKDOWN</span><div style="display:flex;gap:6px"><button class="btn sm" type="button" data-ptx title="อ่านจากไฟล์ Excel ที่แนบไว้ในขั้นเตรียมการ">ไฟล์ที่แนบ</button><button class="btn sm" type="button" data-ptp title="เลือกไฟล์เล่มแผนจากเครื่อง">เลือกไฟล์</button></div></div>${tx('planLine','แผนงาน / งาน / กิจกรรม (ต่อจากชื่อแผน)','s6')}
     ${tx('craft','สาขาช่าง (ผู้ผ่านการทดสอบมาตรฐานฝีมือช่าง) · หลายสาขาคั่นด้วย ,','s6','ว่าง = '+(isElecWork(p)?'ช่างไฟฟ้า (งานไฟฟ้า)':'ช่างโยธา')).replace('data-tv="craft"','data-tv="craft" list="dlCraft" autocomplete="off"')}<datalist id="dlCraft">${['ช่างโยธา','ช่างไฟฟ้า','ช่างไฟฟ้า, ช่างโยธา','ช่างเชื่อม','ช่างก่อสร้าง'].map(x=>`<option value="${x}">`).join('')}</datalist>${tx('craftPct','อัตราช่างไม่ต่ำกว่าร้อยละ','s2','10')}
     <label class="f s12"><span>ข้อ ๑ ความเป็นมา (ว่าง = ใช้ข้อความในเทมเพลต)</span><textarea class="i" rows="3" data-tv="background" placeholder="เนื่องจากทางหลวงหมายเลข ${esc(torHwy(p))} เป็นเส้นทางใช้สัญจร…">${esc(T.background||'')}</textarea></label>
@@ -3892,6 +3901,7 @@ function bindTor(el,p){const T=torOf(p);
   $$('[data-mt]',el).forEach(i=>i.onchange=()=>{const ids=new Set(Array.isArray(T.maintainIds)?T.maintainIds:[]);i.checked?ids.add(i.dataset.mt):ids.delete(i.dataset.mt);
     const order=[];TOR_MT.forEach(([c,l,sub])=>sub?sub.forEach(([sc])=>order.push(sc)):order.push(c));T.maintainIds=order.filter(c=>ids.has(c));touch(p);render()});
   $$('[data-tk]',el).forEach(i=>i.onchange=()=>{torOf(p)[i.dataset.tk]=i.checked;touch(p);render()});
+  {const fs=$('#fineSel',el);if(fs)fs.onchange=()=>{torOf(p).fineDaily=fs.value==='c'?'0.05':fs.value;touch(p);render()}}
   {const b1=$('[data-ptx]',el),b2=$('[data-ptp]',el);if(b1)b1.onclick=()=>planTitleFromXls(p);if(b2)b2.onclick=()=>planTitlePick(p);if(b1&&!T.planTitle&&(prepOf(p).xlsFiles||[]).length&&!ptTried.has(p.id)){ptTried.add(p.id);planTitleFromXls(p,true)}}
   {const pi=$('#recPct',el),ai=$('#recAmt',el),nt=$('#recNote',el);const bud=num(p.budget);
    const upd=()=>{if(!nt||!bud)return;const T2=torOf(p),a=torRecAmt(p),pc=num(T2.recordAmt)?Math.round(num(T2.recordAmt)/bud*10000)/100:(num(T2.recordPct)||50);nt.innerHTML=`${pc}% ของวงเงินงบประมาณ ${fmt(bud)} บาท = <b>${fmt(a)}</b> บาท${pc>50?' · <span style="color:#c0392b">เกินร้อยละ 50 (ว 214)</span>':''} · แก้ช่องบาทเองได้ (ระบบคำนวณร้อยละกลับให้)`};
@@ -4193,7 +4203,7 @@ function conAnnex(p){const L=String(S.settings.conAnnex||CON_ANNEX_DEF).split('\
   if(torOf(p).k&&!L.some(x=>/ปรับราคา/.test(x.t)))L.push({t:'สูตรการปรับราคา (ค่า K)',n:'๑',u:'ชุด'});
   try{if(lstdOn(p)&&!L.some(x=>/มาตรฐานงานติดตั้งไฟฟ้าแสงสว่าง/.test(x.t)))L.push({t:LSTD_TITLE,n:'๑',u:'ชุด'})}catch(e){}try{if(greenOn(p)&&!L.some(x=>/เป็นมิตรกับสิ่งแวดล้อม/.test(x.t)))L.push({t:GREEN_TITLE,n:'๑',u:'ชุด'})}catch(e){}return L}
 function conVals(p){const C=conOf(p),st=S.settings;const fp=num(finalPrice(p));const A=signAmounts(p);const bk=(p.book&&p.book.booking)||{};const dd=conDates(p);const [sd,sm,sy]=conParts(dd.start),[ed,em,ey]=conParts(dd.end);
-  const fine=Math.round(fp*num(torOf(p).fineDaily||'0.10')/100*100)/100;const w=warrantyOf(p)||2;
+  const fine=fineBaht(p,fp);const w=warrantyOf(p)||2;
   const btype=C.bondType||bk.secType||(C.bondBank?'หนังสือค้ำประกันของ':'');const bond=[btype+(/ของ$/.test(btype)?C.bondBank:''),/ของ$/.test(btype)?'':C.bondBank,C.bondNo?'เลขที่ '+C.bondNo:'',C.bondDate?'ลงวันที่ '+thDate(C.bondDate):''].filter(Boolean).join(' ');
   const adv=advPct(C),ded=advDedPct(C);const v=(x)=>x===''||x==null?'':String(x);
   return {NO:v(p.contractNo&&toTH(p.contractNo)),WORK:v(p.name),PRICE:fp?fmtB(fp):'',PRICE_WORDS:fp?bahtText(fp):'',VAT:fp?fmtB(Math.round(fp*7/107*100)/100):'',VAT_WORDS:fp?bahtText(Math.round(fp*7/107*100)/100):'',
@@ -4246,12 +4256,12 @@ function repConCover(p){const C=conOf(p),st=S.settings,F=letterFont();const dd=c
    <table class="cvt"><tr><td>ผู้รับจ้าง</td><td>${esc(p.contractor||'....................')}</td></tr><tr><td>ผู้ว่าจ้าง</td><td>${esc(st.office||'แขวงทางหลวงกระบี่')}</td></tr></table>
    <table class="cvt r"><tr><td>สัญญาลงวันที่</td><td>${dd.sign?conDateAr(dd.sign):'....................'}</td></tr><tr><td>เวลาทำการ</td><td>${dd.dur?String(dd.dur)+' วัน':'....... วัน'}<br>(นับตั้งแต่วันเริ่มงาน)</td></tr>
    <tr><td>เริ่มงาน วันที่</td><td>${dd.start?conDateAr(dd.start):'....................'}</td></tr><tr><td>วันทำการเสร็จ</td><td>${dd.end?conDateAr(dd.end):'....................'}</td></tr>
-   <tr><td>ค่าก่อสร้างเป็นเงิน</td><td>${fp?fmt(fp)+' บาท':'.................... บาท'}</td></tr><tr><td>ค่าปรับวันละ</td><td>${fp?fmt(Math.round(fp*num(torOf(p).fineDaily||'0.10'))/100)+' บาท':'.................... บาท'}</td></tr></table>
+   <tr><td>ค่าก่อสร้างเป็นเงิน</td><td>${fp?fmt(fp)+' บาท':'.................... บาท'}</td></tr><tr><td>ค่าปรับวันละ</td><td>${fp?fmt(fineBaht(p,fp))+' บาท':'.................... บาท'}</td></tr></table>
    <div class="b" style="margin-top:6mm">คณะกรรมการตรวจรับพัสดุ</div>
    <table class="cvt w">${I.map((m,i)=>`<tr><td>${i+1}. ${esc(m.name)} ${esc(m.position||'')}</td><td>${esc(m.role||'')}</td></tr>`).join('')||'<tr><td>(ยังไม่มีรายชื่อในคำสั่งแต่งตั้ง)</td><td></td></tr>'}</table></div>`)}
 /* บันทึกรายการทำสัญญา (พ.๑-๐๕) */
 function repConMemo(p){const C=conOf(p),st=S.settings,F=letterFont();const dd=conDates(p);const fp=num(finalPrice(p));const A=signAmounts(p);const bk=(p.book&&p.book.booking)||{};
-  const by=C.by||(bk.signerName?`${bk.signerName} ${bk.signerSurname||''}`.trim():'');const fine=num(finalPrice(p))*num(torOf(p).fineDaily||'0.10')/100;
+  const by=C.by||(bk.signerName?`${bk.signerName} ${bk.signerSurname||''}`.trim():'');const fine=fineBaht(p,finalPrice(p));
   const L=(n,t)=>`<div class="cm"><span>${n}.</span><span>${t}</span></div>`,dot=(v,len=30)=>v?`<u class="cvu">${esc(v)}</u>`:'.'.repeat(len);
   return thDig(`<div class="paper ev con conmemo${wm()}" style="--lf:${esc(F.lf)};--ls:${F.ls}">
    <div style="text-align:right;line-height:1.2">พ.๑-๐๕<br>กรมทางหลวง<br>เริ่มใช้.......</div>
