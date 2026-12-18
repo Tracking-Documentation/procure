@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">263</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">264</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='263',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='264',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -570,7 +570,7 @@ const edHash=p=>{try{return JSON.stringify(p,(k,v)=>ED_SKIP.has(k)?undefined:v)}
 function edBase(p){if(p)EDH.set(p.id,edHash(p))}
 function edTrack(){const p=typeof P==='function'?P():null;if(!p||typeof tab==='undefined'||typeof PTABS==='undefined'||!PTABS.includes(tab)||typeof canEdit!=='function'||!canEdit())return;
   const h=edHash(p),b=EDH.get(p.id);EDH.set(p.id,h);if(b===undefined||b===h)return;
-  const u=(typeof me==='function'&&me())||{},sec=(TABS.find(x=>x[0]===tab)||[,tab])[1],at=nowStr(),who=u.name||u.username||'ผู้ใช้ในเครื่องนี้';
+  const u=(typeof edUser==='function'?edUser(p):(typeof me==='function'&&me()))||{},sec=(TABS.find(x=>x[0]===tab)||[,tab])[1],at=nowStr(),who=u.name||u.username||'ผู้ใช้ในเครื่องนี้';
   const L=Array.isArray(p.editLog)?p.editLog:[];const top=L[0];
   if(top&&top.user===(u.username||'')&&top.sec===sec&&Date.now()-(top.t||0)<15*60000){top.at=at;top.t=Date.now();top.n=(top.n||1)+1}
   else L.unshift({by:who,user:u.username||'',sec,at,t:Date.now(),n:1});
@@ -3516,7 +3516,7 @@ function inspDiff(a,b){a=inspSnapOf(a);b=inspSnapOf(b);const k=m=>fName(m.name),
   a.forEach(m=>{if(!B.has(k(m)))del.push(m.name)});
   return [add.length?'เพิ่ม '+add.join(', '):'',del.length?'ลบ '+del.join(', '):'',chg.length?'เปลี่ยน '+chg.join(' · '):''].filter(Boolean).join(' | ')}
 function inspLogAdd(c,e){c.log=c.log||[];c.log.unshift(e);c.log.length=Math.min(c.log.length,30)}
-function inspLogApp(p,note){const c=ordersOf(p).inspect;const cur=inspSnapOf(c.members);const u=me();const by=u?(u.name||u.username):'ผู้ใช้เครื่องนี้';const now=Date.now();
+function inspLogApp(p,note){const c=ordersOf(p).inspect;const cur=inspSnapOf(c.members);const u=stepEd.get(p.id+':inspect')||me();const by=u?(u.name||u.username):'ผู้ใช้เครื่องนี้';const now=Date.now();
   let base=[];try{base=JSON.parse(c._snap||'[]')}catch(e){}const L=c.log||[],last=L[0];
   if(last&&last.src==='app'&&last.by===by&&now-last.at<10*60000&&last.base){let b0=[];try{b0=JSON.parse(last.base)}catch(e){}const t=[inspDiff(b0,cur),note].filter(Boolean).join(' | ');last.at=now;last.what=t||last.what}
   else{const t=[inspDiff(base,cur),note].filter(Boolean).join(' | ');if(t)inspLogAdd(c,{src:'app',by,at:now,what:t,base:JSON.stringify(base)})}
@@ -3533,13 +3533,12 @@ function inspGuard(e){const p=P();if(!p||!inspSheet(p)||inspUnl.has(p.id)||!canE
 function inspUnlock(p){const needPw=central()||!!pwRec();
   const m=modal('⚠ ข้อมูลนี้ซิงก์จากชีตเดิม',`<p style="margin:0 0 8px">รายชื่อคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงานของโครงการนี้ <b>ดึงมาจากชีตระบบติดตามเดิม</b> (ซิงก์ทางเดียว ชีต → ระบบ ทุก 5 นาที)</p>
    <ul style="margin:0 0 10px;padding-left:20px;font-size:14px"><li>แก้ในหน้านี้ <b>จะไม่ไปแก้ในชีตเดิม</b></li><li>ถ้าภายหลังมีการแก้รายชื่อในชีตเดิม ค่าจากชีตจะทับค่าที่แก้ในหน้านี้</li><li>ควรแก้ที่ชีตเดิมเป็นหลัก แก้ในหน้านี้เฉพาะกรณีจำเป็น</li></ul>
-   ${needPw?`<p style="margin:0 0 6px">ใส่รหัสผ่าน${central()?'ของบัญชี '+esc(me()?.username||''):''}เพื่อยืนยันการแก้ไข</p><input class="i" type="password" id="isPw" autocomplete="current-password" style="width:100%">`:'<input type="hidden" id="isPw">'}<div id="isErr" class="gate-err"></div>`,
+   ${needPw?`<p style="margin:0 0 6px">${central()?'ผู้ที่จะแก้ไขใส่ชื่อผู้ใช้และรหัสผ่านของตัวเอง':'ใส่รหัสผ่านเพื่อยืนยันการแก้ไข'}</p>${whoHtml('isPw')}`:'<input type="hidden" id="isPw">'}<div id="isErr" class="gate-err"></div>`,
    `<button class="btn" data-mc type="button">ยกเลิก</button><button class="btn danger" data-mo type="button">ยืนยันแก้ไข</button>`);
   const q=s=>m.root.querySelector(s),i=q('#isPw');if(needPw)setTimeout(()=>i.focus(),50);
   const go_=async()=>{q('#isErr').textContent=needPw?'กำลังตรวจสอบ…':'';try{
-      if(central()){const j=await srvCall({action:'auth.recheck',password:i.value});saveAuth(j)}
-      else if(pwRec()){if(!(await pwCheck(i.value)))throw new Error('รหัสผ่านไม่ถูกต้อง')}
-      inspUnl.add(p.id);m.close();const y=window.scrollY;rOrders();window.scrollTo(0,y);toast('ปลดล็อกแล้ว · แก้ไขรายชื่อตรวจรับได้ (ไม่ส่งกลับไปที่ชีตเดิม)')}catch(e){q('#isErr').textContent=e.message;if(needPw)i.select()}};
+      const u=needPw?await whoCheck(m.root,'isPw','รายชื่อคณะกรรมการตรวจรับ · '+(p.name||'').slice(0,80)):(me()||{});
+      stepEd.set(p.id+':inspect',{username:u.username||'',name:u.name||u.username||''});inspUnl.add(p.id);m.close();const y=window.scrollY;rOrders();window.scrollTo(0,y);toast('ปลดล็อกแล้ว · แก้ไขรายชื่อตรวจรับได้ (ไม่ส่งกลับไปที่ชีตเดิม)')}catch(e){q('#isErr').textContent=e.message;if(needPw)i.select()}};
   q('[data-mc]').onclick=m.close;q('[data-mo]').onclick=go_;if(needPw)i.onkeydown=e=>{if(e.key==='Enter')go_()}}
 function rOrders(){const el=$('#v-orders');if(needProject(el))return;const p=P();const O=ordersOf(p);evOf(p);const SG=orderSigners();
   const people=peopleAll();const dup=(()=>{const a=ordMembers(p,'inspect').map(m=>fName(m.name)),b=ordMembers(p,'result').map(m=>fName(m.name));return [...new Set(b.filter(n=>n&&a.includes(n)))]})();
@@ -4712,14 +4711,24 @@ function stepBar(){try{const pv=P(),ev=$('#v-'+tab);if(pv&&ev&&PTABS.includes(ta
     :`<span>${saved?'✎ กำลังแก้ไขขั้นตอนที่บันทึกแล้ว — แก้เสร็จกดบันทึก':'ยังไม่ได้บันทึกขั้นตอน “'+esc(STEPS[tab])+'” · ข้อมูลที่กรอกเก็บไว้แล้ว กดบันทึกเพื่อยืนยันและล็อก'}</span><button class="btn pri sm" data-step="save" type="button">💾 บันทึก</button>`;
   el.prepend(b);b.querySelector('[data-step]').onclick=e=>e.currentTarget.dataset.step==='save'?stepSave():stepUnlock();
   const bs=el.querySelector('#btnSave');if(bs)bs.onclick=()=>lk?toast('ขั้นตอนนี้บันทึกแล้ว'):stepSave()}
-function stepSave(){const p=P();if(!p)return;p.saved=p.saved||{};p.saved[tab]=true;stepUnl.delete(p.id+':'+tab);touch(p);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(typeof syncSoon==='function')syncSoon();render();toast('บันทึกขั้นตอน “'+STEPS[tab]+'” แล้ว')}
+function stepSave(){const p=P();if(!p)return;p.saved=p.saved||{};p.saved[tab]=true;try{edTrack()}catch(e){}stepUnl.delete(p.id+':'+tab);stepEd.delete(p.id+':'+tab);touch(p);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(typeof syncSoon==='function')syncSoon();render();toast('บันทึกขั้นตอน “'+STEPS[tab]+'” แล้ว')}
+/* ปลดล็อกข้อมูลที่บันทึกแล้ว: ผู้ที่จะแก้ใส่ “ชื่อผู้ใช้และรหัสผ่านของตัวเอง” — ประวัติการแก้ไขบันทึกเป็นชื่อคนนั้น (แม้เครื่องจะเข้าระบบด้วยบัญชีอื่น) */
+var stepEd=new Map();
+const edUser=p=>{const o=p&&typeof tab!=='undefined'&&(stepEd.get(p.id+':'+tab)||(tab==='orders'&&stepEd.get(p.id+':inspect')));return o||((typeof me==='function'&&me())||{})};
+function whoHtml(id){if(!central())return `<input class="i" type="password" id="${id}" autocomplete="current-password" style="width:100%">`;const u=me()||{};
+  return `<div class="grid" style="grid-template-columns:1fr 1fr;gap:8px"><label class="f"><span>ชื่อผู้ใช้ของผู้ที่จะแก้ไข</span><input class="i" id="${id}U" value="${esc(u.username||'')}" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label class="f"><span>รหัสผ่าน</span><input class="i" type="password" id="${id}" autocomplete="current-password"></label></div><div class="muted" style="font-size:12.5px;margin-top:4px">ใครจะแก้ให้ใส่ชื่อผู้ใช้และรหัสผ่านของคนนั้น · ประวัติการแก้ไขจะบันทึกเป็นชื่อผู้ที่ใส่รหัส</div>`}
+async function whoCheck(root,id,what){const pw=root.querySelector('#'+id).value;
+  if(central()){const uEl=root.querySelector('#'+id+'U');const un=String(uEl&&uEl.value||'').trim().toLowerCase();const cur=me()||{};
+    if(!un||un===String(cur.username||'').toLowerCase()){const j=await srvCall({action:'auth.recheck',password:pw});saveAuth(j);return j.user||cur}
+    let j;try{j=await srvCall({action:'auth.editas',username:un,password:pw,what})}catch(e){if(/ไม่รองรับ|unknown|ไม่รู้จัก/i.test(e.message))throw new Error('เซิร์ฟเวอร์ยังไม่รองรับการแก้ไขในนามผู้ใช้อื่น — ผู้ดูแลระบบต้อง Deploy Code.gs เวอร์ชันใหม่');throw e}
+    if(!j.user)throw new Error('เซิร์ฟเวอร์ยังไม่รองรับการแก้ไขในนามผู้ใช้อื่น — ผู้ดูแลระบบต้อง Deploy Code.gs เวอร์ชันใหม่');return j.user}
+  if(pwRec()&&!(await pwCheck(pw)))throw new Error('รหัสผ่านไม่ถูกต้อง');return me()||{}}
 function stepUnlock(){const p=P();if(!p||document.querySelector('#stPw'))return;const t=tab;
-  const m=modal('ใส่รหัสผ่านเพื่อแก้ไข',`<p style="margin:0 0 8px">ขั้นตอน “${esc(STEPS[t])}” บันทึกแล้ว · ใส่รหัสผ่าน${central()?'ของบัญชี '+esc(me()?.username||''):''}เพื่อแก้ไข</p><input class="i" type="password" id="stPw" autocomplete="current-password" style="width:100%"><div id="stErr" class="gate-err"></div>`,`<button class="btn" data-mc type="button">ยกเลิก</button><button class="btn pri" data-mo type="button">ตกลง</button>`);
-  const q=s=>m.root.querySelector(s),i=q('#stPw');setTimeout(()=>i.focus(),50);
+  const m=modal('ยืนยันตัวตนเพื่อแก้ไข',`<p style="margin:0 0 8px">ขั้นตอน “${esc(STEPS[t])}” บันทึกแล้ว · ${central()?'ผู้ที่จะแก้ไขใส่ชื่อผู้ใช้และรหัสผ่านของตัวเอง':'ใส่รหัสผ่านเพื่อแก้ไข'}</p>${whoHtml('stPw')}<div id="stErr" class="gate-err"></div>`,`<button class="btn" data-mc type="button">ยกเลิก</button><button class="btn pri" data-mo type="button">ตกลง</button>`);
+  const q=s=>m.root.querySelector(s),i=q('#stPw');setTimeout(()=>i.focus(),50);const uI=q('#stPwU');if(uI)uI.onkeydown=e=>{if(e.key==='Enter')i.focus()};
   const go_=async()=>{q('#stErr').textContent='กำลังตรวจสอบ…';try{
-      if(central()){const j=await srvCall({action:'auth.recheck',password:i.value});saveAuth(j)}
-      else if(pwRec()){if(!(await pwCheck(i.value)))throw new Error('รหัสผ่านไม่ถูกต้อง')}
-      stepUnl.add(p.id+':'+t);m.close();render();toast('แก้ไขได้แล้ว · แก้เสร็จกดบันทึก')}catch(e){q('#stErr').textContent=e.message;i.select()}};
+      const u=await whoCheck(m.root,'stPw','ขั้นตอน “'+STEPS[t]+'” · '+(p.name||'').slice(0,80));
+      stepUnl.add(p.id+':'+t);stepEd.set(p.id+':'+t,{username:u.username||'',name:u.name||u.username||''});m.close();render();toast('แก้ไขได้แล้วในนาม '+(u.name||u.username||'')+' · แก้เสร็จกดบันทึก')}catch(e){q('#stErr').textContent=e.message;i.select()}};
   q('[data-mc]').onclick=m.close;q('[data-mo]').onclick=go_;i.onkeydown=e=>{if(e.key==='Enter')go_()}}
 const STEP_OK='[data-stxl],[data-cmxl],[data-dk],.dk summary,[data-pdf],[data-cbren],[data-cbplan],[data-tword],#btnDocx,#oPeople,#rqGoBoq,[data-axl],#oLgSync,#oLgSync2,#oLoad,[data-oprint],#oTplEdit,[data-fview],.stepbar,[data-goto],[data-print],[data-word],[data-signprint],[data-tab],#rqPrint,#evPrint,#btnPrint,#bPrint,#certPrint,#btnLetter,#btnSave,a[href],#modalRoot';
 function stepGuard(e){if(!STEPS[tab]||!stepLocked(tab))return;const t=e.target.closest&&e.target.closest('input,select,textarea,button,[contenteditable="true"]');

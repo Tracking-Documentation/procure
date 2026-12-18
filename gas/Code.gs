@@ -335,6 +335,19 @@ function handleAuth_(d) {
     if (hashPw_(d.password, me.salt) !== me.hash) { audit_(me.username, 'recheck', 'รหัสผ่านไม่ถูกต้อง', false); Utilities.sleep(800); throw new Error('รหัสผ่านไม่ถูกต้อง'); }
     return { ok: true, token: makeToken_(me), user: pubUser_(me), days: SESSION_DAYS };
   }
+  /* แก้ไขข้อมูลที่บันทึกแล้วในนามผู้ใช้คนอื่นบนเครื่องเดียวกัน: ตรวจชื่อผู้ใช้+รหัสผ่านของผู้ที่จะแก้ (ไม่เปลี่ยนการเข้าสู่ระบบของเครื่อง) */
+  if (a === 'auth.editas') {
+    const username = normUser_(d.username), cache = CacheService.getScriptCache(), ck = 'fail:' + username, fails = +cache.get(ck) || 0;
+    if (fails >= 5) { audit_(username, 'editas', 'ถูกล็อก (ผิดเกิน 5 ครั้ง)', false); throw new Error('กรอกรหัสผิดหลายครั้ง กรุณารอ 10 นาทีแล้วลองใหม่'); }
+    const u = findUser_(username);
+    if (!u || u.active !== 'Y' || hashPw_(d.password, u.salt) !== u.hash) {
+      cache.put(ck, String(fails + 1), 600); audit_(username, 'editas', 'ยืนยันเพื่อแก้ไข · รหัสผ่านไม่ถูกต้อง (เครื่องของ ' + me.username + ')', false); Utilities.sleep(800);
+      throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+    }
+    cache.remove(ck); needEdit_(u);
+    audit_(u.username, 'editas', 'ยืนยันตัวตนเพื่อแก้ไข ' + String(d.what || '').replace(/[<>]/g, '').slice(0, 150) + (u.username !== me.username ? ' (บนเครื่องที่เข้าระบบด้วย ' + me.username + ')' : ''));
+    return { ok: true, user: pubUser_(u) };
+  }
   /* ติดตั้งแอปบนเครื่องใหม่: ตรวจรหัสผ่าน แล้วส่งรหัสติดตั้งไปอีเมลของผู้ดูแลระบบ (บัญชี admin ที่ใช้งานอยู่และมีอีเมล) */
   if (a === 'install.start') {
     if (hashPw_(d.password, me.salt) !== me.hash) { audit_(me.username, 'install', 'ขอติดตั้งแอป · รหัสผ่านไม่ถูกต้อง', false); Utilities.sleep(800); throw new Error('รหัสผ่านไม่ถูกต้อง'); }
@@ -532,7 +545,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents || '{}');
     if (/^(auth|users|data|files|legacy|audit|install)\./.test(d.action || '')) {
-      const write = !/^(auth\.login|auth\.me|auth\.verify|auth\.resend|auth\.recheck|auth\.mfaStart|users\.list|data\.pull|files\.get|files\.upload|legacy\.pull|audit\.list|install\.start|install\.confirm)$/.test(d.action);
+      const write = !/^(auth\.login|auth\.me|auth\.verify|auth\.resend|auth\.recheck|auth\.editas|auth\.mfaStart|users\.list|data\.pull|files\.get|files\.upload|legacy\.pull|audit\.list|install\.start|install\.confirm)$/.test(d.action);
       const lk = write ? LockService.getScriptLock() : null; if (lk) lk.waitLock(25000);
       try { return json_(handleAuth_(d)); }
       catch (err) { return json_({ ok: false, error: String(err.message || err), relogin: !!err.relogin }); }
