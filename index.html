@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">260</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">261</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='260',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='261',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3721,7 +3721,14 @@ function torRuns(r,vals,p){return (r||[]).map(x=>{const [t,f]=typeof x==='string
 function torLabel(h){return h.replace(/^((?:<[bu]>)*)((?:[0-9๐-๙]+\.)+[0-9๐-๙]*|\((?:[0-9๐-๙.]+|[ก-ฮ])\)|[-✓])[ \u00a0]+/,(m,t,l)=>`${t}<span class="tlb">${l} </span>`)}
 function torHtmlRuns(R){return R.map(([t,f])=>{let h=torEsc(t);if(!h)return '';if(f&1)h=`<b>${h}</b>`;if(f&2)h=`<u>${h}</u>`;return h}).join('')}
 /* ช่องลงนามคณะกรรมการ TOR: ประธานอยู่กลาง แล้วกรรมการแถวละ 2 คน (แทนช่องลงนามตายตัว 3 ช่องในแม่แบบ) */
-function torTplList(T,doc,p){const src=T[doc];if(doc!=='tor')return src;const J=o=>JSON.stringify(o.r||'');
+/* ไม่ใส่หลักเกณฑ์ บ.๑/๑๕๑/๒๕๔๙: ตัดข้อคุณสมบัติ (TOR ๓.๑๔ / เอกสารประกวดราคา ๒.๑๔) และเอกสารแนบท้าย แล้วเลื่อนเลขข้อที่ตามมา */
+const Q151_CL=/ไม่ขาดคุณสมบัติตามหลักเกณฑ์การพิจารณาคุณสมบัติผู้มีสิทธิ์เสนอราคา/,Q151_AT=/บ\.๑\/๑๕๑\/๒๕๔๙/;
+function tplNoQ151(src,doc,p){const J=o=>JSON.stringify(o.r||'');const sec=doc==='tor'?'๓':'๒';const pl=torPlant(p);const att=pl?18:15;
+  const dn=(pre,n,min)=>{const v=thN(n);return v>min?pre+toTH(String(v-1)):null};
+  const fix=t=>{t=t.replace(new RegExp('^([\\t \\u200b]*'+sec+'\\.)([๐-๙]+)(?![๐-๙.])'),(m,a,n)=>dn(a,n,14)||m);
+    if(doc==='bid'||doc==='tor'){t=t.replace(/^([\t \u200b]*๑\.)([๐-๙]+)(?![๐-๙.])/,(m,a,n)=>doc==='bid'?(dn(a,n,att)||m):m);t=t.replace(/(ข้อ\s*๑\.)([๐-๙]+)(?![๐-๙.])/g,(m,a,n)=>dn(a,n,att)||m)}return t};
+  return src.filter(o=>!(o.r&&(Q151_CL.test(J(o))||(doc==='bid'&&Q151_AT.test(J(o)))))).map(o=>{if(!o.r)return o;return Object.assign({},o,{r:o.r.map(x=>typeof x==='string'?fix(x):[fix(x[0]),...x.slice(1)])})})}
+function torTplList(T,doc,p){let src=T[doc];if(torOf(p).q151===false&&(doc==='tor'||doc==='bid'))src=tplNoQ151(src,doc,p);if(doc!=='tor')return src;const J=o=>JSON.stringify(o.r||'');
   const i1=src.findIndex(o=>/\(ลงชื่อ\)[.]+ประธานกรรมการ/.test(J(o)));const i2=src.findIndex(o=>J(o).includes('TOR_MEMBER2_NAME'));
   if(i1<0||i2<i1)return src;return [...src.slice(0,i1),{blk:'TOR_SIGS'},...src.slice(i2+1)]}
 function torSigs(p){const tm=(ordMembers(p,'tor')||[]).filter(m=>m&&(m.name||m.position));const td='border:none;padding:0;background:none';const dots='..............................';
@@ -3820,7 +3827,7 @@ function torCard(p){const T=torOf(p);const bond=torBond(p);const tm=ordMembers(p
     ${qualBox(p)}
     ${T.workType==='maintain'?torMtBox(p):''}
     ${T.workType!=='maintain'&&T.workType!=='other'?(T.useRecord?(()=>{const bud=num(p.budget),amt=torRecAmt(p),pc=num(T.recordAmt)&&bud?Math.round(num(T.recordAmt)/bud*10000)/100:(num(T.recordPct)||'');return `<label class="f s2"><span>ผลงาน ร้อยละของวงเงิน (≤ 50 · ว 214)</span><input class="i r" id="recPct" type="number" min="0" max="50" step="0.01" value="${pc}" placeholder="50"></label><label class="f s3"><span>วงเงินผลงานไม่น้อยกว่า (บาท)</span><input class="i r" id="recAmt" data-money value="${amt?fmt(amt):''}"></label><div class="s12 muted" id="recNote" style="font-size:12.5px;margin-top:-4px">${bud?`${pc||50}% ของวงเงินงบประมาณ ${fmt(bud)} บาท = <b>${fmt(amt)}</b> บาท · แก้ช่องบาทเองได้ (ระบบคำนวณร้อยละกลับให้)`:'ยังไม่มีวงเงินงบประมาณ'}</div>`})():'<div class="s4"></div>'):''}
-    <div class="s12 row" style="gap:16px;flex-wrap:wrap;margin:0">${ck('plant','ต้องมีโรงงานผสมแอสฟัลต์ (Plant)',torPlant(p))}${ck('k','มีการปรับราคาค่างานก่อสร้าง (ค่า K)',T.k)}${ck('green','กำหนดพัสดุที่เป็นมิตรกับสิ่งแวดล้อม (ว 831)',T.green)}</div>
+    <div class="s12 row" style="gap:16px;flex-wrap:wrap;margin:0">${ck('plant','ต้องมีโรงงานผสมแอสฟัลต์ (Plant)',torPlant(p))}${ck('k','มีการปรับราคาค่างานก่อสร้าง (ค่า K)',T.k)}${ck('green','กำหนดพัสดุที่เป็นมิตรกับสิ่งแวดล้อม (ว 831)',T.green)}${ck('q151','ใส่หลักเกณฑ์คุณสมบัติผู้มีสิทธิ์เสนอราคา (คำสั่งกรมทางหลวง บ.๑/๑๕๑/๒๕๔๙)',T.q151!==false)}</div>${T.q151===false?'<div class="s12 muted" style="font-size:13px;margin:-4px 0 0">ไม่ใส่: ตัด TOR ข้อ ๓.๑๔ · เอกสารประกวดราคา ข้อ ๒.๑๔ และเอกสารแนบท้ายหลักเกณฑ์ บ.๑/๑๕๑/๒๕๔๙ แล้วเลื่อนเลขข้อถัดไปขึ้นให้</div>':''}
     ${(()=>{const g=greenMatch(p);const hint=[g.cement.length?`ปูนซีเมนต์/คอนกรีต ${g.cement.length} รายการ`:'',g.paint.length?`สี/ตีเส้น ${g.paint.length} รายการ`:''].filter(Boolean).join(' · ');const tip=[...g.cement,...g.paint].slice(0,8).map(i=>i.name).join('\n');
       if(!T.green)return hint?`<div class="s12 muted" style="font-size:12.5px;margin-top:-4px" title="${esc(tip)}">🌿 BOQ มีรายการที่อาจเข้าข่าย ว 831 (${esc(hint)}) — ตรวจกับบัญชีกรมควบคุมมลพิษ (gp.pcd.go.th) ถ้าคุณลักษณะตรงวัตถุประสงค์ ให้ติ๊ก “กำหนดพัสดุที่เป็นมิตรกับสิ่งแวดล้อม”</div>`:'';
       return `<div class="s12" style="background:#f1f8ef;border:1px solid #cfe5c8;border-radius:8px;padding:8px 12px;font-size:13.5px"><div class="row" style="gap:16px;flex-wrap:wrap;margin:0 0 6px"><b>🌿 รายการพัสดุ (ว 831 ข้อ 2.1)</b>${ck('greenCement','ปูนซีเมนต์และผลิตภัณฑ์ปูนซีเมนต์',T.greenCement!==false)}${ck('greenPaint','สี',T.greenPaint!==false)}</div>
