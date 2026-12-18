@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">268</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">269</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='268',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='269',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -4467,8 +4467,10 @@ async function papersToXlsx(html,title){const X=await loadExcelJS();const wb=new
   finally{host.remove()}}
 /* คัดลอกรายชื่อคณะกรรมการของโครงการนี้ไปใช้กับโครงการอื่นทั้งหมด (ข้ามขั้นตอนที่บันทึกแล้วได้) */
 function cmApplyDialog(src){const KS=['tor','price','result','inspect'];const cnt=k=>ordMembers(src,k).filter(m=>String(m.name||'').trim()).length;
-  const others=(S.projects||[]).filter(q=>q.id!==src.id);
-  const m=modal('ใช้รายชื่อคณะกรรมการชุดนี้กับทุกโครงการ',`<div class="muted" style="font-size:13.5px;margin-bottom:8px">ต้นแบบ: <b>${esc(src.name||'')}</b> → อีก <b>${others.length}</b> โครงการ · คัดลอกชื่อ ตำแหน่ง และตำแหน่งในคณะกรรมการ (ไม่คัดลอกเลขที่คำสั่งและวันที่)</div>
+  const all=(S.projects||[]).filter(q=>q.id!==src.id);const auOf=q=>(prepOf(q).authority||authSuggest(q))==='region'?'region':'district';let others=all;
+  const nD=all.filter(q=>auOf(q)==='district').length,nR=all.length-nD;
+  const m=modal('ใช้รายชื่อคณะกรรมการชุดนี้กับทุกโครงการ',`<div class="muted" style="font-size:13.5px;margin-bottom:8px">ต้นแบบ: <b>${esc(src.name||'')}</b> · คัดลอกชื่อ ตำแหน่ง และตำแหน่งในคณะกรรมการ (ไม่คัดลอกเลขที่คำสั่งและวันที่)</div>
+   <div class="row" style="gap:16px;margin:0 0 8px;flex-wrap:wrap"><b>ใช้กับ:</b><label class="switch"><input type="radio" name="cmScope" value="all" checked> ทุกโครงการ (${all.length})</label><label class="switch"><input type="radio" name="cmScope" value="district"> เฉพาะอำนาจแขวง (${nD})</label><label class="switch"><input type="radio" name="cmScope" value="region"> เฉพาะอำนาจเขต (${nR})</label></div>
    ${KS.map(k=>`<label class="switch" style="display:flex;margin:6px 0"><input type="checkbox" data-ck="${k}" ${k!=='inspect'&&cnt(k)?'checked':''} ${cnt(k)?'':'disabled'}> ${esc(ORD_KINDS[k].t)} <span class="muted" style="font-size:12.5px">(${cnt(k)} คน)</span></label>`).join('')}
    <label class="switch" style="display:flex;margin:6px 0 6px 26px"><input type="checkbox" id="cmNoChair" checked> <span>พิจารณาผล: <b>ไม่รวมประธานกรรมการ</b> <span class="muted" style="font-size:12.5px">(คงประธานเดิมของแต่ละโครงการไว้ ถ้ายังไม่มีจะเว้นแถวประธานว่างไว้กรอก)</span></span></label>
    <hr style="border:none;border-top:1px solid var(--line);margin:10px 0">
@@ -4477,6 +4479,7 @@ function cmApplyDialog(src){const KS=['tor','price','result','inspect'];const cn
    `<button class="btn" data-mc type="button">ยกเลิก</button><button class="btn pri" data-mo type="button">ใช้กับทุกโครงการ</button>`);
   const q=x=>m.root.querySelector(x);q('[data-mc]').onclick=m.close;
   q('[data-mo]').onclick=()=>{const sel=KS.filter(k=>{const c=m.root.querySelector(`[data-ck="${k}"]`);return c&&c.checked});if(!sel.length)return toast('ยังไม่ได้เลือกคณะกรรมการ');
+    const sc=(m.root.querySelector('input[name="cmScope"]:checked')||{}).value||'all';others=sc==='all'?all:all.filter(x=>auOf(x)===sc);if(!others.length)return toast('ไม่มีโครงการตามที่เลือก');
     const noChair=q('#cmNoChair').checked,skip=q('#cmSkip').checked;const cp=L=>L.filter(x=>String(x.name||'').trim()).map(x=>({name:x.name,position:x.position||'',role:x.role||'กรรมการ'}));
     const SO=ordersOf(src);let np=0,sk=0;
     others.forEach(t=>{let ch=0;const TO=ordersOf(t);
