@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">270</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">271</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='270',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='271',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3387,13 +3387,19 @@ function ordersOf(p){if(!p.orders){const L=(p.legacy&&p.legacy.committees)||{};c
   const O=p.orders;const I=O.inspect;if(I&&(I.chair!==undefined||I.supervisors)){const r=(x,role)=>x&&x.name?{name:x.name,position:x.position||'',role}:null;
     O.inspect={no:I.no||'',date:I.date||'',members:[r(I.chair,'ประธานกรรมการ'),...(I.members||[]).map(x=>r(x,'กรรมการ')),...(I.supervisors||[]).map(x=>r(x,'ผู้ควบคุมงาน')),...(I.assistants||[]).map(x=>r(x,'ผู้ช่วยผู้ควบคุมงาน'))].filter(Boolean)}}
   ['inspect','tor','price'].forEach(k=>{O[k]=Object.assign({no:'',date:'',members:[]},O[k]||{})});
-  if(!O.inspect.members.length&&!O._seeded){const A=inspFromAssign(p);if(A.length){O.inspect.members=A;O._seeded=1}}O.result=Object.assign({no:'',date:''},O.result||{});return O}
+  if(!O.inspect.members.length&&!O._seeded){const A=inspFromAssign(p);if(A.length){O.inspect.members=A;O._seeded=1}}try{if(nickResolve(O.inspect.members))O.inspect._snap=JSON.stringify(inspSnapOf(O.inspect.members))}catch(e){}O.result=Object.assign({no:'',date:''},O.result||{});return O}
 /* ตารางผู้รับผิดชอบเดิม (ป/ก/ค/ผช ตามชื่อย่อในแผ่น “รายชื่อกรรมการ”) → คณะกรรมการตรวจรับและผู้ควบคุมงาน */
 const ASSIGN_ROLE={'ป':['ประธานกรรมการ',0],'ก':['กรรมการ',1],'1':['กรรมการ',1],'ค':['ผู้ควบคุมงาน',2],'ผช':['ผู้ช่วยผู้ควบคุมงาน',3]};
-const nickKey=x=>String(x||'').replace(/\(.*?\)/g,'').replace(/\s+/g,'').trim();
+function nickKey(x){return String(x||'').replace(/\(.*?\)/g,'').replace(/\s+/g,'').trim()}
+/* หาชื่อเต็มจากชื่อย่อ (แผ่น “รายชื่อกรรมการ”) — ไม่สนเว้นวรรค จุด ขีด และวงเล็บต่างกันเล็กน้อย เช่น “ชอ/เบนซ์ (พร.)” = “ชอ/เบนซ์ (พร)” */
+function nickNorm(x){return String(x||'').replace(/[\s.\-–]/g,'').toLowerCase()}
+function nickFind(list,nick,getNick){const a=nickNorm(nick);if(!a)return null;let h=list.filter(x=>nickNorm(getNick(x))===a);if(h.length===1)return h[0];
+  const b=nickNorm(nickKey(nick));h=list.filter(x=>nickNorm(nickKey(getNick(x)))===b);return h.length===1?h[0]:null}
+/* ชื่อกรรมการที่ยังเป็นชื่อย่อ (ซิงก์มาก่อนแก้) → แทนด้วยชื่อ-สกุลและตำแหน่งจากทำเนียบ */
+function nickResolve(L){const PL=(S.settings.people||[]).filter(x=>x.nick&&x.name);let n=0;(L||[]).forEach(m=>{if(!m||!m.name||m.position)return;const h=nickFind(PL,m.name,x=>x.nick);if(h&&fName(h.name)!==fName(m.name)){m.name=h.name;m.position=h.position||'';n++}});return n}
 function inspFromAssign(p){const A=p.legacy&&p.legacy.assign;if(!A)return [];const PL=S.settings.people||[];
   return Object.entries(A).map(([nk,code])=>{const R=ASSIGN_ROLE[String(code).trim()]||(/^ผช/.test(code)?ASSIGN_ROLE['ผช']:null);if(!R)return null;
-    const hit=PL.find(x=>x.nick&&nickKey(x.nick)===nickKey(nk));return {name:hit?hit.name:nickKey(nk),position:hit?hit.position:'',role:R[0],_o:R[1]}})
+    const hit=nickFind(PL.filter(x=>x.nick),nk,x=>x.nick);return {name:hit?hit.name:nickKey(nk),position:hit?hit.position:'',role:R[0],_o:R[1]}})
    .filter(Boolean).sort((a,b)=>a._o-b._o).map(({_o,...m})=>m)}
 /* ชุดพิจารณาผลใช้รายชื่อเดียวกับแท็บพิจารณาผล (p.committee) */
 function ordMembers(p,k){const O=ordersOf(p);if(k!=='result')return O[k].members;return (p.committee||[]).filter(m=>m.name).map(m=>({name:m.name,position:m.position,role:String(m.role||'กรรมการ').replace(/ฯ$/,'')}))}
@@ -4868,7 +4874,7 @@ function parseLegacy(X,wb){const rows=n=>sheetAOA(X,wb.Sheets[n]);
   const M=rows(mainName),H=M[0].map(lgStr);const off=/ผู้ช่วย/.test(H[37]||'')?1:0;const C=i=>i>=37?i+off:i;
   const egpCol=H.findIndex(x=>/e-GP/i.test(x));
   const people={};if(wb.SheetNames.includes('รายชื่อกรรมการ'))rows('รายชื่อกรรมการ').slice(1).forEach(r=>{const k=lgStr(r[0]);if(k)people[k]={name:lgStr(r[1]),position:lgStr(r[2])}});
-  const who=nick=>{const p=people[nick];return p&&p.name?{name:p.name,position:p.position,nick}:{name:nick,position:'',nick}};
+  const who=nick=>{let p=people[nick];if(!p){const k=nickFind(Object.keys(people),nick,x=>x);if(k)p=people[k]}return p&&p.name?{name:p.name,position:p.position,nick}:{name:nick,position:'',nick}};
   const items={};if(wb.SheetNames.includes('ข้อมูลและผลงาน')){const R=rows('ข้อมูลและผลงาน');const h=R[0].map(lgStr);const ix=k=>h.findIndex(x=>x.startsWith(k));
     const cC=ix('รหัสโครงการ'),cS=ix('ลำดับ'),cN=ix('รายการ'),cU=ix('หน่วย'),cQ=ix('ปริมาณ'),cSt=ix('มาตรฐาน'),cCo=ix('ค่างานต้นทุน'),cF=ix('Factor');let curCode='',last=null;
     R.slice(1).forEach(r=>{const code=lgId(r[cC]);const name=lgStr(r[cN]);if(code)curCode=code;if(!curCode||!name)return;const seq=parseInt(lgDigits(r[cS]),10);
