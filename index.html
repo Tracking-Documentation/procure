@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">272</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">273</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='272',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='273',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -1607,7 +1607,7 @@ function papersToDocx(html,cfg,key){const K=pgK(cfg,key);
   (B.media||[]).forEach(m=>{const bin=atob(m.src.split(',')[1]||'');const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);files.push(['word/media/'+m.name,u])});
   return zipStore(files)}
 function wordDocsList(p){const b=basisOf(p);const r=compute(p,b.price);
-  const L=[['req','บันทึกขออนุมัติซื้อ/จ้าง',()=>repReq(p)],...ORD_REPORTS.map(x=>[x[0],x[1],()=>x[2](p)]),['nego','ใบขอต่อรองราคา',()=>repNego(p,r,b)],['letter','หนังสือขอต่อรองราคา',()=>repLetter(p,r)],['notice','แบบแจ้งผลผู้เสนอราคา',()=>repNotice(p)]];
+  const L=[['req','บันทึกขออนุมัติซื้อ/จ้าง',()=>repReq(p)],['apm','บันทึกขออนุมัติดำเนินการจ้าง (e-bidding)',()=>repApm(p)],...ORD_REPORTS.map(x=>[x[0],x[1],()=>x[2](p)]),['nego','ใบขอต่อรองราคา',()=>repNego(p,r,b)],['letter','หนังสือขอต่อรองราคา',()=>repLetter(p,r)],['notice','แบบแจ้งผลผู้เสนอราคา',()=>repNotice(p)]];
   const map=EVMAP();
   evOf(p);EVAL_DOCS.forEach(([k,l])=>{if(evApplies(p,k))return;L.push([k,l,()=>map[k](p)])});
   L.push(['mid','แบบสรุปราคากลาง',()=>repMid(p,r,b)],['sign','หนังสือเรียกลงนามในสัญญา',()=>repSign(p)],['contract','แบบแสดงรายการ ปริมาณงาน และราคา (แนบท้ายสัญญา)',()=>repConBoq(p,r,b)]);
@@ -1756,13 +1756,13 @@ function resultBody(p,r,b){
 function rowsWithHeads(p,r){const out=[];let i=0;for(const it of p.items){if(it.kind==='heading'){if(it.name)out.push({head:it.name})}else out.push(r.rows[i++])}return out}
 
 /* ================= reports ================= */
-const RP_G=[['ขั้นเตรียมการ (TOR / เอกสารประกวดราคา)','#2f6fd6',k=>/^(tor_|bx_|attach$|boqform$|dmg$)/.test(k)],['ขออนุมัติซื้อ/จ้าง','#0f8f86',k=>k==='req'],['คำสั่งแต่งตั้ง','#7b4bc4',k=>/^ord_|^insp_memo$/.test(k)],['พิจารณาผล','#b7791f',k=>k==='eval'||k==='notice'||k==='cmp'],['ต่อรองราคา','#d9622b',k=>k==='nego'||k==='letter'||k==='pack'],['ผลการปรับลดราคา','#2e8b3e',k=>k==='mid'],['เรียกลงนามสัญญา','#b0283b',k=>/^(sign|contract|annex3_con|condetail|con_)/.test(k)],['รับรองผลงาน','#4b6584',k=>/^cert/.test(k)]];
-const RP_ORDER={cmp:-1,eval:0,notice:1,nego:0,letter:1,sign:0,contract:1,annex3_con:2,condetail:3,con_cover:4,con_body:5,con_memo:6,con_reg:7,con_all:8};
+const RP_G=[['ขั้นเตรียมการ (TOR / เอกสารประกวดราคา)','#2f6fd6',k=>/^(tor_|bx_|attach$|boqform$|dmg$)/.test(k)],['ขออนุมัติซื้อ/จ้าง','#0f8f86',k=>k==='req'||k==='apm'],['คำสั่งแต่งตั้ง','#7b4bc4',k=>/^ord_|^insp_memo$/.test(k)],['พิจารณาผล','#b7791f',k=>k==='eval'||k==='notice'||k==='cmp'],['ต่อรองราคา','#d9622b',k=>k==='nego'||k==='letter'||k==='pack'],['ผลการปรับลดราคา','#2e8b3e',k=>k==='mid'],['เรียกลงนามสัญญา','#b0283b',k=>/^(sign|contract|annex3_con|condetail|con_)/.test(k)],['รับรองผลงาน','#4b6584',k=>/^cert/.test(k)]];
+const RP_ORDER={apm:1,cmp:-1,eval:0,notice:1,nego:0,letter:1,sign:0,contract:1,annex3_con:2,condetail:3,con_cover:4,con_body:5,con_memo:6,con_reg:7,con_all:8};
 function rpGroups(segs){const G=RP_G.map(([t,c],i)=>({t,c,n:i+1,items:[]}));const other={t:'อื่น ๆ',c:'#6b6b6b',n:G.length+1,items:[]};
   segs.forEach(x=>{if(x[0]==='all')return;const i=RP_G.findIndex(g=>g[2](x[0]));(i>=0?G[i]:other).items.push(x)});
   G.forEach(g=>g.items.sort((a,b)=>(RP_ORDER[a[0]]??50)-(RP_ORDER[b[0]]??50)));
   const out=G.filter(g=>g.items.length);if(other.items.length)out.push(other);out.push({t:'รวมทุกเอกสาร',c:'#555',n:out.length+1,items:[['all','ทั้งหมด (ต่อรอง–แนบท้ายสัญญา)']]});return out}
-const rpSegs=()=>[['req','ขออนุมัติซื้อ/จ้าง'],...ORD_REPORTS.map(x=>[x[0],x[1]]),['nego','ใบขอต่อรองราคา'],['letter','หนังสือขอต่อรองราคา'],['notice','แบบแจ้งผลผู้เสนอราคา'],['eval','เอกสารพิจารณาผล'],['mid','แบบสรุปราคากลาง (ว 651)'],['sign','หนังสือเรียกลงนามในสัญญา'],['contract','แบบแสดงรายการ ปริมาณงาน และราคา (แนบท้ายสัญญา)'],['cert','หนังสือรับรองผลงาน'],['all','ทั้งหมด']];
+const rpSegs=()=>[['req','ขออนุมัติซื้อ/จ้าง'],['apm','บันทึกขออนุมัติดำเนินการจ้าง (e-bidding)'],...ORD_REPORTS.map(x=>[x[0],x[1]]),['nego','ใบขอต่อรองราคา'],['letter','หนังสือขอต่อรองราคา'],['notice','แบบแจ้งผลผู้เสนอราคา'],['eval','เอกสารพิจารณาผล'],['mid','แบบสรุปราคากลาง (ว 651)'],['sign','หนังสือเรียกลงนามในสัญญา'],['contract','แบบแสดงรายการ ปริมาณงาน และราคา (แนบท้ายสัญญา)'],['cert','หนังสือรับรองผลงาน'],['all','ทั้งหมด']];
 let PDF_AUTO=false;
 /* ปุ่ม PDF ในแต่ละขั้นตอน: เปิดเอกสารแล้วสั่งพิมพ์ (เลือก “บันทึกเป็น PDF”) */
 const PDF_TAB={prep:0,req:1,orders:2,eval:3,nego:4,result:5,sign:6,cert:7};
@@ -1810,7 +1810,7 @@ function rReport(){
       <div class="muted" style="font-size:12.5px">เอกสารทุกฉบับใช้ 16 pt (ปกสัญญา 18 pt) ตามแบบ · เปลี่ยนเฉพาะเอกสารนี้ได้ ใช้กับทุกโครงการ · มีผลกับพรีวิว การพิมพ์/PDF และไฟล์ Word · ค่าเริ่มต้น A4 แนวตั้ง/แนวนอนตามแบบเอกสาร · ถ้าเปลี่ยนขนาดกระดาษ ให้เลือกขนาดเดียวกันในหน้าต่างพิมพ์ด้วย</div></details>
      <details class="rp-x" style="margin-top:8px"><summary>เคล็ดลับการพิมพ์</summary><div class="muted" style="font-size:12.5px">ถ้ากระดาษมีวันที่/ชื่อเว็บที่หัวหรือท้ายหน้า: ในหน้าต่างพิมพ์ กด “การตั้งค่าเพิ่มเติม” แล้วเอาเครื่องหมายออกจาก “ส่วนหัวและส่วนท้าย” และตั้ง “ระยะขอบ” เป็น “ค่าเริ่มต้น” (ตั้งครั้งเดียว Chrome จะจำไว้) · ถ้ากดพิมพ์แล้วไม่มีหน้าต่างพิมพ์ แสดงว่ากำลังเปิดในหน้าตัวอย่าง ให้ติดตั้งหรือเปิดแอปเต็มหน้าจอก่อน (กด Ctrl+P ได้เช่นกัน)</div></details></div></div>
   <details class="rp-x no-print" id="rpWord" ${el._w?'open':''}><summary>⤓ ดาวน์โหลดเป็นไฟล์ Word (แยกไฟล์)</summary>${wordPanel(p)}</details>
-  ${EDM&&canEdit()?edRibbon():''}<div class="rp-prev"><div class="paper-wrap" id="printArea">${ORD_REPORTS.some(x=>x[0]===reportSel)?ORD_REPORTS.find(x=>x[0]===reportSel)[2](p):reportSel==='req'?repReq(p):(reportSel==='all'?repReq(p):'')+(r.errors.length?`<div class="note bad">${r.errors.map(esc).join('<br>')}</div>`:
+  ${EDM&&canEdit()?edRibbon():''}<div class="rp-prev"><div class="paper-wrap" id="printArea">${ORD_REPORTS.some(x=>x[0]===reportSel)?ORD_REPORTS.find(x=>x[0]===reportSel)[2](p):reportSel==='req'?repReq(p):reportSel==='apm'?repApm(p):(reportSel==='all'?repReq(p):'')+(r.errors.length?`<div class="note bad">${r.errors.map(esc).join('<br>')}</div>`:
     (['nego','all'].includes(reportSel)?repNego(p,r,b):'')+(['letter','pack','all'].includes(reportSel)?repLetter(p,r):'')+(reportSel==='pack'?repNego(p,r,b):'')+(['notice','all'].includes(reportSel)?repNotice(p):'')+(['eval','all'].includes(reportSel)?repEval(p):'')+(['mid','all'].includes(reportSel)?repMid(p,r,b):'')+(['sign','all'].includes(reportSel)?repSign(p):'')+(['contract','all'].includes(reportSel)?repConBoq(p,r,b):'')+(['cert','all'].includes(reportSel)?repCertAll(p):''))}</div></div></div></div>`;
   {const q=$('#rpQ');const fl=()=>{const v=q.value.trim().toLowerCase();el._q=q.value;$$('.rp-g',el).forEach(g=>{let n=0;g.querySelectorAll('.rp-it').forEach(b=>{const ok=!v||b.dataset.q.includes(v);b.hidden=!ok;if(ok)n++});g.hidden=!n})};q.oninput=fl;fl();
    $('#rpWord').ontoggle=e=>{el._w=e.target.open};const on=$('.rp-it.on',el),nv=$('.rp-nav',el);if(on&&nv&&!el._sc){nv.scrollTop=Math.max(0,on.offsetTop-nv.clientHeight/3)}el._sc=0}
@@ -3204,6 +3204,59 @@ function reqAuthAuto(p){const r=p.req,A=REQ_AUTH[reqAuthKey(p)]||REQ_AUTH.region
 const r2=x=>Math.round(x*100)/100;
 function reqCalc(p){const R=reqOf(p);const rows=p.items.filter(i=>i.kind==='item').map((it,i)=>{const q=num(it.qty),mid=q?r2(midOf(p,it)/100/q):0,own=!(it.est===''||it.est==null);/* ยังไม่กรอกราคาประมาณ → ใช้ราคากลางต่อหน่วยให้อัตโนมัติ (แก้เองได้) */const u=own?num(it.est):(mid>0?mid:null);return {it,no:i+1,q,u,auto:!own&&u!==null,tot:u===null?null:r2(q*u),mid}});
   const sum=r2(rows.reduce((a,x)=>a+(x.tot||0),0));const bud=num(p.budget);const adj=R.roundTo==='budget'&&bud>0?r2(bud-sum):0;return {R,rows,sum,adj,grand:r2(sum+adj),missing:rows.filter(x=>x.u===null).length}}
+/* ---------- บันทึกขออนุมัติดำเนินการจ้าง โดยออกประกาศประกวดราคาอิเล็กทรอนิกส์ (e-bidding) ----------
+   อำนาจเขต: ผอ.ขท. เสนอ ผส.ทล.๑๗ ขออนุมัติ + เสนอแต่งตั้งคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน (ตามตัวอย่าง สทล.๑๗ ขท.กระบี่.๑(พ)/๑๗๔๗ ลว. ๕ พ.ย. ๒๕๖๘)
+   อำนาจแขวง: เสนอ ผอ.ขท.กระบี่ อนุมัติเอง (ช่องอนุมัติท้ายบันทึก) */
+const APM_PFX='สทล.๑๗ ขท.กระบี่.๑(พ)/';
+const APM_AUTH='คำสั่งกรมทางหลวง ที่ บ.๑/๑๑๕/๒๕๖๐ ลงวันที่ ๒๙ สิงหาคม ๒๕๖๐';
+const APM_DEF={no:'',date:'',to:'',reason:'',qty:'๑ แห่ง',method:'เนื่องจากการจัดจ้างในครั้งนี้มีวงเงินที่จะจัดจ้างเกิน ๕๐๐,๐๐๐.- บาท และเป็นงานจ้างที่มีรายละเอียดคุณลักษณะที่มีความซับซ้อน มีเทคนิคเฉพาะ',authRef:'',planOffice:'สำนักแผนงาน',planText:'',attach:'ร่าง TOR , ร่างประกาศประกวดราคาจ้าง , ร่างเอกสารประกาศประกวดราคาจ้าง , ร่างสัญญาและรายงานขอจ้าง (พ.๑-๐๑)',signName:'',signPos:''};
+function apmOf(p){if(!p.apm||typeof p.apm!=='object')p.apm={};return defIn(p.apm,APM_DEF)}
+const apmRegion=p=>(prepOf(p).authority||authSuggest(p))==='region';
+const apmRole=r=>{r=String(r||'');return /ประธาน/.test(r)?'ประธานกรรมการตรวจรับพัสดุ':/ผู้ช่วย/.test(r)?'ผู้ช่วยผู้ควบคุมงาน':/ผู้ควบคุมงาน/.test(r)?'ผู้ควบคุมงาน':'กรรมการตรวจรับพัสดุ'};
+function apmFY(p){const d=prepOf(p).approveDate;let y;if(d){const t=new Date(d+'T12:00:00');y=t.getFullYear()+543+(t.getMonth()>=9?1:0)}else y=fyNow();return toTH(String(y))}
+function repApm(p){const A=apmOf(p),st=S.settings,R=prepOf(p),reg=apmRegion(p),F=letterFont();const T=x=>toTH(esc(x));
+  const to=A.to||(reg?'ผส.ทล.๑๗':(st.toShort||'ผอ.ขท.กระบี่'));const auth=A.authRef||APM_AUTH;const who=reg?'ผส.ทล.๑๗':'ผอ.ขท.กระบี่';
+  const work=String(p.name||'').trim();const reason=A.reason||reqOf(p).reason||'';
+  const L=(ordersOf(p).inspect.members||[]).filter(m=>m&&m.name);
+  const plan=A.planText||`ประจำปีงบประมาณ พ.ศ.${apmFY(p)} รหัสงาน ${esc(ordCode(p))} ${esc(work)} วงเงินงบประมาณ ${T(fmt(p.budget,0))}.- บาท`;
+  const dl='.'.repeat(30);
+  const head=`<div class="mh"><img src="${GARUDA}" alt=""><div class="mt">บันทึกข้อความ</div></div>
+   <div class="ml"><b>ส่วนราชการ</b><span class="dl">${esc(st.office||'แขวงทางหลวงกระบี่')} &nbsp; โทร.${T(st.tel||'')} &nbsp; โทรสาร ${T(st.fax||'')}</span></div>
+   <div class="ml two"><div class="ml"><b>ที่</b><span class="dl">${APM_PFX}${A.no?T(A.no):dl}</span></div><div class="ml"><b>วันที่</b><span class="dl">${A.date?toTH(thDate(A.date)):toTH(dayBlank())}</span></div></div>
+   <div class="ml" style="align-items:flex-start"><b>เรื่อง</b><span class="dl" style="white-space:normal;overflow:visible;text-overflow:clip;height:auto;line-height:1.45">ขออนุมัติดำเนินการจ้างเหมา${esc(work.replace(/^งาน/,'งาน'))} โดยออกประกาศประกวดราคาอิเล็กทรอนิกส์ (e-bidding)</span></div><div class="to">เรียน ${esc(to)}</div>`;
+  const ref=R.approveNo||R.approveDate?`ตามบันทึก ${esc(A.planOffice||'สำนักแผนงาน')} ที่ ${T(R.approveNo||dl)} ลงวันที่ ${R.approveDate?toTH(thDate(R.approveDate)):dl} ได้เห็นชอบแผนรายประมาณการ ${plan} นั้น`:`ตามที่ได้รับความเห็นชอบแผนรายประมาณการ ${plan} นั้น`;
+  const H=(n,t)=>`<p class="pi" style="margin-top:2mm"><b>${n}.&nbsp; <u>${t}</u></b></p>`;
+  const list=L.map((m,i)=>`<div class="oli"><span>${toTH(String(i+1))}.</span><span>${esc(fName(m.name))}${m.position?'&nbsp; '+esc(m.position):''}</span><span>${apmRole(m.role)}</span></div>`).join('');
+  const six=reg?`วงเงินงบประมาณที่จะดำเนินการจัดจ้างเป็นอำนาจของ ผส.ทล.๑๗ ตาม${esc(auth)} จึงเห็นควรดำเนินการขออนุมัติ ผส.ทล.๑๗ ให้ ขท.กระบี่ ดำเนินการออกประกาศประกวดราคาอิเล็กทรอนิกส์ (e-bidding) และขอเสนอแต่งตั้งคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน ดังนี้.-`
+    :`วงเงินงบประมาณที่จะดำเนินการจัดจ้างเป็นอำนาจของ ผอ.ขท.กระบี่ ตาม${esc(auth)} จึงเห็นควรอนุมัติให้ ขท.กระบี่ ดำเนินการออกประกาศประกวดราคาอิเล็กทรอนิกส์ (e-bidding) และแต่งตั้งคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน ดังนี้.-`;
+  const signN=reg?(st.director||''):(A.signName||reqOf(p).reqName||'');const signP=reg?'ผอ.ขท.กระบี่':(A.signPos||reqOf(p).reqPos||'');
+  return `<div class="paper ev apm${wm()}" style="--lf:${esc(F.lf)};--ls:${F.ls}">${head}
+   <p class="pi">${ref}</p>
+   <p class="pi">แขวงทางหลวงกระบี่ ขออนุมัติดำเนินการจ้างเหมา${esc(work)} โดยออกประกาศประกวดราคาอิเล็กทรอนิกส์ (e-bidding) ตามรายละเอียดดังต่อไปนี้.-</p>
+   ${H('๑','เหตุผลและความจำเป็นที่ต้องจ้าง')}<p class="pi" style="text-indent:25mm">${reason?nwTok(esc(reason)):'.'.repeat(160)}</p>
+   ${H('๒','รายละเอียดของงานที่จะจ้าง')}<p class="pi" style="text-indent:25mm">${esc(work)} ปริมาณงาน ${T(A.qty||'๑ แห่ง')}</p>
+   <p class="pi" style="margin-top:2mm"><b>๓.&nbsp; วงเงินงบประมาณที่จะจ้าง &nbsp;ภายในวงเงิน ${T(fmt(p.budget,0))}.- บาท</b></p>
+   <p class="pi"><b>๔.&nbsp; กำหนดงานแล้วเสร็จ &nbsp;ภายใน ${p.workDays?T(String(p.workDays)):'......'} วัน &nbsp;นับถัดจากวันลงนามในสัญญา</b></p>
+   ${H('๕','วิธีการจ้างและเหตุผลที่ต้องจ้างวิธีนี้')}<p class="pi" style="text-indent:25mm">จะจัดจ้างโดยวิธีการประกวดราคาอิเล็กทรอนิกส์ (e-bidding) ${esc(A.method||'')}</p>
+   <div style="break-inside:avoid">${H('๖','ข้อเสนอแนะอื่น ๆ')}<p class="pi" style="text-indent:25mm">${six}</p>
+   <div class="olist apml">${list||'<div class="muted">(ยังไม่มีรายชื่อคณะกรรมการตรวจรับพัสดุ — กรอกในแท็บคำสั่งแต่งตั้ง)</div>'}</div>
+   <p class="pi" style="text-indent:0">พร้อมนี้ ขท.กระบี่ ขอส่ง${esc(A.attach||'')}</p>
+   <p class="pi">จึงเรียนมาเพื่อโปรดพิจารณา${reg?'':' หากเห็นชอบโปรดอนุมัติ'}</p>
+   <div class="isg" style="margin:16mm 0 0 auto;width:95mm;text-align:center">(${esc(fName(signN)||'.'.repeat(40))})<br>${esc(signP)}</div>
+   ${reg?'':`<div class="isg" style="margin:12mm 0 0 auto;width:95mm;text-align:center">อนุมัติ<br><br><br>(${esc(fName(st.director||'')||'.'.repeat(40))})<br>${esc(st.directorPos||'ผู้อำนวยการแขวงทางหลวงกระบี่')}</div>`}</div>
+  </div>`}
+function apmCard(p){const A=apmOf(p),reg=apmRegion(p);const I=(k,l,c,o={})=>`<label class="f ${c}"><span>${l}</span>${o.ta?`<textarea class="i" data-apm="${k}" rows="${o.ta}" placeholder="${esc(o.ph||'')}">${esc(A[k])}</textarea>`:`<input class="i" ${o.type?'type="'+o.type+'"':''} data-apm="${k}" value="${esc(A[k])}" placeholder="${esc(o.ph||'')}">`}</label>`;
+  return `<div class="card" id="apmCard"><div class="card-h"><h2>บันทึกขออนุมัติดำเนินการจ้าง (e-bidding)</h2><div class="row" style="gap:8px;margin:0"><span class="pill" style="background:${reg?'#fde8e8':'#e6f4ea'}">${reg?'อำนาจเขต · เรียน ผส.ทล.๑๗':'อำนาจแขวง · เรียน ผอ.ขท.กระบี่'}</span><button class="btn sm pri" id="apmPrint" type="button">${ICON.print} พิมพ์บันทึก</button></div></div>
+   <div class="card-b"><div class="grid">
+    <label class="f s4"><span>ที่</span><div style="display:flex;align-items:center;gap:4px"><b style="white-space:nowrap">${APM_PFX}</b><input class="i" data-apm="no" value="${esc(A.no)}" placeholder="เลขที่" style="flex:1;min-width:0"></div></label>
+    ${I('date','วันที่','s3',{type:'date'})}${I('to','เรียน (ว่าง = ตามอำนาจ)','s5',{ph:reg?'ผส.ทล.๑๗':'ผอ.ขท.กระบี่'})}
+    ${I('reason','๑. เหตุผลและความจำเป็นที่ต้องจ้าง (ว่าง = ใช้เหตุผลใน พ.๑-๐๑)','s12',{ta:3})}
+    ${I('qty','๒. ปริมาณงาน','s3')}${I('planOffice','บันทึกเห็นชอบแผนของ','s4')}${I('authRef','คำสั่งมอบอำนาจ (ว่าง = '+APM_AUTH+')','s5',{ph:APM_AUTH})}
+    ${I('method','๕. เหตุผลที่ต้องจ้างวิธีนี้','s12',{ta:2})}
+    ${I('attach','สิ่งที่ส่งมาด้วย','s12')}
+    ${reg?'':I('signName','ผู้เสนอ (ชื่อ · ว่าง = ผู้ขอใน พ.๑-๐๑)','s6')+I('signPos','ตำแหน่ง','s6')}
+    <div class="s12 muted" style="font-size:13px">ข้อ ๓–๔ ดึงวงเงินและระยะเวลาจากข้อมูลโครงการ · ข้อ ๖ ดึงรายชื่อคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงานจากแท็บคำสั่งแต่งตั้ง · ย่อหน้าแรกอ้างหนังสือเห็นชอบในขั้นเตรียมการ</div>
+   </div></div></div>`}
 function rReq(){const el=$('#v-req');if(needProject(el))return;const p=P();const c=reqCalc(p),R=c.R;
   const T=(k,l,cls,o={})=>`<label class="f ${cls}"><span>${l}</span>${o.area?`<textarea class="i" rows="${o.rows||2}" data-rq="${k}">${esc(R[k])}</textarea>`:`<input class="i${o.r?' r':''}" data-rq="${k}" value="${esc(R[k])}" ${o.ph?`placeholder="${esc(o.ph)}"`:''}${o.dl?` list="${o.dl}" autocomplete="off"`:''}>`}</label>`;
   /* ดรอปลิสต์ชื่อ/ตำแหน่ง: ทำเนียบบุคลากร + กรรมการที่เคยกรอก + ผู้ลงนามคำสั่ง */
@@ -3240,7 +3293,8 @@ function rReq(){const el=$('#v-req');if(needProject(el))return;const p=P();const
     ${T('ctlName','ผู้ควบคุมงบประมาณ (ชื่อ)','s4',{dl:'dlRqName'})}${T('ctlPos','ตำแหน่ง','s4',{dl:'dlRqPos'})}
     ${T('chkName','ผู้ตรวจสอบ “เห็นควรดำเนินการต่อไป” (ชื่อ)','s6',{dl:'dlRqName'})}${T('chkPos','ตำแหน่ง','s6',{dl:'dlRqPos'})}
     ${T('aprName','ผู้อนุมัติ (ชื่อ · ว่างได้)','s6',{dl:'dlRqName'})}${T('aprPos','ตำแหน่ง','s6',{dl:'dlRqPos'})}
-  </div></div></div>`;
+  </div></div></div>${apmCard(p)}`;
+  {const A=apmOf(p);$$('[data-apm]',el).forEach(i=>i.addEventListener(i.type==='date'?'change':'input',()=>{A[i.dataset.apm]=i.value;touch(p)}));$('#apmPrint').onclick=()=>{reportSel='apm';go('report')}}
   $$('[data-rq]',el).forEach(i=>{const g=String(i.dataset.rq).match(/^(req|ctl|chk|apr)(Name|Pos)$/);if(g)i.addEventListener('change',()=>peopleLearn(R[g[1]+'Name'],R[g[1]+'Pos']))});
   $$('[data-rq]',el).forEach(i=>i.addEventListener(i.tagName==='SELECT'||i.type==='date'?'change':'input',()=>{R[i.dataset.rq]=i.dataset.rq==='evalDays'?num(i.value):i.value;if(i.dataset.rq==='days')R.daysManual=!!String(i.value).trim();
     /* เลือกชื่อจากรายการ → เติมตำแหน่งให้ (แก้ต่อได้) */
@@ -5105,7 +5159,7 @@ function commWarn(){const p=P();['eval','orders'].forEach(k=>{const v=$('#v-'+k)
 {let cwT=0;const run=()=>{clearTimeout(cwT);cwT=setTimeout(()=>{try{commWarn()}catch(e){}},120)};['change','input'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#v-eval,#v-orders'))run()}));
  rEval=(o=>function(){o.apply(this,arguments);run()})(rEval);rOrders=(o=>function(){o.apply(this,arguments);run()})(rOrders)}
 rLegal=(o=>function(){o.apply(this,arguments);legalGroup()})(rLegal);
-window.__boq={conAnnex:p=>conAnnex(p),repReq:p=>repReq(p),docExt:p=>docExt(p),docQual:p=>docQual(p),repInspMemo:p=>repInspMemo(p),commDup,stdMatch:n=>stdMatch(n),es:()=>ES,esScan,parsePlanSheet:(...a)=>parsePlanSheet(...a),bidList:p=>bidList(p),repTor:(...a)=>repTor(...a),P:()=>P(),dmg:p=>({on:dmgOn(p),no:dmgNo(p),plant:torPlant(p)}),planCheck:(...a)=>planCheck(...a),fitPrint,compute,feasibleNear,totals,sampleProject,S:()=>S,pending:()=>pendingItems(syncMeta()).map(x=>x.id),sync:()=>syncNow(),save:()=>save(),delProj:id=>{markDel(id);S.projects=S.projects.filter(p=>p.id!==id)}};
+window.__boq={repApm:p=>repApm(p),conAnnex:p=>conAnnex(p),repReq:p=>repReq(p),docExt:p=>docExt(p),docQual:p=>docQual(p),repInspMemo:p=>repInspMemo(p),commDup,stdMatch:n=>stdMatch(n),es:()=>ES,esScan,parsePlanSheet:(...a)=>parsePlanSheet(...a),bidList:p=>bidList(p),repTor:(...a)=>repTor(...a),P:()=>P(),dmg:p=>({on:dmgOn(p),no:dmgNo(p),plant:torPlant(p)}),planCheck:(...a)=>planCheck(...a),fitPrint,compute,feasibleNear,totals,sampleProject,S:()=>S,pending:()=>pendingItems(syncMeta()).map(x=>x.id),sync:()=>syncNow(),save:()=>save(),delProj:id=>{markDel(id);S.projects=S.projects.filter(p=>p.id!==id)}};
 /* boot */
 try{$('#appVer').textContent=APP_VER;$('#appDate').textContent=APP_DATE}catch(e){}
 load();try{if(eqMigrate())save()}catch(e){}try{if(!localStorage.getItem(LS+'.th2')){if(S.settings.theme==='system'){S.settings.theme='light';save()}localStorage.setItem(LS+'.th2','1')}}catch(e){}applyTheme();renderTabs();try{go('dash')}catch(e){console.error(e)}
