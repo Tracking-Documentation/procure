@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">274</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">275</span> · <span id="appDate">18 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='274',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='275',APP_DATE='18 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3242,8 +3242,9 @@ function repApm(p){const A=apmOf(p),st=S.settings,R=prepOf(p),reg=apmRegion(p),F
    ${H('๕','วิธีการจ้างและเหตุผลที่ต้องจ้างวิธีนี้')}<p class="pi" style="text-indent:25mm">จะจัดจ้างโดยวิธีการประกวดราคาอิเล็กทรอนิกส์ (e-bidding) ${esc(A.method||'')}</p>
    <div style="break-inside:avoid">${H('๖','ข้อเสนอแนะอื่น ๆ')}<p class="pi" style="text-indent:25mm">${six}</p>
    <div class="olist apml" style="margin-left:14mm">${list||'<div class="muted">(ยังไม่มีรายชื่อคณะกรรมการตรวจรับพัสดุ — กรอกในแท็บคำสั่งแต่งตั้ง)</div>'}</div>
-   ${(()=>{const x=String(A.extra||'').trim()||(reg?APM_EXTRA:'');return x&&x!=='-'?`<p class="pi">${esc(x)}</p>`:''})()}
-   <p class="pi" style="text-indent:0">พร้อมนี้ ขท.กระบี่ ขอส่ง${esc(A.attach||'')}</p>
+   ${(()=>{const x=String(A.extra||'').trim()||(reg?APM_EXTRA:'');const at=String(A.attach||'').trim()?'พร้อมนี้ ขท.กระบี่ ขอส่ง'+esc(A.attach):'';
+     /* “พร้อมนี้ …” ต่อท้ายย่อหน้าเดียวกัน ไม่ขึ้นบรรทัดใหม่ */
+     return x&&x!=='-'?`<p class="pi">${esc(x)}${at?' '+at:''}</p>`:(at?`<p class="pi">${at}</p>`:'')})()}
    <p class="pi">จึงเรียนมาเพื่อโปรดพิจารณา${reg?'':' หากเห็นชอบโปรดอนุมัติ'}</p>
    <div class="isg" style="margin:16mm 0 0 auto;width:95mm;text-align:center">(${esc(fName(signN)||'.'.repeat(40))})<br>${esc(signP)}</div>
    ${reg?'':`<div class="isg" style="margin:12mm 0 0 auto;width:95mm;text-align:center">อนุมัติ<br><br><br>(${esc(fName(st.director||'')||'.'.repeat(40))})<br>${esc(st.directorPos||'ผู้อำนวยการแขวงทางหลวงกระบี่')}</div>`}</div>
