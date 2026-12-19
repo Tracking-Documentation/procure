@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">283</span> · <span id="appDate">19 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">284</span> · <span id="appDate">19 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='283',APP_DATE='19 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='284',APP_DATE='19 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3785,7 +3785,10 @@ const STD_STOP=new Set(['CM','MM','M','KM','THICK','THICKNESS','AND','OF','THE',
 function stdKeys(t){const o=new Set();String(t||'').toUpperCase().replace(/[๐-๙0-9]+(?:\.[0-9]+)?/g,' ').split(/[^A-Zก-๙]+/).forEach(w=>{if(!w||STD_STOP.has(w))return;if(/^[A-Z]+$/.test(w)){if(w.length<2)return;w=w.replace(/(ING|ED|ES|S)$/,'');if(w.length<2)return}else if(w.length<2)return;o.add(w)});return o}
 const stdClean=t=>String(t||'').replace(/\s+/g,' ').trim();
 /* ตาราง “มาตรฐาน” ที่อัปเดตล่าสุดมาก่อน แล้วจึงใช้ค่าที่ติดมากับรายการ · แสดงเป็นเลขไทย */
-function itemStd(i){const m=stdMatch(i.name);const v=(m&&m.std)||stdClean(i.std);return v?toTH(v):''}
+/* รายการ “ป้ายในงานก่อสร้าง/งานบูรณะ …” → อ้างคู่มือฯ (มีนาคม ๒๕๖๑) แล้ววงเล็บชื่อรายการตามที่ปรากฏ (ผู้ใช้กำหนด 19 ธ.ค. 2569) */
+const SIGN_MANUAL='คู่มือเครื่องหมายควบคุมการจราจรในงานก่อสร้าง งานบูรณะและงานบำรุงรักษาทางหลวงแผ่นดิน (มีนาคม ๒๕๖๑)';
+function signStd(name){const n=stdClean(name);return /^ป้ายในงานก่อสร้าง\s*\/\s*งานบูรณะ/.test(n)?SIGN_MANUAL+' ('+n+')':''}
+function itemStd(i){const sg=signStd(i.name);if(sg)return toTH(sg);const m=stdMatch(i.name);const v=(m&&m.std)||stdClean(i.std);return v?toTH(v):''}
 function torStdLines(p){const T=torOf(p);if(String(T.standards||'').trim())return T.standards.split(/\n/).map(stdClean).filter(Boolean);
   const seen=new Set(),L=[];torItems(p).forEach(i=>{const s=itemStd(i);if(s&&!seen.has(s)){seen.add(s);L.push(s)}});/* บรรทัดคู่มือป้ายประจำ ใส่เฉพาะเมื่อ BOQ ยังไม่มีมาตรฐานป้ายของโครงการเอง (กันขึ้นซ้ำ 2 แบบ) */
   if(!L.some(x=>/คู่มือเครื่องหมายควบคุมการจราจร/.test(x)))TOR_STD_ALWAYS.forEach(s=>{if(!seen.has(s)){seen.add(s);L.push(s)}});return L}
