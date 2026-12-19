@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">282</span> · <span id="appDate">19 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">283</span> · <span id="appDate">19 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='282',APP_DATE='19 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='283',APP_DATE='19 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3248,8 +3248,8 @@ function reqCalc(p){const R=reqOf(p);const rows=p.items.filter(i=>i.kind==='item
    อำนาจแขวง: เสนอ ผอ.ขท.กระบี่ อนุมัติเอง (ช่องอนุมัติท้ายบันทึก) */
 const APM_PFX='สทล.๑๗ ขท.กระบี่.๑(พ)/';
 const APM_AUTH='คำสั่งกรมทางหลวง ที่ บ.๑/๑๑๕/๒๕๖๐ ลงวันที่ ๒๙ สิงหาคม ๒๕๖๐';
-/* อำนาจเขต: ขอให้ ผส.ทล.๑๗ แต่งตั้งเจ้าหน้าที่เพิ่มเติม/ปรับเปลี่ยนรายชื่อ (ขท. มีบุคลากรไม่เพียงพอ) — แก้ได้ในการ์ด · ใส่ “-” = ไม่พิมพ์ย่อหน้านี้ */
-const APM_EXTRA='อนึ่ง เนื่องจาก ขท.กระบี่ มีบุคลากรที่มีความรู้ความชำนาญด้านงานก่อสร้างไม่เพียงพอต่อการปฏิบัติหน้าที่กรรมการตรวจรับพัสดุและผู้ควบคุมงาน จึงเรียนมาเพื่อโปรดพิจารณาแต่งตั้งเจ้าหน้าที่ที่มีความรู้ความสามารถเพิ่มเติม หรือปรับเปลี่ยนรายชื่อคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงานได้ตามที่เห็นสมควร';
+/* อำนาจเขต: ขอให้ สทล.๑๗ แต่งตั้งเจ้าหน้าที่เพิ่มเติม/ปรับเปลี่ยนรายชื่อ — แก้ได้ในการ์ด · ใส่ “-” = ไม่พิมพ์ย่อหน้านี้ */
+const APM_EXTRA='ทั้งนี้ ขอให้ สทล.๑๗ พิจารณาแต่งตั้งเจ้าหน้าที่ที่มีความรู้ความสามารถเพิ่มเติม หรือปรับเปลี่ยนรายชื่อคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงานได้ตามที่เห็นสมควร';
 const APM_DEF={no:'',date:'',to:'',reason:'',qty:'๑ แห่ง',method:'เนื่องจากการจัดจ้างในครั้งนี้มีวงเงินที่จะจัดจ้างเกิน ๕๐๐,๐๐๐.- บาท และเป็นงานจ้างที่มีรายละเอียดคุณลักษณะที่มีความซับซ้อน มีเทคนิคเฉพาะ',authRef:'',extra:'',planOffice:'สำนักแผนงาน',planText:'',attach:'ร่าง TOR , ร่างประกาศประกวดราคาจ้าง , ร่างเอกสารประกาศประกวดราคาจ้าง , ร่างสัญญาและรายงานขอจ้าง (พ.๑-๐๑)',signName:'',signPos:''};
 function apmOf(p){if(!p.apm||typeof p.apm!=='object')p.apm={};return defIn(p.apm,APM_DEF)}
 const apmRegion=p=>(prepOf(p).authority||authSuggest(p))==='region';
@@ -3296,7 +3296,7 @@ function apmCard(p){const A=apmOf(p),reg=apmRegion(p);const I=(k,l,c,o={})=>`<la
     ${I('reason','๑. เหตุผลและความจำเป็นที่ต้องจ้าง (ว่าง = ใช้เหตุผลใน พ.๑-๐๑)','s12',{ta:3})}
     ${I('qty','๒. ปริมาณงาน','s3')}${I('planOffice','บันทึกเห็นชอบแผนของ','s4')}${I('authRef','คำสั่งมอบอำนาจ (ว่าง = '+APM_AUTH+')','s5',{ph:APM_AUTH})}
     ${I('method','๕. เหตุผลที่ต้องจ้างวิธีนี้','s12',{ta:2})}
-    ${I('extra',reg?'ข้อความต่อท้ายรายชื่อ (ว่าง = ขอ ผส. แต่งตั้งเจ้าหน้าที่เพิ่มเติม/ปรับเปลี่ยนได้ · ใส่ “-” = ไม่ใส่)':'ข้อความต่อท้ายรายชื่อ (ถ้ามี)','s12',{ta:3,ph:reg?APM_EXTRA:''})}
+    ${I('extra',reg?'ข้อความต่อท้ายรายชื่อ (ว่าง = ขอ สทล.๑๗ แต่งตั้งเจ้าหน้าที่เพิ่มเติม/ปรับเปลี่ยนได้ · ใส่ “-” = ไม่ใส่)':'ข้อความต่อท้ายรายชื่อ (ถ้ามี)','s12',{ta:3,ph:reg?APM_EXTRA:''})}
     ${I('attach','สิ่งที่ส่งมาด้วย','s12')}
     ${reg?'':I('signName','ผู้เสนอ (ชื่อ · ว่าง = ผู้ขอใน พ.๑-๐๑)','s6')+I('signPos','ตำแหน่ง','s6')}
     <div class="s12 muted" style="font-size:13px">ข้อ ๓–๔ ดึงวงเงินและระยะเวลาจากข้อมูลโครงการ · ข้อ ๖ ดึงรายชื่อคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงานจากแท็บคำสั่งแต่งตั้ง · ย่อหน้าแรกอ้างหนังสือเห็นชอบในขั้นเตรียมการ</div>
