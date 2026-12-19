@@ -479,7 +479,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">277</span> · <span id="appDate">19 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">278</span> · <span id="appDate">19 Dec 2026</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -542,7 +542,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='277',APP_DATE='19 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='278',APP_DATE='19 Dec 2026';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -1876,7 +1876,7 @@ function edRibbon(){const b=(c,t,h,x='')=>`<button type="button" class="eb" data
   <div class="eg"><div class="er">${b('undo','เลิกทำ (Ctrl+Z)',ED_IC.undo)}${b('redo','ทำซ้ำ (Ctrl+Y)',ED_IC.redo)}
    <select id="edFont" title="แบบอักษร" style="width:150px"><option value="">แบบอักษร</option>${ED_FONTS.map(f=>`<option style="font-family:'${f}'">${f}</option>`).join('')}</select>
    <select id="edSize" title="ขนาดแบบอักษร (พอยต์)" style="width:62px"><option value="">ขนาด</option>${ED_SIZES.map(v=>`<option>${v}</option>`).join('')}</select>
-   ${b('grow','เพิ่มขนาดแบบอักษร','A<sup>▲</sup>')}${b('shrink','ลดขนาดแบบอักษร','A<sup>▼</sup>')}${b('removeFormat','ล้างการจัดรูปแบบทั้งหมด',ED_IC.clr)}</div>
+   ${b('grow','เพิ่มขนาดแบบอักษร','A<sup>▲</sup>')}${b('shrink','ลดขนาดแบบอักษร','A<sup>▼</sup>')}${b('removeFormat','ล้างการจัดรูปแบบทั้งหมด',ED_IC.clr)}${b('unify','ทำให้ขนาดและแบบอักษรเท่ากันทั้งฉบับ (ลบขนาด/ฟอนต์ที่ตั้งเองหรือติดมาจากการวาง)','Aa=')}</div>
    <div class="er">${b('bold','ตัวหนา (Ctrl+B)','<b>B</b>')}${b('italic','ตัวเอียง (Ctrl+I)','<i style="font-family:serif">I</i>')}${b('underline','ขีดเส้นใต้ (Ctrl+U)','<u>U</u>')}${b('strikeThrough','ขีดทับ','<s>ab</s>')}${b('subscript','ตัวห้อย','x<sub>2</sub>')}${b('superscript','ตัวยก','x<sup>2</sup>')}
    <span class="ec">${b('hl','สีเน้นข้อความ','<span class="ab">ab</span><i class="bar" style="background:'+ED_ST.hl+'" data-bar="hl"></i>')}<input type="color" data-col="hl" value="${ED_ST.hl}" title="เลือกสีเน้นข้อความ"></span>
    <span class="ec">${b('fc','สีแบบอักษร','<b>A</b><i class="bar" style="background:'+ED_ST.fc+'" data-bar="fc"></i>')}<input type="color" data-col="fc" value="${ED_ST.fc}" title="เลือกสีแบบอักษร"></span></div>
@@ -1907,6 +1907,7 @@ function edRibbonBind(pa){const rib=$('#edRib');if(!rib)return;let rng=null;
     if(c==='bg')return blk(e=>{e.style.backgroundColor=ED_ST.bg;e.style.setProperty('--bgc',ED_ST.bg)});
     if(c==='undo'||c==='redo'){restore()||pa.querySelector('.paper').focus();document.execCommand(c);return changed()}
     if(c==='removeFormat'){ex('removeFormat');return}
+    if(c==='unify'){let n=0;$$('.paper',pa).forEach(pp=>{pp.querySelectorAll('font').forEach(x=>{x.replaceWith(...x.childNodes);n++});pp.querySelectorAll('[style]').forEach(x=>{['font-size','font-family','line-height'].forEach(k=>{if(x.style.getPropertyValue(k)){x.style.removeProperty(k);n++}});if(!x.getAttribute('style'))x.removeAttribute('style')})});changed();return toast(n?'ปรับขนาดและแบบอักษรให้เท่ากันทั้งฉบับแล้ว':'ขนาดและแบบอักษรเท่ากันอยู่แล้ว')}
     ex(c)}});
   rib.querySelectorAll('input[data-col]').forEach(i=>{i.onchange=()=>{const k=i.dataset.col;ED_ST[k]=i.value;rib.querySelector(`[data-bar="${k}"]`).style.background=i.value;rib.querySelector(`[data-ec="${k}"]`).click()}});
   $('#edFont').onchange=e=>{const v=e.target.value;e.target.value='';if(v)ex('fontName',v)};
@@ -1948,6 +1949,8 @@ function docEdRestore(p,el){const pa=$('#printArea');if(!pa||!pa.querySelector('
   const be=$('#btnEdm');if(be)be.onclick=()=>{EDM=!EDM;rReport()};
   if(!EDM||!canEdit())return;
   $$('.paper',pa).forEach(x=>{x.contentEditable='true';x.spellcheck=false;x.classList.add('edm')});edRibbonBind(pa);
+  /* วางข้อความ = ข้อความล้วน ใช้ขนาด/ฟอนต์ของเอกสาร (ไม่ติดรูปแบบจาก Word/เว็บมา) */
+  pa.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text/plain');if(t==null)return;e.preventDefault();document.execCommand('insertText',false,t.replace(/\r\n?/g,'\n'))});
   let t=0;pa.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{const u=me()||{};p.docEdits=p.docEdits||{};p.docEdits[k]={h:(ed&&ed.h)||h,html:docClean(pa),at:nowStr(),by:u.name||u.username||''};ed=p.docEdits[k];touch(p)},600)})}
 function belowPct(p){const m=totals(p).sumM,o=toS(p.offerPrice);return m&&o?Math.round((m-o)/m*10000)/100:0}
 function needExplain(p){const L=p.letter||{};if(L.explain==='yes')return true;if(L.explain==='no')return false;return belowPct(p)>=num(S.settings.explainPct||15)}
