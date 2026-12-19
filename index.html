@@ -481,7 +481,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">294</span> · <span id="appDate">19 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">295</span> · <span id="appDate">19 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -544,7 +544,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='294',APP_DATE='19 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='295',APP_DATE='19 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -2021,7 +2021,7 @@ function repLetter(p,r){const st=S.settings,L=p.letter||{},th=toTH,ex=needExplai
   const subject='ขอต่อรองราคาค่างาน'+(ex?` และขอให้ชี้แจงกรณีเสนอราคาต่ำกว่าราคากลางร้อยละ ${num(st.explainPct||15)} ขึ้นไป`:'');
   const excTxt='ยกเว้นค่าใช้จ่ายพิเศษ ตามข้อกำหนด'+(r&&r.sumEquip>0?' และค่าครุภัณฑ์':'');
   const p1=`ตามประกาศที่อ้างถึง${esc(firm)} เป็นผู้เสนอราคาจ้าง ด้วยวิธีประกวดราคาอิเล็กทรอนิกส์ (e-bidding) ${esc(p.name)} วงเงินงบประมาณ ${moneyDash(p.budget)} บาท ซึ่งเป็นผู้เสนอราคาต่ำสุดเป็นเงินทั้งสิ้น ${moneyDash(p.offerPrice)} บาท (เงิน${bahtText(p.offerPrice)})${ex&&bp>0?` และเสนอราคาต่ำกว่าราคากลางร้อยละ ${fmt(bp)}`:''} นั้น`;
-  const p2=`ในการนี้ คณะกรรมการพิจารณาผลการประกวดราคาอิเล็กทรอนิกส์ ขอต่อรองราคา โดยปรับลดราคาทุกรายการตามอัตราร้อยละเท่ากันทุกรายการหรือตามความเหมาะสม ${excTxt} จึงขอให้${esc(firm)} พิจารณาราคารายละเอียดตามสิ่งที่ส่งมาด้วย ทั้งนี้ ขอให้ ${firmShort(firm)} ปรับลดราคาและจัดทำใบแจ้งปริมาณงานและราคาให้คณะกรรมการฯ ทราบ ภายในวันที่${rep?` ${rep.d} ${rep.m} ${rep.y}`:'<span class="dots">..........................................</span>'}${ex?` พร้อมชี้แจงเหตุผลและหนังสือยืนยันว่าจะสามารถปฏิบัติตามข้อกำหนดและเงื่อนไขตามประกาศฯ ของ${esc(st.office||'')}ทุกประการ`:''}`;
+  const p2=`ในการนี้ คณะกรรมการพิจารณาผลการประกวดราคาอิเล็กทรอนิกส์ ขอต่อรองราคา โดยปรับลดราคาทุกรายการตามอัตราร้อยละเท่ากันทุกรายการหรือตามความเหมาะสม ${excTxt} จึงขอให้${esc(firm)} พิจารณาราคารายละเอียดตามสิ่งที่ส่งมาด้วย ทั้งนี้ ขอให้ ${firmShort(firm)} ปรับลดราคาและจัดทำใบแจ้งปริมาณงานและราคาให้คณะกรรมการฯ ทราบ ภายในวันที่${rep?` ${rep.d} ${rep.m} ${rep.y}`:'<span class="dots">......​......​......​......​......​......​......</span>'}${ex?` พร้อมชี้แจงเหตุผลและหนังสือยืนยันว่าจะสามารถปฏิบัติตามข้อกำหนดและเงื่อนไขตามประกาศฯ ของ${esc(st.office||'')}ทุกประการ`:''}`;
   const out=`<div class="paper letter${wm()}" style="--lf:${esc(F.lf)};--ls:${F.ls}">
    <img class="garuda" src="${GARUDA}" alt="ตราครุฑ">
    <div class="top"><div>ที่ ${esc(st.docPrefix||'')}${L.no?esc(L.no):'<span style="display:inline-block;width:16mm"></span>'}</div><div>${esc(st.addr1||'')}<br>${esc(st.addr2||'')}<br>${esc(st.addr3||'')}</div></div>
