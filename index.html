@@ -484,7 +484,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">306</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">307</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -548,7 +548,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='306',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='307',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3299,9 +3299,9 @@ const r2=x=>Math.round(x*100)/100;
 /* ราคาประเมิน: ถ้าติ๊ก “ปรับยอดให้เท่าวงเงินงบประมาณ” (รายงานขอซื้อขอจ้าง) และยังไม่อนุมัติราคากลาง → แสดงยอดหลังปรับ + จำนวนที่ปรับ */
 function estAdj(p){if(!p||p.midApproveDate)return null;try{const R=reqOf(p);const r2=x=>Math.round(x*100)/100;
     /* ติ๊ก “ปรับยอดให้เท่าวงเงินงบประมาณ” → ยอดหลังปรับ = วงเงิน · ยอดก่อนปรับ = รวมรายการในรายงานขอซื้อขอจ้าง (ถ้ายังไม่กรอกราคา ใช้ยอด BOQ) */
-    if(R.roundTo==='budget'){const c=reqCalc(p);const sum=c.sum||totals(p).sumM;const grand=c.sum?c.grand:num(p.budget);if(!sum||!grand||Math.abs(grand-sum)<0.005)return null;return {sum,grand,adj:r2(grand-sum)}}
+    if(R.roundTo==='budget'){const c=reqCalc(p);const sum=c.sum||r2(totals(p).sumM/100);const grand=c.sum?c.grand:num(p.budget);if(!sum||!grand||Math.abs(grand-sum)<0.005)return null;return {sum,grand,adj:r2(grand-sum)}}
     /* ปรับยอดจากไฟล์เล่มแผน / BOQ (midAdjust) */
-    const a=num(p.midAdjust);if(a){const sum=totals(p).sumM;if(!sum)return null;return {sum,adj:a,grand:r2(sum+a)}}
+    const a=num(p.midAdjust);if(a){const sum=r2(totals(p).sumM/100);/* totals().sumM เป็นสตางค์ → แปลงเป็นบาท */if(!sum)return null;return {sum,adj:a,grand:r2(sum+a)}}
     return null}catch(e){return null}}
 function estAdjHtml(p,t,list){const c=estAdj(p);const sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v));
   if(list)return c?`<div class="dl"><small>ราคาประเมิน</small><b>${fmt(c.grand)}</b></div><div class="muted" style="font-size:12px;text-align:right;line-height:1.35;margin-top:1px">ปรับยอด ${sg(c.adj)}<br>ก่อนปรับ ${fmt(c.sum)}</div>`:`<div class="dl"><small>${midLbl(p,1)}</small>${fS(t.sumM)}</div>`;
