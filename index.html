@@ -482,7 +482,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">296</span> · <span id="appDate">19 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">297</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -545,7 +545,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='296',APP_DATE='19 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='297',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -2095,6 +2095,7 @@ function signAlertCard(){const L=S.projects.map(p=>({p,i:signInfo(p)})).filter(x
      <td>${i.ready?'<span class="pill p-adj">ถึงกำหนดเรียกลงนามแล้ว</span>':`<span class="pill p-draft">อีก ${i.left} วันทำการ</span>`}${bookOn()?`<div style="margin-top:6px">${(()=>{const x=p.book&&p.book.booking;return x?`<b style="white-space:nowrap">${D(x.date)} ${esc(bookTH(x.time))}</b><div class="muted" style="font-size:13px">สัญญา ${esc(x.contractNo||'-')} · ${x.confirmed==='Y'?'ยืนยันแล้ว':'รอยืนยัน'}</div>${bookMissing(x).length?`<div style="color:var(--danger);font-size:13px;font-weight:600">ขาดเอกสาร ${bookMissing(x).length} รายการ</div>`:''}`:`<span class="muted">${p.book&&p.book.pushed?'ยังไม่จอง':'ยังไม่เปิดรับจอง'}</span>`})()}</div>`:''}</td><td><button class="btn sm blue" data-signprint="${p.id}" type="button" title="พิมพ์หนังสือเรียกลงนามสัญญา" aria-label="พิมพ์หนังสือเรียกลงนามสัญญา">${ICON.print}</button></td></tr>`).join('')}
    </tbody></table></div></div>`}
 /* ---------- จองวันลงนามสัญญาออนไลน์ผ่าน QR (Google Apps Script + Google Sheets/Drive) ---------- */
+function fyOfISO(iso){if(!iso)return fyNow();const d=new Date(iso+'T12:00:00');return isNaN(d)?fyNow():d.getFullYear()+543+(d.getMonth()>=9?1:0)}
 function fyNow(){const t=todayISO();return +t.slice(0,4)+543+(+t.slice(5,7)>=10?1:0)}
 function fmtContractNo(f,n,fy){return String(f||'{n}/{yyyy}').replace(/\{(n+)\}/g,(m,k)=>String(n).padStart(k.length,'0')).replace(/\{yyyy\}/g,fy).replace(/\{yy\}/g,String(fy).slice(-2))}
 function bookOf(p){p.book=p.book||{};if(!p.book.token){const a=new Uint8Array(12);crypto.getRandomValues(a);p.book.token=[...a].map(x=>x.toString(36).padStart(2,'0')).join('').slice(0,18);save()}return p.book}
@@ -3867,7 +3868,7 @@ function torJV(p){const T=torOf(p),m=torMode(p);let mid='';
   return ['(๓)  งานก่อสร้างที่ขึ้นทะเบียนไว้กรมบัญชีกลางตามสาขางานก่อสร้างที่คณะกรรมการราคากลางและขึ้นทะเบียนผู้ประกอบการกำหนด',mid,'สำหรับข้อตกลงฯ ที่ไม่ได้กำหนดให้ผู้เข้าร่วมค้ารายใดเป็นผู้เข้าร่วมค้าหลัก  ผู้เข้าร่วมค้าทุกรายจะต้องมีคุณสมบัติครบถ้วนตามเงื่อนไขที่กำหนดไว้ในเอกสารเชิญชวน'].filter(Boolean)}
 function torVals(p){const T=torOf(p),st=S.settings,bond=torBond(p),tm=ordMembers(p,'tor');const ch=tm[0]||{},m1=tm[1]||{},m2=tm[2]||{};const dots='..............................';
   const v={PROJECT_ACTIVITY:p.name||'-',PROJECT_KM_SHORT:torHwy(p)||'.........',PROJECT_PLAN_LINE:T.planLine||'',PLAN_TITLE:planTitleTxt(p),DURATION:p.workDays||(p.legacy&&p.legacy.duration)||'.......',
-    BUDGET_TEXT:fmt(p.budget),BUDGET_TEXT_WORDS:bahtText(p.budget),BUDGET_YEAR:String(fyNow()),CONTRACTOR_CLASS:torClass(p),HAUL_KM:toTH(String(torHaulKm(p))),OFFICE_TEL:String(st.tel||'0 7561 1291'),OFFICE_FAX:String(st.fax||'0 7561 2091'),
+    BUDGET_TEXT:fmt(p.budget),BUDGET_TEXT_WORDS:bahtText(p.budget),BUDGET_YEAR:String(fyOfISO(p.inviteDate)),CONTRACTOR_CLASS:torClass(p),HAUL_KM:toTH(String(torHaulKm(p))),OFFICE_TEL:String(st.tel||'0 7561 1291'),OFFICE_FAX:String(st.fax||'0 7561 2091'),
     FINE_SUBCONTRACT_PCT:T.fineSub||'10',FINE_DAILY_PCT:T.fineDaily||'0.10',WARRANTY_YEARS:T.warranty||'2',WARRANTY_REPAIR_DAYS:'15',CRAFTSMAN_PCT:'',
     TOR_CHAIRMAN_NAME:ch.name?fName(ch.name):dots,TOR_CHAIRMAN_POSITION:ch.position||'',TOR_MEMBER1_NAME:m1.name?fName(m1.name):dots,TOR_MEMBER1_POSITION:m1.position||'',TOR_MEMBER2_NAME:m2.name?fName(m2.name):dots,TOR_MEMBER2_POSITION:m2.position||'',
     DIRECTOR_NAME:fName(st.director||''),DIRECTOR_POSITION:st.directorFull||'ผู้อำนวยการแขวงทางหลวงกระบี่',CRAFTSMAN_PCT:torCraftPct(p),APPROVED_BY:(t=>/^สำนัก/.test(t)&&!/กรมทางหลวง/.test(t)?t+' กรมทางหลวง':t)(String(T.approvedBy||'').trim())||'.............................',DIRECTOR_DEPT:'',
@@ -4205,7 +4206,7 @@ function bidList(p){if(!window.TOR_TPL)return null;try{const h=repTor(p,'bid').r
   const a=h.search(/๑\.\s*เอกสารแนบท้ายเอกสารประกวดราคา/),b=h.search(/๒\.\s*คุณสมบัติของผู้ยื่นข้อเสนอ/);const seg=h.slice(a<0?0:a,b<0?h.length:b);
   const L=[];const re=/๑\.([๐-๙]+)\s+(.+?)(?=\s๑\.[๐-๙]+\s|$)/g;let m;while((m=re.exec(seg)))L.push({no:'๑.'+m[1],t:m[2].trim()});return L}catch(e){return null}}
 function bidNoOf(p,kw,fb){if(!window.TOR_TPL)loadTorTpl().then(()=>{if(tab==='report'||tab==='prep')render()}).catch(()=>{});const L=bidList(p);const x=L&&L.find(i=>kw.test(i.t));return x?x.no:fb||'๑.....'}
-function bidRef(p){const st=S.settings;let n=String(p.inviteNo||'').trim();const y=toTH(String((p.inviteDate?new Date(p.inviteDate+'T12:00:00'):new Date()).getFullYear()+543));
+function bidRef(p){const st=S.settings;let n=String(p.inviteNo||'').trim();/* เลขที่ประกวดราคา e-กบ.…/ปีงบประมาณ (๑ ต.ค. – ๓๐ ก.ย. ปีถัดไป) */const y=toTH(String(fyOfISO(p.inviteDate)));
   if(!/e-/i.test(n))n='e-กบ.'+(n?toTH(n):'..........')+'/'+y;return {no:toTH(n),date:p.inviteDate?thDate(p.inviteDate):'........................'}}
 /* ผู้ลงนามมุมล่างขวาทุกแผ่น: A.bxSig (false=ไม่ใส่) · A.bxSigIdx (เลขในรายชื่อผู้ลงนามคำสั่ง / 'custom') */
 function bxSigLines(p){const A=anxOf(p);if(A.bxSig===false)return null;
