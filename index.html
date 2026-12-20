@@ -484,7 +484,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">308</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">309</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -548,7 +548,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='308',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='309',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -4065,7 +4065,7 @@ function torCard(p){const T=torOf(p);const bond=torBond(p);const tm=ordMembers(p
     ${qualBox(p)}
     ${T.workType==='maintain'?torMtBox(p):''}
     ${T.workType!=='maintain'&&T.workType!=='other'?(T.useRecord?(()=>{const bud=num(p.budget),amt=torRecAmt(p),pc=num(T.recordAmt)&&bud?Math.round(num(T.recordAmt)/bud*10000)/100:(num(T.recordPct)||'');return `<label class="f s2"><span>ผลงาน ร้อยละของวงเงิน (≤ 50 · ว 214)</span><input class="i r" id="recPct" type="number" min="0" max="50" step="0.01" value="${pc}" placeholder="50"></label><label class="f s3"><span>วงเงินผลงานไม่น้อยกว่า (บาท)</span><input class="i r" id="recAmt" data-money value="${amt?fmt(amt):''}"></label><div class="s12 muted" id="recNote" style="font-size:12.5px;margin-top:-4px">${bud?`${pc||50}% ของวงเงินงบประมาณ ${fmt(bud)} บาท = <b>${fmt(amt)}</b> บาท · แก้ช่องบาทเองได้ (ระบบคำนวณร้อยละกลับให้)`:'ยังไม่มีวงเงินงบประมาณ'}</div>`})():'<div class="s4"></div>'):''}
-    <div class="s12 row" style="gap:16px;flex-wrap:wrap;margin:0">${ck('plant','ต้องมีโรงงานผสมแอสฟัลต์ (Plant)',torPlant(p))}${ck('k','มีการปรับราคาค่างานก่อสร้าง (ค่า K)',T.k)}${ck('green','กำหนดพัสดุที่เป็นมิตรกับสิ่งแวดล้อม (ว 831)',T.green)}${ck('specAtt','แนบ “รายละเอียดและข้อกำหนดการก่อสร้างทางหลวง” เป็นข้อสุดท้ายของเอกสารแนบ (ข้อ ๑)',T.specAtt!==false)}${ck('q151','ใส่หลักเกณฑ์คุณสมบัติผู้มีสิทธิ์เสนอราคา (คำสั่งกรมทางหลวง บ.๑/๑๕๑/๒๕๔๙)',T.q151!==false)}</div>${T.q151===false?'<div class="s12 muted" style="font-size:13px;margin:-4px 0 0">ไม่ใส่: ตัด TOR ข้อ ๓.๑๔ · เอกสารประกวดราคา ข้อ ๒.๑๔ และเอกสารแนบท้ายหลักเกณฑ์ บ.๑/๑๕๑/๒๕๔๙ แล้วเลื่อนเลขข้อถัดไปขึ้นให้</div>':''}
+    <div class="s12 row" style="gap:16px;flex-wrap:wrap;margin:0">${ck('plant','ต้องมีโรงงานผสมแอสฟัลต์ (Plant)',torPlant(p))}${ck('k','มีการปรับราคาค่างานก่อสร้าง (ค่า K)',T.k)}${ck('green','กำหนดพัสดุที่เป็นมิตรกับสิ่งแวดล้อม (ว 831)',T.green)}${ck('specAtt','แนบ “รายละเอียดและข้อกำหนดการก่อสร้างทางหลวง” เป็นข้อสุดท้ายของเอกสารแนบ (ข้อ ๑)'+(specMinor(p)&&T.specAtt==null?' — งานป้าย/ไฟ/ตีเส้น ไม่แนบโดยอัตโนมัติ':''),specOn(p))}${ck('q151','ใส่หลักเกณฑ์คุณสมบัติผู้มีสิทธิ์เสนอราคา (คำสั่งกรมทางหลวง บ.๑/๑๕๑/๒๕๔๙)',T.q151!==false)}</div>${T.q151===false?'<div class="s12 muted" style="font-size:13px;margin:-4px 0 0">ไม่ใส่: ตัด TOR ข้อ ๓.๑๔ · เอกสารประกวดราคา ข้อ ๒.๑๔ และเอกสารแนบท้ายหลักเกณฑ์ บ.๑/๑๕๑/๒๕๔๙ แล้วเลื่อนเลขข้อถัดไปขึ้นให้</div>':''}
     ${(()=>{const g=greenMatch(p);const hint=[g.cement.length?`ปูนซีเมนต์/คอนกรีต ${g.cement.length} รายการ`:'',g.paint.length?`สี/ตีเส้น ${g.paint.length} รายการ`:''].filter(Boolean).join(' · ');const tip=[...g.cement,...g.paint].slice(0,8).map(i=>i.name).join('\n');
       if(!T.green)return hint?`<div class="s12 muted" style="font-size:12.5px;margin-top:-4px" title="${esc(tip)}">🌿 BOQ มีรายการที่อาจเข้าข่าย ว 831 (${esc(hint)}) — ตรวจกับบัญชีกรมควบคุมมลพิษ (gp.pcd.go.th) ถ้าคุณลักษณะตรงวัตถุประสงค์ ให้ติ๊ก “กำหนดพัสดุที่เป็นมิตรกับสิ่งแวดล้อม”</div>`:'';
       return `<div class="s12" style="background:#f1f8ef;border:1px solid #cfe5c8;border-radius:8px;padding:8px 12px;font-size:13.5px"><div class="row" style="gap:16px;flex-wrap:wrap;margin:0 0 6px"><b>🌿 รายการพัสดุ (ว 831 ข้อ 2.1)</b>${ck('greenCement','ปูนซีเมนต์และผลิตภัณฑ์ปูนซีเมนต์',T.greenCement!==false)}${ck('greenPaint','สี',T.greenPaint!==false)}</div>
@@ -4179,7 +4179,10 @@ function anxLstd(p){const A=anxOf(p);if(A.lstd!==null&&A.lstd!==undefined)return
 const lstdOn=p=>anxKind(p)==='light'&&anxLstd(p);
 const LSTD_TITLE='ข้อกำหนดมาตรฐานงานติดตั้งไฟฟ้าแสงสว่าง';
 const SPEC_TITLE='รายการละเอียดและข้อกำหนดการก่อสร้างทางหลวง';
-const specOn=p=>torOf(p).specAtt!==false;
+/* โครงการทั้งโครงการเป็นงานป้าย / งานไฟ (ไฟฟ้าแสงสว่าง · ไฟสัญญาณ) / งานตีเส้น-เครื่องหมายจราจร (ดูจากชื่อโครงการ ไม่ใช่รายการในงาน) → ไม่แนบรายการละเอียดฯ โดยอัตโนมัติ · ติ๊กเองที่การ์ด TOR ได้ */
+const SPEC_MINOR=/^[\s"“]*(?:กิจกรรม\s*)?(?:งาน\s*)?(?:ซ่อม(?:แซม)?|ติดตั้ง|ปรับปรุง|ก่อสร้าง)?\s*(?:ป้าย|ไฟฟ้าแสงสว่าง|ไฟสัญญาณ|ไฟกะพริบ|ไฟกระพริบ|ไฟ|ตีเส้น|เส้นจราจร|เครื่องหมายจราจร|ทาสีเครื่องหมาย)/;
+const specMinor=p=>SPEC_MINOR.test(String(p&&p.name||''));
+const specOn=p=>{const v=torOf(p).specAtt;return v===true||(v!==false&&!specMinor(p))};
 /* พัสดุที่เป็นมิตรกับสิ่งแวดล้อม — หนังสือ ว 831 ลว. 22 ต.ค. 2569 (ข้อ 2 งานจ้างก่อสร้าง: ปูนซีเมนต์และผลิตภัณฑ์ปูนซีเมนต์ · สี · ข้อ 4 รายการอื่นตามบัญชีกรมควบคุมมลพิษ) */
 const GREEN_TITLE='รายการพัสดุที่เป็นมิตรกับสิ่งแวดล้อมตามบัญชีรายชื่อสินค้าและบริการที่เป็นมิตรกับสิ่งแวดล้อมของกรมควบคุมมลพิษ';
 const GREEN_RE={cement:/CEMENT|CONCRETE|MORTAR|GROUT|SHOTCRETE|PRECAST|BOX\s*CULVERT|R\.?\s*C\.?\s*PIPE|KERB|CURB|BARRIER|คอนกรีต|ซีเมนต์|ปูนซีเมนต์|ท่อ\s*ค\.?\s*ส\.?\s*ล/i,paint:/PAINT|MARKING|THERMOPLASTIC|ทาสี|สีทา|สีน้ำ|สีเทอร์โม|เส้นจราจร|ตีเส้น/i};
