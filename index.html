@@ -110,6 +110,15 @@ main{padding-block:20px 40px}
 .btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
 .btn.ghost-brand{border-color:var(--tab-on);color:var(--tab-on)}
 .btn.danger{border-color:var(--danger);color:var(--danger)}
+/* ปุ่มทั่วไปให้เห็นชัด + แยกสีตามหน้าที่ (จัดกลุ่มอัตโนมัติด้วย btnTone) */
+.btn:not(.pri):not(.blue):not(.danger){border:1.5px solid #b7c0cc;background:#f6f8fb;box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:500}
+.btn:not(.pri):not(.blue):not(.danger):hover{filter:brightness(.96);box-shadow:0 2px 5px rgba(0,0,0,.14)}
+.btn.t-dl{background:#e6f4ea!important;border-color:#3d9a5b!important;color:#1d6b38!important}
+.btn.t-nav{background:#e7f0fd!important;border-color:#3b78d8!important;color:#1d4f9e!important}
+.btn.t-ed{background:#fff4dc!important;border-color:#d99a1e!important;color:#8a5a00!important}
+.btn.t-imp{background:#f1e9fb!important;border-color:#8a5cc9!important;color:#5b2f96!important}
+.btn.t-sync{background:#e3f6f6!important;border-color:#2b9c9c!important;color:#16686a!important}
+.btn.t-off{background:#f2f2f2!important;border-color:#c9c9c9!important;color:#555!important;box-shadow:none!important}
 .btn.sm{padding:4px 9px;font-size:13px}
 .btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 .icon-btn{border:1px solid var(--line);background:var(--card);width:32px;height:30px;border-radius:6px;cursor:pointer;display:inline-grid;place-items:center;color:var(--tab-on)}
@@ -484,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">318</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">319</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -548,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='318',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='319',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -5183,6 +5192,16 @@ async function invoiceXlsx(p){const B=torBond(p);if(!p.projectNo)return toast('�
   catch(e){toast(e.message||'สร้างไฟล์ Invoice ไม่ได้')}}
 const invBtn=p=>p&&p.projectNo&&torBond(p)&&!isSpecific(p)?`<button class="btn" data-invoice type="button" title="ไฟล์สำหรับขอใบแจ้งชำระเงินหลักประกันการเสนอราคา">⤓ Invoice (Excel)</button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-invoice]');if(b){const p=P();if(p)invoiceXlsx(p)}});
+/* จัดสีปุ่มตามหน้าที่: ดาวน์โหลด=เขียว · ไปขั้นถัดไป/เปลี่ยนหน้า=น้ำเงิน · แก้ไข=ส้ม · นำเข้า/อัปโหลด=ม่วง · ซิงก์/ดึงข้อมูล=ฟ้าอมเขียว · ยกเลิก/ปิด=เทา */
+function btnTone(root){(root||document).querySelectorAll('.btn:not(.pri):not(.blue):not(.danger):not([data-tone])').forEach(b=>{const t=(b.textContent||'').trim();let c='';
+  if(b.matches('[data-mc]')||/^(ยกเลิก|ปิด|ล้าง|ไม่อัปโหลด)/.test(t))c='t-off';
+  else if(/^[⤓⬇]|ดาวน์โหลด|^Word|^PDF|^Excel/.test(t)||b.matches('[data-zip],[data-invoice],#btnDocx,#btnXlsx'))c='t-dl';
+  else if(/^[⤒]|นำเข้า|อัปโหลด|เลือกไฟล์|แนบ/.test(t))c='t-imp';
+  else if(/^↻|ซิงก์|ดึง/.test(t))c='t-sync';
+  else if(/^✎|แก้|ตั้งรหัส|เปลี่ยนรหัส/.test(t)||b.querySelector('svg.i-pen'))c='t-ed';
+  else if(/→|^‹|›$|^ไป|ดูผล/.test(t)||b.matches('[data-goto]'))c='t-nav';
+  b.dataset.tone=c||'-';if(c)b.classList.add(c)})}
+new MutationObserver(()=>{clearTimeout(btnTone.t);btnTone.t=setTimeout(()=>btnTone(),30)}).observe(document.documentElement,{childList:true,subtree:true});
 function rPrep(){const el=$('#v-prep');if(needProject(el))return;const p=P();
   el.innerHTML=`${curBar('ขั้นเตรียมการ (ก่อนอนุมัติราคากลาง)',`${invBtn(p)}<button class="btn" data-goto="req" type="button">ไปขออนุมัติซื้อ/จ้าง →</button>`)}<div class="grid" style="gap:14px">${prepCard(p)}${torCard(p)}${anxCard(p,['attach','boqform','dmg'],'เอกสารแนบประกาศ: รายละเอียดแนบท้ายประกาศ · ใบแจ้งปริมาณงานและราคา (BOQ) · คะแนนความเสียหาย')}</div>`;
   bindPrep(el,p);bindTor(el,p);bindAnx(el,p);
