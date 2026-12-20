@@ -484,7 +484,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">313</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">314</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -548,7 +548,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='313',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='314',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -1622,7 +1622,7 @@ function papersToDocx(html,cfg,key){const K=pgK(cfg,key);
 /* รวมทุกเอกสาร: ทุกฉบับใน wordDocsList (ชุดเดียวกับ ZIP) เรียงตามกลุ่มขั้นตอน · ไม่ซ้ำชุดรวมย่อย (…_all) · ใช้ฉบับที่แก้ไขไว้ */
 /* กลุ่มขั้นตอนของเอกสาร (ตาม RP_G) · เอกสารพิจารณาผลรายฉบับ (EVAL_DOCS) อยู่กลุ่มพิจารณาผล */
 function docGroupIdx(k){const EVK=new Set(EVAL_DOCS.map(d=>d[0]));if(EVK.has(k))return RP_G.findIndex(g=>g[2]('eval'));const i=RP_G.findIndex(g=>g[2](k));return i<0?RP_G.length:i}
-function docOk(p,k){try{const bx=BX_DOCS.find(d=>d[0]===k);if(bx)return !!bx[3](p);if(k==='dmg')return dmgOn(p);if(k==='condetail')return anxKind(p)==='light'}catch(e){}return true}
+function docOk(p,k){try{if(isSpecific(p)&&EB_ONLY(k))return false;const bx=BX_DOCS.find(d=>d[0]===k);if(bx)return !!bx[3](p);if(k==='dmg')return dmgOn(p);if(k==='condetail')return anxKind(p)==='light'}catch(e){}return true}
 function repAllDocs(p){let L=[];try{L=wordDocsList(p).L}catch(e){return `<div class="note bad">${esc(e.message)}</div>`}
   const gi=docGroupIdx;
   L=L.filter(([k])=>!/(^|_)all$/.test(k)&&k!=='annex3_con'/* อยู่ในเอกสารแนบท้ายสัญญา (ผนวก) แล้ว */).map((x,i)=>({x,i,g:gi(x[0]),o:RP_ORDER[x[0]]??50})).sort((a,b)=>a.g-b.g||a.o-b.o||a.i-b.i).map(o=>o.x);L=bxReorder(p,L);
@@ -1837,7 +1837,7 @@ const DOC_XL={attach:'attach',boqform:'boqform',annex3_con:'con'};
 const docOpen=()=>{try{return localStorage.getItem('docPanelOpen')==='1'}catch(e){return false}};
 function pdfCard(p){const gi=PDF_TAB[tab];if(gi==null)return '';const g=rpGroups(rpSegs()).find(x=>x.t===RP_G[gi][0]);if(!g||!g.items.length)return '';
   const nm=l=>l.replace(/^แนบประกวดราคา: /,'').replace(/ \(วงเงิน ≥ 5 ล้าน\)/,'');const bx=Object.fromEntries(BX_DOCS.map(d=>[d[0],d[3]]));
-  const ok=k=>{try{if(bx[k])return !!bx[k](p);if(k==='dmg')return dmgOn(p);if(k==='condetail')return anxKind(p)==='light'}catch(e){}return true};const its=bxReorder(p,g.items.filter(([k])=>k!=='all'&&ok(k)));
+  const ok=k=>{try{if(isSpecific(p)&&EB_ONLY(k))return false;if(bx[k])return !!bx[k](p);if(k==='dmg')return dmgOn(p);if(k==='condetail')return anxKind(p)==='light'}catch(e){}return true};const its=bxReorder(p,g.items.filter(([k])=>k!=='all'&&ok(k)));
   const sec=k=>/^tor_/.test(k)?'ร่างเอกสารประกวดราคา':/^bx_|^dmg$/.test(k)?'เอกสารแนบท้ายเอกสารประกวดราคา':(/^(attach|boqform)$/.test(k)?'รายละเอียดแนบท้ายประกาศ และใบแจ้งปริมาณงาน':'เอกสารอื่น ๆ ของขั้นตอนนี้');
   let last='';const rows=its.map(([k,l])=>{const h=sec(k);const head=h!==last&&its.some(([x])=>sec(x)!==h)?`<div class="dk-sec">${h}</div>`:'';last=h;
     return `${head}<div class="dk-row"><span class="dk-n">${esc(nm(l))}</span><span class="dk-a"><button type="button" class="dk-b" data-dk="print" data-k="${k}" title="เปิดดู / พิมพ์">${ICON.print}<span>พิมพ์</span></button><button type="button" class="dk-b" data-dk="pdf" data-k="${k}" title="บันทึกเป็น PDF">PDF</button><button type="button" class="dk-b" data-dk="word" data-k="${k}" title="ดาวน์โหลด Word">Word</button>${DOC_XL[k]?`<button type="button" class="dk-b" data-dk="xl" data-k="${k}" title="ดาวน์โหลด Excel">Excel</button>`:''}</span></div>`}).join('');
@@ -3295,6 +3295,13 @@ function authBoot(){syncChip();
 /* ระยะเวลาเผยแพร่ประกาศและเอกสารประกวดราคาอิเล็กทรอนิกส์ตามวงเงิน (เกณฑ์ปกติ): >0.5–5 ล. 5 · >5–10 ล. 10 · >10–50 ล. 12 · >50 ล. 20 วันทำการ */
 function annDaysStd(b){b=num(b);return b<=500000?0:b<=5e6?5:b<=10e6?10:b<=50e6?12:20}
 function annDaysOf(p,R){const m=String((R||{}).annDays||'').trim();return m?num(m):annDaysStd(p.budget)}
+/* วงเงินไม่เกิน ๕๐๐,๐๐๐ บาท → จ้างโดยวิธีเฉพาะเจาะจง (พ.ร.บ.ฯ มาตรา ๕๖ วรรคหนึ่ง (๒) (ข)) · ไม่มีคณะกรรมการพิจารณาผล (เจ้าหน้าที่เจรจาตกลงราคา ระเบียบฯ ข้อ ๗๙ วรรคสอง) · ไม่ใช้เอกสาร e-bidding */
+const SPEC_LIMIT=500000;
+const isSpecific=p=>{const b=num(p&&p.budget);return b>0&&b<=SPEC_LIMIT};
+const SPEC_HM='เฉพาะเจาะจง',SPEC_NOTE='เนื่องจากการจัดจ้างครั้งนี้มีวงเงินไม่เกิน ๕๐๐,๐๐๐ บาท ตามมาตรา ๕๖ วรรคหนึ่ง (๒) (ข)';
+function reqHM(p,R){const h=String(R.hireMethod||'');return isSpecific(p)&&(!h||/ประกวดราคา|e-bidding/i.test(h))?SPEC_HM:h}
+/* เอกสารเฉพาะวิธี e-bidding (ไม่ใช้กับวิธีเฉพาะเจาะจง) */
+const EB_ONLY=k=>k==='apm'||k==='ord_result'||k==='tor_bid'||k==='tor_ann'||k==='attach'||/^bx_/.test(k)||k==='dmg'||k==='eval'||k==='notice'||k==='cmp';
 const REQ_DEF={no:'',date:'',subject:'',to:'ผส.ทล.17   ผ่านหัวหน้าเจ้าหน้าที่',reason:'',buyMethod:'',hireMethod:'ประกวดราคาอิเล็กทรอนิกส์ (e-bidding)',methodNote:'',authority:'สทล.17',days:'',evalDays:5,
   title:'',lastPrice:'ไม่เคยจ้าง',roundTo:'none',reqName:'',reqPos:'',acct:{plan:'',proj:'',cc:'',fund:'',act:'',budget:''},budgetStatus:'await',
   ctlName:'',ctlPos:'',ctlRole:'ผู้ควบคุมงบประมาณ',chkName:'',chkPos:'',aprName:'',aprPos:''};
@@ -3303,7 +3310,7 @@ const REQ_NO_PFX='323/-/';
 const reqNoOf=R=>REQ_NO_PFX+String(R.noFY||'').trim()+'/'+String(R.noRun||'').trim();
 function reqNoSync(R){if(R.noFY===undefined||(String(R.no||'').trim()&&R.no!==reqNoOf(R))){const m=String(R.no||'').replace(/\s+/g,'').match(/^323\/-\/(\d{2})\/?(.*)$/);
   const keepFY=R.noFY!==undefined&&String(R.noFY).trim();R.noFY=m?m[1]:(keepFY?R.noFY:String(fyNow()%100).padStart(2,'0'));R.noRun=m?m[2]:(R.noRun||'')}R.no=reqNoOf(R)}
-function reqOf(p){if(!p.req||typeof p.req!=='object')p.req={};defIn(p.req,REQ_DEF);if(!p.req.acct||typeof p.req.acct!=='object')p.req.acct={};defIn(p.req.acct,REQ_DEF.acct);reqNoSync(p.req);if(!p.req.subject&&p.name)p.req.subject='ขออนุมัติซื้อ/จ้าง'+String(p.name).split(/\s+ทางหลวง/)[0];reqAuthAuto(p);
+function reqOf(p){if(!p.req||typeof p.req!=='object')p.req={};defIn(p.req,REQ_DEF);if(!p.req.acct||typeof p.req.acct!=='object')p.req.acct={};defIn(p.req.acct,REQ_DEF.acct);reqNoSync(p.req);{const R=p.req,h=String(R.hireMethod||'');if(isSpecific(p)&&(!h||/ประกวดราคา|e-bidding/i.test(h)))R.hireMethod=SPEC_HM;else if(!isSpecific(p)&&num(p.budget)>0&&h===SPEC_HM)R.hireMethod=REQ_DEF.hireMethod}if(!p.req.subject&&p.name)p.req.subject='ขออนุมัติซื้อ/จ้าง'+String(p.name).split(/\s+ทางหลวง/)[0];reqAuthAuto(p);
   /* “แล้วเสร็จภายใน (วัน)” ลิงก์กับระยะเวลาดำเนินการ (จากเล่มแผน/ชีตติดตาม) จนกว่าผู้ใช้จะพิมพ์แก้เอง */
   {const dv=String(num(p.workDays)||num(p.legacy&&p.legacy.duration)||'');if(p.req.daysManual===undefined)p.req.daysManual=!!(String(p.req.days||'').trim()&&String(num(p.req.days))!==dv);if(!p.req.daysManual&&dv&&dv!=='0')p.req.days=dv}
   return p.req}
@@ -3344,7 +3351,7 @@ function repCmReq(p){const A=apmOf(p),st=S.settings,reg=apmRegion(p),F=letterFon
   const to=C.to||(st.toShort||'ผอ.ขท.กระบี่')+' ผ่าน หัวหน้าเจ้าหน้าที่';
   const K0=[['tor','ระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ ข้อ ๒๑ วรรคสาม'],['price','พระราชบัญญัติการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ มาตรา ๔ และหลักเกณฑ์การคำนวณราคากลางงานก่อสร้าง'],['result','ระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ ข้อ ๒๕ (๑)']].concat([['inspect','ระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ ข้อ ๒๕ (๕) และข้อ ๑๗๖']]);
   /* อำนาจเขต: ผส.ทล.๑๗ แต่งตั้งคณะกรรมการกำหนดราคากลาง และคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน */
-  const K=reg?K0.filter(([k])=>k==='tor'||k==='result'):K0;
+  const K=(reg?K0.filter(([k])=>k==='tor'||k==='result'):K0).filter(([k])=>!(k==='result'&&isSpecific(p)));
   const roleOf=(k,r)=>{r=String(r||'กรรมการ').replace(/ฯ$/,'');return k==='inspect'?apmRole(r):r};
   const head=`<div class="mh"><img src="${GARUDA}" alt=""><div class="mt">บันทึกข้อความ</div></div>
    <div class="ml"><b>ส่วนราชการ</b><span class="dl">${esc(st.office||'แขวงทางหลวงกระบี่')} &nbsp; โทร.${T(st.tel||'')} &nbsp; โทรสาร ${T(st.fax||'')}</span></div>
@@ -3483,12 +3490,12 @@ function repReq(p){const c=reqCalc(p),R=c.R;const title=String(R.title||p.name||
    <div>เรื่อง&nbsp;&nbsp;&nbsp;${sjTxt(R.subject)}</div><div>เรียน&nbsp;&nbsp;&nbsp;${esc(R.to)}</div>
    <p class="ind">เหตุที่ขออนุมัติ<span style="white-space:nowrap">${SJ}</span>....${nwTok(escBr(R.reason))}</p>
    <p class="ind" style="margin-bottom:0">ฉะนั้นจึงเรียนมาเพื่อขออนุมัติ</p>
-   <p class="ind" style="white-space:nowrap;margin-top:0">${ck(R.buyMethod)} จัดซื้อโดยวิธี${dots(R.buyMethod,R.buyMethod?3:8)}&nbsp;&nbsp;&nbsp; ${ck(R.hireMethod)} จัดจ้างโดยวิธี${dots(R.hireMethod,R.hireMethod?3:8)}</p>
-   <p style="margin-bottom:0">${R.methodNote?nwTok(esc(R.methodNote)):'เนื่องจากอยู่ในวิธี'+dots(R.hireMethod||R.buyMethod||'',4)}</p>
+   <p class="ind" style="white-space:nowrap;margin-top:0">${ck(R.buyMethod)} จัดซื้อโดยวิธี${dots(R.buyMethod,R.buyMethod?3:8)}&nbsp;&nbsp;&nbsp; ${ck(reqHM(p,R))} จัดจ้างโดยวิธี${dots(reqHM(p,R),reqHM(p,R)?3:8)}</p>
+   <p style="margin-bottom:0">${R.methodNote?nwTok(esc(R.methodNote)):isSpecific(p)?nwTok(esc(SPEC_NOTE)):'เนื่องจากอยู่ในวิธี'+dots(reqHM(p,R)||R.buyMethod||'',4)}</p>
    <p style="white-space:nowrap;margin-top:0">วงเงินอำนาจ....${esc(R.authority)}....&nbsp;&nbsp;&nbsp; วงเงินที่จะต้อง${SJ}${dots(fmt(p.budget),6)}บาท</p>
    <p>ต้องการใช้พัสดุหรือใช้งานนั้นแล้วเสร็จภายใน${dots(R.days,17)}วัน</p>
    ${annDaysOf(p,R)?`<p>- กำหนดระยะเวลาการเผยแพร่ประกาศและเอกสารประกวดราคาอิเล็กทรอนิกส์ เป็นเวลาติดต่อกันไม่น้อยกว่า ${esc(String(annDaysOf(p,R)))} วันทำการ${String(R.annReason||'').trim()?' '+nwTok(esc(String(R.annReason).trim().replace(/^(?!ตาม)/,'ตาม'))):''}</p>`:''}
-   <p>- กำหนดระยะเวลาในการพิจารณาผลการประกวดราคาอิเล็กทรอนิกส์ให้แล้วเสร็จภายใน ${esc(R.evalDays)} วันทำการ นับจากสิ้นสุดการเสนอราคา หากไม่แล้วเสร็จ ให้ขอขยายเวลาต่อหัวหน้าหน่วยงานพร้อมเหตุผลผ่านหัวหน้าเจ้าหน้าที่ ครั้งละไม่เกิน ${esc(R.evalDays)} วันทำการ</p>
+   ${isSpecific(p)?'':`<p>- กำหนดระยะเวลาในการพิจารณาผลการประกวดราคาอิเล็กทรอนิกส์ให้แล้วเสร็จภายใน ${esc(R.evalDays)} วันทำการ นับจากสิ้นสุดการเสนอราคา หากไม่แล้วเสร็จ ให้ขอขยายเวลาต่อหัวหน้าหน่วยงานพร้อมเหตุผลผ่านหัวหน้าเจ้าหน้าที่ ครั้งละไม่เกิน ${esc(R.evalDays)} วันทำการ</p>`}
    <table class="pt rqt"><thead><tr><th rowspan="2" style="width:9mm">ลำดับ<br>ที่</th><th rowspan="2" style="width:16mm">จำนวน</th><th rowspan="2" class="un" style="width:13mm">หน่วย</th><th rowspan="2">รายการ</th><th colspan="2">ราคาครั้งหลังสุด</th><th colspan="2">ราคาที่สืบทราบ/ประมาณได้</th></tr>
     <tr><th style="width:15mm">ว.ด.ป.</th><th style="width:16mm">หน่วยละ</th><th style="width:21mm">หน่วยละ</th><th style="width:26mm">รวม</th></tr></thead><tbody>
     ${title.map((t,i)=>`<tr><td></td><td></td><td></td><td>${esc(t)}</td><td class="ct">${i?'':esc(R.lastPrice)}</td><td></td><td></td><td></td></tr>`).join('')}
@@ -3640,7 +3647,8 @@ function ordTpl(k){const u=S.settings.ordTpl&&S.settings.ordTpl[k];return u&&u.s
 function ordText(p,k){const t=ordTpl(k);const sub=x=>{let h=esc(x);for(const ph in ORD_PH)h=h.split(esc(ph)).join(esc(ORD_PH[ph](p)));return h};
   const pa=x=>String(x||'').split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>/^##\s*/.test(l)?{h:l.replace(/^##\s*/,'')}:sub(l));
   const post=pa(t.post);if(k==='inspect'&&greenOn(p))post.push(sub('ทั้งนี้ ให้คณะกรรมการตรวจรับพัสดุตรวจสอบว่าพัสดุที่ส่งมอบเป็นพัสดุที่เป็นมิตรกับสิ่งแวดล้อมตามบัญชีรายชื่อสินค้าและบริการที่เป็นมิตรกับสิ่งแวดล้อมของกรมควบคุมมลพิษ ('+greenItems(p).join(' ')+') ตามเงื่อนไขที่กำหนดไว้ในสัญญา และจัดทำรายงานผลการใช้พัสดุที่เป็นมิตรกับสิ่งแวดล้อมเสนอหัวหน้าหน่วยงานเพื่อทราบในแต่ละงวด'));
-  return {subj:t.subj,pre:pa(t.pre),post}}
+  let pre=pa(t.pre);if(isSpecific(p))pre=pre.map(x=>typeof x==='string'?x.replace(/ประสงค์จะประกวดราคาจ้าง\s*/,'ประสงค์จะจ้าง ').replace(/ประกวดราคาอิเล็กทรอนิกส์\s*\(e-bidding\)/g,'วิธีเฉพาะเจาะจง'):x);
+  return {subj:t.subj,pre,post}}
 function ordTextBase(d,b,c,k){
   if(k==='inspect')return {subj:'แต่งตั้งคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน',pre:[`ด้วยแขวงทางหลวงกระบี่ มีความประสงค์จะดำเนินการจ้าง ${d} วงเงินงบประมาณ ${b} รหัสงาน ${c}`,'จึงขอแต่งตั้งคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงานดังนี้.-'],
     post:['ให้คณะกรรมการฯ ที่ได้รับการแต่งตั้งถือปฏิบัติตามระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ.๒๕๖๐ ข้อ ๑๗๖ และข้อ ๑๗๘ โดยเคร่งครัด และดำเนินการภายในระยะเวลาตาม{คำสั่งระยะเวลา} ดังนี้',
@@ -3783,7 +3791,7 @@ function rOrders(){const el=$('#v-orders');if(needProject(el))return;const p=P()
     ${dup.length?`<div class="s12 note bad" style="margin:0">ชื่อซ้ำกันระหว่างคณะกรรมการตรวจรับกับคณะกรรมการพิจารณาผล: ${esc(dup.join(', '))}</div>`:''}
     ${people.length?'':'<div class="s12 muted" style="font-size:13px">ยังไม่มีรายชื่อบุคลากรให้เลือก · เลือก “พิมพ์ชื่อใหม่” ได้ หรือนำเข้าไฟล์ระบบติดตามเดิม</div>'}
    </div></div>
-   ${card('tor',1)}${card('price',2)}${card('result',3)}${card('inspect',4)}
+   ${card('tor',1)}${card('price',2)}${isSpecific(p)?`<div class="note" style="margin:0 0 12px">วงเงินไม่เกิน ๕๐๐,๐๐๐ บาท — จ้างโดยวิธีเฉพาะเจาะจง ไม่ต้องแต่งตั้งคณะกรรมการพิจารณาผล (เจ้าหน้าที่เจรจาตกลงราคา ตามระเบียบฯ ข้อ ๗๙ วรรคสอง)</div>${card('inspect',3)}`:`${card('result',3)}${card('inspect',4)}`}
    <div class="card"><div class="card-h"><h2>รายชื่อคณะกรรมการ (Excel)</h2><div class="row" style="gap:8px;margin:0">${canEdit()?'<button class="btn sm" id="cmApply" type="button">📋 ใช้รายชื่อชุดนี้กับทุกโครงการ…</button>':''}<button class="btn sm" data-cmxl="one" type="button">⬇ โครงการนี้</button><button class="btn sm pri" data-cmxl="all" type="button">⬇ ทุกโครงการ (${(S.projects||[]).length})</button></div></div><div class="card-b muted" style="font-size:13.5px"><div class="row" style="gap:8px;margin:0 0 8px;align-items:center;flex-wrap:wrap"><b style="color:var(--ink)">ทุกขั้นตอน ตั้งแต่เห็นชอบ → รับรองผลงาน:</b><button class="btn sm" data-stxl="*one" type="button">⬇ โครงการนี้</button><button class="btn sm pri" data-stxl="*all" type="button">⬇ ทุกโครงการ</button></div>ชื่อโครงการ · รหัสงาน · คณะกรรมการ (TOR / ราคากลาง / พิจารณาผล / ตรวจรับและผู้ควบคุมงาน) · เลขที่คำสั่ง · ลงวันที่ · ชื่อ-สกุล · ตำแหน่ง · ตำแหน่งในคณะกรรมการ — แผ่นที่ 2 สรุปรายบุคคลว่าอยู่คณะไหนบ้าง</div></div>
    <div class="card"><div class="card-h"><h2>ข้อความในคำสั่ง</h2><button class="btn sm" id="oTplEdit" type="button">✎ แก้ไขข้อความคำสั่ง</button></div><div class="card-b muted" style="font-size:13.5px">ข้อความในคำสั่งทั้ง 4 ชุดแก้ได้ที่ปุ่มนี้ · แก้ครั้งเดียวใช้กับทุกโครงการและทุกเครื่อง${S.settings.ordTpl&&Object.keys(S.settings.ordTpl).length?' · <b>มีการแก้ไขจากต้นฉบับแล้ว</b>':''}</div></div></div>`;
   const R=()=>{touch(p);rOrders()};
@@ -4215,7 +4223,7 @@ function anxMill(p){const A=anxOf(p);if(A.mill!==null&&A.mill!==undefined)return
 function anxMillNote(p){const A=anxOf(p);return `วัสดุงาน MILLING ให้ผู้รับจ้างดำเนินการขนส่งวัสดุผิวลาดยางเดิมที่ได้จากการขูดไส (MILLING) นำไปกองเก็บ ณ ${String(A.millAt||S.settings.millAt||MILL_AT_DEF).trim()} ให้เรียบร้อยเพื่อนำไปใช้ประโยชน์กับทางราชการต่อไป`}
 function anxKind(p){const A=anxOf(p);if(A.kind)return A.kind;return (p.type==='ไฟฟ้าแสงสว่าง'||/ไฟฟ้าแสงสว่าง|ไฟสัญญาณ/.test(p.name||''))?'light':'road'}
 function anxElec(p){const A=anxOf(p);if(A.elec!==null&&A.elec!==undefined)return !!A.elec;return (p.items||[]).some(i=>i.kind==='item'&&/ค่าธรรมเนียม|ขยายเขต|มิเตอร์|หม้อแปลง/.test(i.name||''))}
-function anxSel(p){return /คัดเลือก/.test((p.req&&(p.req.hireMethod||p.req.buyMethod))||'')?'การจัดจ้างโดยวิธีคัดเลือก':'การประกวดราคาจ้าง'}
+function anxSel(p){if(/เฉพาะเจาะจง/.test((p.req&&p.req.hireMethod)||'')||isSpecific(p))return 'การจัดจ้างโดยวิธีเฉพาะเจาะจง';return /คัดเลือก/.test((p.req&&(p.req.hireMethod||p.req.buyMethod))||'')?'การจัดจ้างโดยวิธีคัดเลือก':'การประกวดราคาจ้าง'}
 /* หมายเหตุแต่ละเอกสาร: annex = ผนวก 3 · attach = รายละเอียดแนบท้ายประกาศ */
 function anxNotes(p,doc){const light=anxKind(p)==='light',el=anxElec(p);const ml=anxMill(p)?[anxMillNote(p)]:[];
   const pre=[`ใน${anxSel(p)}ครั้งนี้ไม่เป็นการผูกมัดว่ากรมทางหลวงจะต้องจ้างหรือลงนามในสัญญา`,'หากมีข้อขัดข้องหรือสาเหตุประการใดที่ทำให้กรมทางหลวงไม่อาจจ้างหรือลงนามในสัญญาได้ ผู้เสนอราคาให้ความยินยอมว่า จะไม่เรียกร้องค่าเสียหายใด ๆ จากทางราชการ'];
@@ -5435,7 +5443,7 @@ function commWarn(){const p=P();['eval','orders'].forEach(k=>{const v=$('#v-'+k)
 {let cwT=0;const run=()=>{clearTimeout(cwT);cwT=setTimeout(()=>{try{commWarn()}catch(e){}},120)};['change','input'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#v-eval,#v-orders'))run()}));
  rEval=(o=>function(){o.apply(this,arguments);run()})(rEval);rOrders=(o=>function(){o.apply(this,arguments);run()})(rOrders)}
 rLegal=(o=>function(){o.apply(this,arguments);legalGroup()})(rLegal);
-window.__boq={migPos313:()=>migPos313(),bxOrder:(p,keys)=>bxReorder(p,keys.map(k=>[k])).map(x=>x[0]+' '+bxNo(p,x[0])),docOk:(p,k)=>docOk(p,k),repCmReq:p=>repCmReq(p),estAdjHtml:(p,t,l)=>estAdjHtml(p,t,l),sigAlign:r=>sigAlign(r),docsInfo:p=>wordDocsList(p).L.map(([k,l,fn])=>{let h='';try{h=fn()}catch(e){};return [k,l,h]}),repAllDocs:p=>repAllDocs(p),repConAnx:p=>repConAnx(p),repBxBond:p=>repBxBond(p),repBxAll:p=>repBxAll(p),bidAttList:p=>bidAttList(p),migCm281:()=>migCm281(),repApm:p=>repApm(p),repOrder:(p,k)=>repOrder(p,k),conAnnex:p=>conAnnex(p),repReq:p=>repReq(p),docExt:p=>docExt(p),docQual:p=>docQual(p),repInspMemo:p=>repInspMemo(p),commDup,stdMatch:n=>stdMatch(n),es:()=>ES,esScan,parsePlanSheet:(...a)=>parsePlanSheet(...a),bidList:p=>bidList(p),repTor:(...a)=>repTor(...a),P:()=>P(),dmg:p=>({on:dmgOn(p),no:dmgNo(p),plant:torPlant(p)}),planCheck:(...a)=>planCheck(...a),fitPrint,compute,feasibleNear,totals,sampleProject,S:()=>S,pending:()=>pendingItems(syncMeta()).map(x=>x.id),sync:()=>syncNow(),save:()=>save(),delProj:id=>{markDel(id);S.projects=S.projects.filter(p=>p.id!==id)}};
+window.__boq={repReqT:p=>repReq(p),migPos313:()=>migPos313(),bxOrder:(p,keys)=>bxReorder(p,keys.map(k=>[k])).map(x=>x[0]+' '+bxNo(p,x[0])),docOk:(p,k)=>docOk(p,k),repCmReq:p=>repCmReq(p),estAdjHtml:(p,t,l)=>estAdjHtml(p,t,l),sigAlign:r=>sigAlign(r),docsInfo:p=>wordDocsList(p).L.map(([k,l,fn])=>{let h='';try{h=fn()}catch(e){};return [k,l,h]}),repAllDocs:p=>repAllDocs(p),repConAnx:p=>repConAnx(p),repBxBond:p=>repBxBond(p),repBxAll:p=>repBxAll(p),bidAttList:p=>bidAttList(p),migCm281:()=>migCm281(),repApm:p=>repApm(p),repOrder:(p,k)=>repOrder(p,k),conAnnex:p=>conAnnex(p),repReq:p=>repReq(p),docExt:p=>docExt(p),docQual:p=>docQual(p),repInspMemo:p=>repInspMemo(p),commDup,stdMatch:n=>stdMatch(n),es:()=>ES,esScan,parsePlanSheet:(...a)=>parsePlanSheet(...a),bidList:p=>bidList(p),repTor:(...a)=>repTor(...a),P:()=>P(),dmg:p=>({on:dmgOn(p),no:dmgNo(p),plant:torPlant(p)}),planCheck:(...a)=>planCheck(...a),fitPrint,compute,feasibleNear,totals,sampleProject,S:()=>S,pending:()=>pendingItems(syncMeta()).map(x=>x.id),sync:()=>syncNow(),save:()=>save(),delProj:id=>{markDel(id);S.projects=S.projects.filter(p=>p.id!==id)}};
 /* boot */
 try{$('#appVer').textContent=APP_VER;$('#appDate').textContent=APP_DATE}catch(e){}
 load();try{if(eqMigrate())save()}catch(e){}try{if(!localStorage.getItem(LS+'.th2')){if(S.settings.theme==='system'){S.settings.theme='light';save()}localStorage.setItem(LS+'.th2','1')}}catch(e){}applyTheme();renderTabs();try{go('dash')}catch(e){console.error(e)}
