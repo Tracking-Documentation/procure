@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">320</span> · <span id="appDate">20 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">321</span> · <span id="appDate">21 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='320',APP_DATE='20 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='321',APP_DATE='21 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3381,7 +3381,7 @@ function repCmReq(p){const A=apmOf(p),st=S.settings,reg=apmRegion(p),F=letterFon
   const signN=C.signName||stf.name||(reg?'':A.signName||reqOf(p).reqName)||'',signP=C.signPos||stf.position||(reg?'':A.signPos||reqOf(p).reqPos)||'';
   return withCopy(`<div class="paper ev apm${wm()}" style="--lf:${esc(F.lf)};--ls:${F.ls}">${head}
    <p class="pi">ด้วย แขวงทางหลวงกระบี่ จะดำเนินการจ้างเหมา${esc(work)} วงเงินงบประมาณ ${T(fmt(p.budget,0))}.- บาท (${esc(bahtText(num(p.budget)))}) รหัสงาน ${toTH(esc(workCode(p)))} โดยวิธี${isSpecific(p)?'เฉพาะเจาะจง':'ประกวดราคาอิเล็กทรอนิกส์ (e-bidding)'}</p>
-   <p class="pi">เพื่อให้การดำเนินการเป็นไปตามพระราชบัญญัติการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ และระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ ${esc(st.unit||'งานพัสดุและสัญญา')} จึงขอแต่งตั้งคณะกรรมการ${reg?' (ส่วนคณะกรรมการกำหนดราคากลาง และคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน เป็นอำนาจ ผส.ทล.๑๗ แต่งตั้ง ซึ่งได้เสนอไว้ในบันทึกขออนุมัติดำเนินการจ้างแล้ว)':''} ดังนี้.-</p>
+   <p class="pi">เพื่อให้การดำเนินการเป็นไปตามพระราชบัญญัติการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ และระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ พ.ศ. ๒๕๖๐ ${esc(st.unit||'งานพัสดุและสัญญา')} จึงขอแต่งตั้งคณะกรรมการ ดังนี้.-</p>
    ${secs}
    <p class="pi" style="margin-top:2mm">พร้อมนี้ ${esc(st.unit||'งานพัสดุและสัญญา')} ได้จัดทำร่างคำสั่งแต่งตั้งคณะกรรมการดังกล่าวมาเพื่อโปรดลงนาม</p>
    <p class="pi">จึงเรียนมาเพื่อโปรดพิจารณา หากเห็นชอบโปรดอนุมัติและลงนามในคำสั่งแต่งตั้งที่แนบมาพร้อมนี้</p>
