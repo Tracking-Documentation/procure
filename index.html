@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">329</span> · <span id="appDate">21 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">330</span> · <span id="appDate">21 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='329',APP_DATE='21 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='330',APP_DATE='21 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -4489,7 +4489,7 @@ const LED_QC='โคมไฟถนนชนิดแอลอีดีที่
 const LED_WARR='สำหรับโคมไฟถนนแอลอีดีและอุปกรณ์ที่ติดตั้งอื่น ๆ ผู้รับจ้างจะต้องรับประกันเป็นเวลา ๖๐ เดือน (๕ ปี) นับตั้งแต่วันที่คณะกรรมการตรวจรับงานติดตั้งไฟฟ้าแสงสว่างงวดสุดท้ายเสร็จเรียบร้อยแล้ว และภายในระยะเวลาแห่งการรับประกัน ถ้าปรากฏว่าโคมไฟถนนแอลอีดีและอุปกรณ์ติดตั้งอื่น ๆ เกิดความเสียหาย หรือเสื่อมคุณภาพลง ผู้รับจ้างจะต้องเปลี่ยน ซ่อมแซม ให้เรียบร้อยคืนสู่สภาพเดิมภายใน ๑๕ วัน นับตั้งแต่เวลาที่ได้รับแจ้งจากกรมทางหลวง ทั้งนี้ ค่าใช้จ่ายในการดำเนินการทั้งหมดเป็นของผู้รับจ้างแต่เพียงผู้เดียว';
 /* TOR/เอกสารประกวดราคา: ข้อโคมไฟถนนแอลอีดีต้องผ่าน Product list ต่อจากข้อพัสดุ/เหล็กในประเทศ + การรับประกันโคม ๕ ปี */
 function torLedTx(h){h=String(h);
-  h=h.replace(/(<p[^>]*>)(<span class="tlb">([๐-๙]+)\.([๐-๙]+) <\/span>คู่สัญญาต้องใช้พัสดุประเภทวัสดุหรือครุภัณฑ์[^]*?<\/p>)/,(m,op,rest,a,b)=>{const nb=toTH(String(+thToAr(b)+1));return op+rest+op+`<span class="tlb">${a}.${nb} </span>${LED_QC}</p>`});
+  h=h.replace(/(<p[^>]*>)(<span class="tlb">([๐-๙]+)\.([๐-๙]+) <\/span>คู่สัญญาต้องใช้พัสดุประเภทวัสดุหรือครุภัณฑ์[^]*?<\/p>)/,(m,op,rest,a,b)=>{const nb=toTH(String(+thToAr(b)+1));return op+rest+op+`<span class="tlb">${a}.${nb} </span>${LED_QC.replace('ตามหนังสือ','<u>ตามหนังสือ</u>')}</p>`});
   h=h.replace(/(<p[^>]*>)([^<]*รับประกันความชำรุดบกพร่องของงานจ้างที่เกิดขึ้นภายในระยะเวลาไม่น้อยกว่า[^]*?ได้รับแจ้งความชำรุดบกพร่อง<\/p>)/,(m,op,rest)=>op+rest+op+LED_WARR+'</p>');
   return h}
 function thToAr(x){return String(x).replace(/[๐-๙]/g,d=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(d))}
