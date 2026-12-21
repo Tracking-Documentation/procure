@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">321</span> · <span id="appDate">21 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">322</span> · <span id="appDate">21 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='321',APP_DATE='21 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='322',APP_DATE='21 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -3401,7 +3401,7 @@ function repApm(p){const A=apmOf(p),st=S.settings,R=prepOf(p),reg=apmRegion(p),F
   const ref=R.approveNo||R.approveDate?`ตามบันทึก ${esc(A.planOffice||'สำนักแผนงาน')} ที่ ${T(R.approveNo||dl)} ลงวันที่ ${R.approveDate?toTH(thDate(R.approveDate)):dl} ได้เห็นชอบแผนรายประมาณการ ${plan} นั้น`:`ตามที่ได้รับความเห็นชอบแผนรายประมาณการ ${plan} นั้น`;
   const H=(n,t)=>`<p class="pi" style="margin-top:2mm"><b>${n}.&nbsp; <u>${t}</u></b></p>`;
   const list=L.map((m,i)=>`<div class="oli"><span>${toTH(String(i+1))}.</span><span>${esc(fName(m.name))}${m.position?'&nbsp; '+esc(m.position):''}</span><span>${apmRole(m.role)}</span></div>`).join('');
-  const six=reg?`วงเงินงบประมาณที่จะดำเนินการจัดจ้างเป็นอำนาจของ ผส.ทล.๑๗ ตาม${esc(auth)} จึงเห็นควรดำเนินการขออนุมัติ ผส.ทล.๑๗ ให้ ขท.กระบี่ ดำเนินการออกประกาศประกวดราคาอิเล็กทรอนิกส์ (e-bidding) และขอเสนอแต่งตั้งคณะกรรมการกำหนดราคากลาง และคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน ดังนี้.-`
+  const six=reg?`วงเงินงบประมาณที่จะดำเนินการจัดจ้างเป็นอำนาจของ ผส.ทล.๑๗ ตาม${esc(auth)} จึงเห็นควรดำเนินการขออนุมัติ ผส.ทล.๑๗ ให้ ขท.กระบี่ ดำเนินการออกประกาศประกวดราคาอิเล็กทรอนิกส์ (e-bidding) และขอเสนอแต่งตั้งคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน ดังนี้.-`
     :`วงเงินงบประมาณที่จะดำเนินการจัดจ้างเป็นอำนาจของ ผอ.ขท.กระบี่ ตาม${esc(auth)} จึงเห็นควรอนุมัติให้ ${esc(st.unit||'งานพัสดุและสัญญา')} ดำเนินการออกประกาศประกวดราคาอิเล็กทรอนิกส์ (e-bidding) และแต่งตั้งคณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน ดังนี้.-`;
   const signN=reg?(st.director||''):(A.signName||reqOf(p).reqName||'');const signP=reg?'ผอ.ขท.กระบี่':(A.signPos||reqOf(p).reqPos||'');
   return `<div class="paper ev apm${wm()}" style="--lf:${esc(F.lf)};--ls:${F.ls}">${head}
@@ -3413,8 +3413,7 @@ function repApm(p){const A=apmOf(p),st=S.settings,R=prepOf(p),reg=apmRegion(p),F
    <p class="pi"><b>๔.&nbsp; กำหนดงานแล้วเสร็จ &nbsp;ภายใน ${p.workDays?T(String(p.workDays)):'......'} วัน &nbsp;นับถัดจากวันลงนามในสัญญา</b></p></div>
    <div style="break-inside:avoid;page-break-inside:avoid">${H('๕','วิธีการจ้างและเหตุผลที่ต้องจ้างวิธีนี้')}<p class="pi" style="text-indent:25mm">จะจัดจ้างโดยวิธีการประกวดราคาอิเล็กทรอนิกส์ (e-bidding) ${esc(A.method||'')}</p></div>
    <div style="break-inside:avoid">${H('๖','ข้อเสนอแนะอื่น ๆ')}<p class="pi" style="text-indent:25mm">${six}</p>
-   ${reg?(()=>{const PL=(ordersOf(p).price.members||[]).filter(m=>m&&m.name);const pl=PL.map((m,i)=>`<div class="oli"><span>${toTH(String(i+1))}.</span><span>${esc(fName(m.name))}${m.position?'&nbsp; '+esc(m.position):''}</span><span>${esc(String(m.role||'กรรมการ').replace(/ฯ$/,''))}</span></div>`).join('');
-     return `<p class="pi" style="margin-left:14mm"><b>๖.๑ คณะกรรมการกำหนดราคากลาง</b></p><div class="olist apml" style="margin-left:14mm">${pl||'<div class="muted">(ยังไม่มีรายชื่อคณะกรรมการกำหนดราคากลาง — กรอกในแท็บคำสั่งแต่งตั้ง)</div>'}</div><p class="pi" style="margin-left:14mm;margin-top:2mm"><b>๖.๒ คณะกรรมการตรวจรับพัสดุและผู้ควบคุมงาน</b></p>`})():''}<div class="olist apml" style="margin-left:14mm">${list||'<div class="muted">(ยังไม่มีรายชื่อคณะกรรมการตรวจรับพัสดุ — กรอกในแท็บคำสั่งแต่งตั้ง)</div>'}</div>
+   <div class="olist apml" style="margin-left:14mm">${list||'<div class="muted">(ยังไม่มีรายชื่อคณะกรรมการตรวจรับพัสดุ — กรอกในแท็บคำสั่งแต่งตั้ง)</div>'}</div>
    ${(()=>{const x=String(A.extra||'').trim()||(reg?APM_EXTRA:'');const at=String(A.attach||'').trim()?'พร้อมนี้ '+(reg?'ขท.กระบี่':esc(st.unit||'งานพัสดุและสัญญา'))+' ขอส่ง'+esc(A.attach):'';
      /* “พร้อมนี้ …” ต่อท้ายย่อหน้าเดียวกัน ไม่ขึ้นบรรทัดใหม่ */
      return x&&x!=='-'?`<p class="pi">${esc(x)}${at?' '+at:''}</p>`:(at?`<p class="pi">${at}</p>`:'')})()}
