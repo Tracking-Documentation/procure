@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">334</span> · <span id="appDate">21 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">335</span> · <span id="appDate">21 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='334',APP_DATE='21 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='335',APP_DATE='21 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -4954,17 +4954,27 @@ const XL_TL=[['เห็นชอบ',p=>xNo(prepOf(p).approveNo,prepOf(p).appro
   ['คำสั่งแต่งตั้ง (TOR / ราคากลาง / พิจารณาผล / ตรวจรับ)',p=>{const O=ordersOf(p);return ['tor','price','result','inspect'].map(k=>{const c=(k==='result'?O.result:O[k])||{};const no=ordNum(c);return no||c.date?ORD_KINDS[k].t.replace(/^คณะกรรมการ/,'')+' ที่ '+ordNo(c)+(c.date?' ลว. '+D(c.date):''):''}).filter(Boolean).join('\n')}],
   ['ประกาศเชิญชวน',p=>xNo(p.inviteNo,p.inviteDate)],['ยื่น / เปิดซอง',p=>{const e=evOf(p);return [e.submitDate?'ยื่น '+D(e.submitDate):'',e.openDate?'เปิด '+D(e.openDate):''].filter(Boolean).join('\n')}],['ผู้เสนอราคา',p=>{const w=bidWinner(p);return (p.bidders||[]).length?(p.bidders.length+' ราย'+(w?'\nผู้ชนะ '+w.name+' '+fmt(num(w.price)):'')):''}],
   ['พิจารณาผล (ประชุม)',p=>{const e=evOf(p);return [e.m1.date?'ครั้งที่ 1 '+D(e.m1.date):'',e.m2.date?'ครั้งที่ 2 '+D(e.m2.date):''].filter(Boolean).join('\n')}],['ต่อรองราคา',p=>{const c=xCp(p);return (p.rounds||[]).length?(p.rounds.length+' ครั้ง'+(c!=null?'\nตกลง '+fmt(c):'')):''}],
-  ['ประกาศผู้ชนะ',p=>xD(p.announceDate)],['เรียกลงนามสัญญา',p=>xNo((p.sign||{}).no,(p.sign||{}).date)],['ลงนามสัญญา',p=>[xS(p.contractNo)?'เลขที่ '+xS(p.contractNo):'',p.contractDate?'ลว. '+D(p.contractDate):''].filter(Boolean).join('\n')],['รับรองผลงาน',p=>xNo(certOf(p).certNo,certOf(p).certDate)]];
-function xlTimeline(wb,list){const st=Object.fromEntries(OV_STAGES.map(x=>[x[0],x[2]]));const cols=[['ลำดับ',7],['ชื่อโครงการ',46],['รหัสงาน',11],['วงเงิน (บาท)',16],...XL_TL.map(x=>[x[0],x[0].length>20?40:22]),['ขั้นตอนล่าสุด',20]];
+  ['ประกาศผู้ชนะ',p=>xD(p.announceDate)],['ครบกำหนดอุทธรณ์',p=>p.announceDate?xD(addWorkdays(p.announceDate,7)):''],['เรียกลงนามสัญญา',p=>xNo((p.sign||{}).no,(p.sign||{}).date)],['ลงนามสัญญา',p=>[xS(p.contractNo)?'เลขที่ '+xS(p.contractNo):'',p.contractDate?'ลว. '+D(p.contractDate):''].filter(Boolean).join('\n')],['รับรองผลงาน',p=>xNo(certOf(p).certNo,certOf(p).certDate)]];
+/* แผ่นสรุปจำนวนโครงการและวงเงินตามขั้นตอนล่าสุด (เหมือนการ์ด “สรุปภาพรวม”) */
+function xlStageSum(wb,list){const ws=wb.addWorksheet('สรุปตามขั้นตอน',{pageSetup:{paperSize:9,orientation:'portrait',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  ws.columns=[{width:7},{width:30},{width:14},{width:20},{width:70}];
+  const t=ws.addRow(['สรุปภาพรวมการดำเนินการจัดจ้าง ข้อมูล ณ วันที่ '+D(todayISO())]);ws.mergeCells(1,1,1,5);t.getCell(1).font=Object.assign({},XL_FONT,{bold:true,size:18});t.getCell(1).alignment={horizontal:'center'};
+  xlHead(ws.addRow(['ลำดับ','ขั้นตอนล่าสุด','จำนวนโครงการ','วงเงินรวม (บาท)','โครงการ']));
+  const by={};list.forEach(p=>{let s='none';try{s=projStage(p)||'none'}catch(e){}
+    if(s==='none'){const R=prepOf(p);s=R.planPubDate||R.planPub?'plan':R.approveNo||R.approveDate?'appr':'none'}(by[s]=by[s]||[]).push(p)});let n=0,tn=0,tb=0;
+  [['appr','เห็นชอบแล้ว (ขั้นเตรียมการ)'],['plan','ประกาศแผนแล้ว (ขั้นเตรียมการ)'],...OV_STAGES.map(x=>[x[0],x[2]]),['none','ยังไม่เริ่ม']].forEach(([k,l])=>{const L=by[k]||[];const b=L.reduce((a,p)=>a+(xN(p.budget)||0),0);tn+=L.length;tb+=b;
+    xlBody(ws.addRow([++n,l,L.length,b,L.map(p=>'• '+(p.name||'(ยังไม่ตั้งชื่อ)')).join('\n')]),[1,3])});
+  const r=ws.addRow(['','รวมทั้งหมด',tn,tb,'']);xlBody(r,[1,3]);r.eachCell(c=>{c.font=Object.assign({},XL_FONT,{bold:true})})}
+function xlTimeline(wb,list){const st=Object.fromEntries(OV_STAGES.map(x=>[x[0],x[2]]));const cols=[['ลำดับ',7],['ชื่อโครงการ',46],['ID CODE',12],['รหัสงาน',11],['เลขที่โครงการ e-GP',15],['วงเงิน (บาท)',16],...XL_TL.map(x=>[x[0],x[0].length>20?40:22]),['ขั้นตอนล่าสุด',20]];
   const ws=wb.addWorksheet('สรุปทุกขั้นตอน',{views:[{state:'frozen',xSplit:2,ySplit:1}],pageSetup:{paperSize:8,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'1:1'}});
   ws.columns=cols.map(c=>({width:c[1]}));xlHead(ws.addRow(cols.map(c=>c[0])));let n=0;
-  list.forEach(p=>{const v=XL_TL.map(c=>{try{return c[1](p)||''}catch(e){return ''}});let sg='';try{sg=st[projStage(p)]||'ยังไม่เริ่ม'}catch(e){}xlBody(ws.addRow([++n,p.name||'',ordCode(p),xN(p.budget),...v,sg]),[1,3])});
+  list.forEach(p=>{const v=XL_TL.map(c=>{try{return c[1](p)||''}catch(e){return ''}});let sg='';try{sg=st[projStage(p)]||'ยังไม่เริ่ม'}catch(e){}xlBody(ws.addRow([++n,p.name||'',xS(p.legacyId),ordCode(p),xS(p.projectNo),xN(p.budget),...v,sg]),[1,3,4,5])});
   ws.autoFilter={from:{row:1,column:1},to:{row:1,column:cols.length}}}
 async function xlSave(wb,name){const buf=await wb.xlsx.writeBuffer();const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name.replace(/[\\/:*?"<>|]/g,'-');document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 async function stepXlsx(t,list,all){try{if(!STEP_XL[t]&&t!=='*')return;if(!list.length)return toast('ยังไม่มีโครงการ');toast('กำลังสร้างไฟล์ Excel…');const X=await loadExcelJS();const wb=new X.Workbook();
   const nm=!all?String(list[0].name||'โครงการ').slice(0,40):'ทุกโครงการ';
-  if(t==='*'){xlTimeline(wb,list);Object.keys(STEPS).forEach(k=>{if(STEP_XL[k])xlStepSheet(wb,k,list)});await xlSave(wb,`รายงานทุกขั้นตอน (เห็นชอบ–รับรองผลงาน)_${nm}.xlsx`);return toast(`ส่งออกทุกขั้นตอน ${list.length} โครงการแล้ว`)}
+  if(t==='*'){if(all)xlStageSum(wb,list);xlTimeline(wb,list);Object.keys(STEPS).forEach(k=>{if(STEP_XL[k])xlStepSheet(wb,k,list)});await xlSave(wb,`รายงานทุกขั้นตอน (เห็นชอบ–รับรองผลงาน)_${nm}.xlsx`);return toast(`ส่งออกทุกขั้นตอน ${list.length} โครงการแล้ว`)}
   const r=xlStepSheet(wb,t,list);await xlSave(wb,`รายงาน${STEPS[t]}_${nm}.xlsx`);toast(`ส่งออก “${STEPS[t]}” ${r.n} โครงการ (มีข้อมูล ${r.filled}) แล้ว`)}catch(e){toast(e.message||'สร้างไฟล์ Excel ไม่ได้')}}
 function stepXlCard(t){return `<div class="card stepxl no-print"><div class="card-h"><h2>รายงานขั้นตอน “${esc(STEPS[t])}” (Excel)</h2><div class="row" style="gap:8px;margin:0"><button class="btn sm" data-stxl="one" type="button">⬇ โครงการนี้</button><button class="btn sm pri" data-stxl="all" type="button">⬇ ทุกโครงการ (${(S.projects||[]).length})</button></div></div><div class="card-b muted" style="font-size:13.5px"><div class="row" style="gap:8px;margin:0 0 8px;align-items:center;flex-wrap:wrap"><b style="color:var(--ink)">ทุกขั้นตอน ตั้งแต่เห็นชอบ → รับรองผลงาน:</b><button class="btn sm" data-stxl="*one" type="button">⬇ โครงการนี้</button><button class="btn sm pri" data-stxl="*all" type="button">⬇ ทุกโครงการ</button><span>แผ่นแรกสรุปวันที่/เลขที่ของทุกขั้นตอน แล้วแยกแผ่นละขั้นตอน</span></div>เฉพาะขั้นตอนนี้: 1 โครงการ = 1 แถว · ชื่อโครงการ · รหัสงาน · วงเงิน · ${STEP_XL[t].map(c=>esc(c[0])).join(' · ')} · สถานะขั้นตอน${t==='bid'?' — แผ่นที่ 2 ผู้เสนอราคารายราย':''}</div></div>`}
 async function committeeXlsx(list,all){try{toast('กำลังสร้างไฟล์ Excel…');const X=await loadExcelJS();const wb=new X.Workbook();
@@ -5199,10 +5209,11 @@ const OV_STAGES=[['mid','💰','อนุมัติราคากลางแ
 function overviewCard(){const by={};S.projects.forEach(p=>{const s=projStage(p);(by[s]=by[s]||[]).push(p)});
   const sel=ovSel&&by[ovSel]?ovSel:'';const lab=Object.fromEntries(OV_STAGES.map(x=>[x[0],x[2]]));lab.none='ยังไม่เริ่ม';
   const list=sel?by[sel]:[];
-  return `<div class="card ovcard" id="ovCard" style="margin-bottom:18px"><div class="card-h"><h2>สรุปภาพรวม</h2><span class="muted" style="font-size:13px">ทั้งหมด ${S.projects.length} โครงการ · นับตามขั้นตอนล่าสุดที่ถึงแล้ว · กดการ์ดเพื่อดูรายชื่อ</span></div>
+  return `<div class="card ovcard" id="ovCard" style="margin-bottom:18px"><div class="card-h"><h2>สรุปภาพรวม</h2><span class="muted" style="font-size:13px">ทั้งหมด ${S.projects.length} โครงการ · นับตามขั้นตอนล่าสุดที่ถึงแล้ว · กดการ์ดเพื่อดูรายชื่อ</span><button class="btn sm pri" data-ovxl type="button" style="margin-left:auto" title="Excel: สรุปจำนวนตามขั้นตอน + วันที่สำคัญทุกขั้นตอนของทุกโครงการ + รายละเอียดแยกขั้นตอน">⬇ ดาวน์โหลดภาพรวมทุกขั้นตอน (Excel)</button></div>
    <div class="card-b"><div class="ovgrid">${OV_STAGES.map(([k,ic,l])=>`<button class="ov ov-${k} ${sel===k?'on':''}" data-ov="${k}" type="button"><span class="ovl">${ic} ${esc(l)}</span><b>${(by[k]||[]).length}</b></button>`).join('')}
      ${by.none?`<button class="ov ov-none ${sel==='none'?'on':''}" data-ov="none" type="button"><span class="ovl">⏳ ยังไม่เริ่ม</span><b>${by.none.length}</b></button>`:''}</div>
    ${sel?`<div class="ovlist"><div class="ovlh">${esc(lab[sel])} · ${list.length} โครงการ</div>${list.map(p=>`<div class="ovi"><b>${esc(p.name||'(ยังไม่ตั้งชื่อ)')}</b><span class="muted">${esc([p.inviteNo,p.contractor,p.contractNo?'สัญญา '+p.contractNo:''].filter(Boolean).join(' · '))}</span>${(w=>w?`<span style="font-size:12.5px;color:var(--warn-ink,#8a6d00)">อยู่ขั้นนี้เพราะ: ${esc(w)}</span>`:'')(projStageX(p).why)}</div>`).join('')}</div>`:''}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ovxl]');if(!b)return;e.preventDefault();stepXlsx('*',S.projects||[],true)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;ovSel=ovSel===b.dataset.ov?'':b.dataset.ov;const c=$('#ovCard');if(c)c.outerHTML=overviewCard()});
 
 /* ================= ขั้นเตรียมการ: เห็นชอบ / แบบ / ร่างขออนุมัติออกประกาศ (ก่อนอนุมัติราคากลาง) ================= */
