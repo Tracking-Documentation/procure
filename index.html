@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">337</span> · <span id="appDate">22 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">338</span> · <span id="appDate">22 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='337',APP_DATE='22 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='338',APP_DATE='22 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -4160,13 +4160,19 @@ function qualAdvice(p){const rows=(()=>{try{return baseRows(p)}catch(e){return [
   if(elec){rec='งานไฟฟ้าแสงสว่าง/ไฟสัญญาณ ไม่อยู่ใน 9 สาขางานก่อสร้างของกรมบัญชีกลาง — ใน e-GP เลือก “ทะเบียนหน่วยงาน” (<b>ผู้รับเหมางานบำรุงทางที่จดทะเบียนกับกรมทางหลวง</b> ประเภทงานไฟฟ้า) หรือ “อื่น ๆ” กำหนดผลงานประเภทเดียวกันไม่เกิน 50% (ว 214)';set={workType:'maintain'};caseNo=0;
     /* งานไฟฟ้าแสงสว่าง: ทะเบียนงานบำรุงทางประเภท 12 — วงเงินไม่เกิน 3 ล้านบาท = 12.2 (ชั้น 2) · เกิน 3 ล้านบาท = 12.1 (ชั้น 1) */
     if(!/สัญญาณ/.test(nm.split(/ทางหลวงหมายเลข/)[0])){const c=bud>3e6?'12.1':'12.2';set={workType:'maintain',maintainIds:[c],useRecord:false};rec=`งานไฟฟ้าแสงสว่าง${ledOn(p)?' (โคมไฟถนนแอลอีดี)':''} — ใน e-GP เลือก “ทะเบียนหน่วยงาน” <b>ผู้รับเหมางานบำรุงทางที่จดทะเบียนกับกรมทางหลวง ประเภทที่ ${c} งานไฟฟ้าแสงสว่าง ${c==='12.1'?'ชั้น 1':'ชั้น 2'}</b> (วงเงิน${bud>3e6?'เกิน':'ไม่เกิน'} 3 ล้านบาท)`}}
+  /* งานราวกันอันตราย (ประเภท 14) · งานป้ายจราจร (ประเภท 15) — มีในทะเบียนผู้รับเหมางานบำรุงทางของกรมทางหลวง */
+  else if(/ราวกันอันตราย/.test(nm.split(/ทางหลวงหมายเลข/)[0])||(big&&/GUARD\s*RAIL|W\s*-?\s*BEAM|ราวกันอันตราย/i.test(String(big.it.name||''))&&!surf.length)){const c=bud>3e6?['14.1']:['14.1','14.2'];
+    set={workType:'maintain',maintainIds:c,useRecord:false};caseNo=0;rec=`งานราวกันอันตราย — ใน e-GP เลือก “ทะเบียนหน่วยงาน” <b>ผู้รับเหมางานบำรุงทางที่จดทะเบียนกับกรมทางหลวง ประเภทที่ ${c.join(' และ ')} งานราวกันอันตราย</b>`}
+  else if(/ป้าย/.test(nm.split(/ทางหลวงหมายเลข/)[0])&&!/ไฟฟ้า|สัญญาณ/.test(nm.split(/ทางหลวงหมายเลข/)[0])&&!surf.length){set={workType:'maintain',maintainIds:['15'],useRecord:false};caseNo=0;
+    rec='งานป้ายจราจร — ใน e-GP เลือก “ทะเบียนหน่วยงาน” <b>ผู้รับเหมางานบำรุงทางที่จดทะเบียนกับกรมทางหลวง ประเภทที่ 15 งานป้ายจราจร</b>'}
   else if(bud&&bud<5e6){rec='วงเงินต่ำกว่า 5 ล้านบาท — ไม่บังคับใบทะเบียนกรมบัญชีกลาง · กำหนดผลงานประเภทเดียวกัน (ไม่เกิน 50% · ว 214) หรือคุณสมบัติอื่นตามความเหมาะสม';set={workType:'road',useRecord:true}}
   else if(full){rec=`ต้องกำหนด <b>ใบทะเบียนกรมบัญชีกลาง สาขางานก่อสร้างทาง</b> (กรณีที่ ${caseNo}) · ชั้นตามวงเงิน: <b>${esc(torClassOf(bud,'road')||'-')}</b> (ใน e-GP ระบบเลือกชั้นจาก “สัดส่วนเงินตามสาขา” ให้อัตโนมัติ)`;set={workType:'road',useRecord:false}}
   else{const main=[...rows].filter(r=>!/ป้าย|ค่าธรรมเนียม|ไฟฟ้า/.test(String(r.it.name||''))).sort((x,y)=>amt(y)-amt(x))[0];const mid=main?mtMatch(main.it.name):null;mtMain=main;mtId=mid;
     const mn=main?`“${esc(String(main.it.name).slice(0,60))}”`:'';
+    if(!mid&&/in[-\s]*place/i.test(nm)&&!/in[-\s]*plant/i.test(nm)&&/แอสฟัลต์|ASPHALT|นำกลับมาใช้ใหม่|RECYCL/i.test(nm)){mtId='5'}
     const ip=[...rows].filter(r=>/in[-\s]*plant/i.test(String(r.it.name||''))).sort((x,y)=>amt(y)-amt(x))[0]||(/in[-\s]*plant/i.test(nm)?{it:{name:nm}}:null);
     if(ip){mtId=null;rec=`องค์ประกอบชั้นทางไม่ครบ (กรณีที่ ${caseNo}) · มีรายการ <b>In-Plant</b> “${esc(String(ip.it.name).slice(0,60))}” — <b>ไม่มีประเภทนี้ในทะเบียนงานบำรุงทางของกรมทางหลวง</b> (มีเฉพาะ In-Place Recycling ข้อ 5–6) → ใน e-GP เลือก “อื่น ๆ” และ<b>กำหนดผลงานประเภทเดียวกัน</b>ไม่เกิน 50% ของวงเงินงบประมาณ (ว 214)`;set={workType:'road',useRecord:true}}
-    else if(mid){rec=`องค์ประกอบชั้นทางไม่ครบ (กรณีที่ ${caseNo}) · รายการหลัก ${mn} ตรงกับประเภทงานบำรุงทาง <b>${mid}. ${esc((TOR_MT.find(x=>x[0]===mid)||[])[1]||'')}</b> → ใน e-GP เลือก “ทะเบียนหน่วยงาน” (ผู้รับเหมางานบำรุงทางที่จดทะเบียนกับกรมทางหลวง) หรือกำหนดผลงานประเภทเดียวกันไม่เกิน 50% (ว 214)`;set={workType:'maintain',maintainIds:[mid]}}
+    else if(mtId){const mid=mtId;rec=`องค์ประกอบชั้นทางไม่ครบ (กรณีที่ ${caseNo}) · ${mn&&mtMatch(main.it.name)?'รายการหลัก '+mn:'ชื่อโครงการ (IN PLACE)'} ตรงกับประเภทงานบำรุงทาง <b>${mid}. ${esc((TOR_MT.find(x=>x[0]===mid)||[])[1]||'')}</b> → ใน e-GP เลือก “ทะเบียนหน่วยงาน” (ผู้รับเหมางานบำรุงทางที่จดทะเบียนกับกรมทางหลวง) หรือกำหนดผลงานประเภทเดียวกันไม่เกิน 50% (ว 214)`;set={workType:'maintain',maintainIds:[mid]}}
     else{rec=`องค์ประกอบชั้นทางไม่ครบ (กรณีที่ ${caseNo}) · รายการหลัก ${mn} <b>ไม่ตรงกับประเภทงานบำรุงทางที่จดทะเบียนกับกรมทางหลวง</b> → ใน e-GP เลือก “อื่น ๆ” และ<b>กำหนดผลงานประเภทเดียวกัน</b>ไม่เกิน 50% ของวงเงินงบประมาณ (ว 214)`;set={workType:'road',useRecord:true}}}
   return {rows,sub,base,surf,ac,con,br,full,isCon,caseNo,rec,set,roadAmt,bud,elec,mtId}}
 function torClassOf(bud,wt){const mb=num(bud)/1e6;if(!mb)return '';const t=TOR_CLASS[wt]||TOR_CLASS.road;for(const [c,l] of t)if(mb<=c)return l;return 'ชั้นพิเศษ'}
