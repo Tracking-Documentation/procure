@@ -1293,7 +1293,9 @@ function sumData(j) {
   S.projects.forEach(p => {
     const st = projStatus(p); if (!st) return;
     const a = (+p.amt || 0) > AUTH_CUT ? 0 : 1;
-    const k = isoOK(st.rec[m.k]) ? 'done' : ((st.notes || {})[m.k] ? 'issue' : 'none');
+    const nt = String((st.notes || {})[m.k] || '').trim(), has = isoOK(st.rec[m.k]);
+    /* ช่องแบบ: วันที่ = ได้รับไฟล์แบบจาก วบ. · มีวันที่+หมายเหตุ = ตีกลับ วบ.แก้ไข · มีวันที่ไม่มีหมายเหตุ = ส่งพัสดุ/ตรวจเอกสารแล้ว */
+    const k = m.k === 'design' ? (has ? (nt ? 'issue' : 'done') : 'none') : (has ? 'done' : (nt ? 'issue' : 'none'));
     c[k][a]++;
   });
   return c;
@@ -1330,7 +1332,7 @@ function renderSum() {
      <div class="spb"><div class="spl">${esc(L.pRecv)}</div><div class="spv b">${pct(recv)}%</div><div class="sbar"><i style="width:${pct(recv)}%;background:#1d5fa8"></i></div><div class="sps">${esc(L.vRecv)} ${recv} งาน จากทั้งหมด ${tot} งาน</div></div>
      <div class="spb"><div class="spl">${esc(L.pDone)}</div><div class="spv g">${pct(done)}%</div><div class="sbar"><i style="width:${pct(done)}%;background:#16a34a"></i></div><div class="sps">${esc(L.vDone)} ${done} งาน จากทั้งหมด ${tot} งาน</div></div>
    </div>
-   <p class="snote">นับจากตารางบันทึกผล: มีวันที่ = ${esc(L.done)} · ยังไม่มีวันที่แต่มีหมายเหตุ = ${esc(L.issue)} · ไม่มีทั้งสองอย่าง = ${esc(L.none)}</p>`;
+   <p class="snote">${m.k === 'design' ? `นับจากช่องแบบ: มีวันที่ (ได้รับไฟล์แบบจาก วบ.) และไม่มีหมายเหตุ = ${esc(L.done)} · มีวันที่และมีหมายเหตุ = ${esc(L.issue)} · ไม่มีวันที่ = ${esc(L.none)}` : `นับจากตารางบันทึกผล: มีวันที่ = ${esc(L.done)} · ยังไม่มีวันที่แต่มีหมายเหตุ = ${esc(L.issue)} · ไม่มีทั้งสองอย่าง = ${esc(L.none)}`}</p>`;
   $('sumClose').onclick = closeSum;
   $('sumList').onclick = () => { const j = SUMJ; closeSum(); openStepDrawer(j, sumFrom); };
 }
