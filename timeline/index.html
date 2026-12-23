@@ -451,7 +451,7 @@ body:not(.unlocked) .proj :is(input, textarea):disabled { opacity: 1; color: var
 /* ---- เชื่อมข้อมูลกลางผ่าน Google Apps Script + Google Sheet ----
    ใส่ URL /exec ของ Apps Script ที่ TL_API (หรือเปิดหน้าเว็บด้วย ?api=URL ครั้งแรก ระบบจำไว้ในเครื่อง)
    หน้าเว็บส่วนอื่นเรียกใช้ผ่าน window.claude.use('db') / use('user') ตามเดิม */
-const TL_API = '__TL_API__';
+const TL_API = 'https://script.google.com/macros/s/AKfycbxHmyhbM768aZBi4VSI-eLYXTvJXkkU9KUNS1JJ9NpG1zURr4YUmeC9oSAjIrKqanun/exec';
 (function () {
   const LSK = 'tl-api', WHOK = 'tl-who';
   let api = '';
