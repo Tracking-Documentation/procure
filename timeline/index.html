@@ -1,5 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Timeline จัดหาผู้รับจ้าง ปีงบ 2570</title>
+<title>Timeline</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1d5fa8">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Timeline">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Anuphan:wght@400;500;600;700&display=swap">
@@ -298,6 +303,69 @@ button.sc:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -12px colo
 .pullbar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 10px; }
 #pullBtn:disabled { opacity: .6; }
 
+
+/* step summary infographic */
+.sumbg { position: fixed; inset: 0; z-index: 55; background: color-mix(in srgb, #0b1b33 55%, transparent); overflow: auto; padding: max(12px, env(safe-area-inset-top)) 12px 24px; }
+.sumcard { max-width: 1100px; margin: 0 auto; border-radius: 20px; padding: 18px; background: linear-gradient(180deg, #dbeafe 0%, #eef6ff 45%, #f3fbf6 100%); color: #0f172a; box-shadow: 0 30px 80px -30px #000; display: flex; flex-direction: column; gap: 14px; }
+.sumcard .sh { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: linear-gradient(90deg, #0b3d91, #1d5fa8 55%, #3b82c4); color: #fff; border-radius: 16px; padding: 12px 16px; }
+.sumcard .sh img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; }
+.sumcard .sorg { font-family: var(--f-display); font-weight: 600; line-height: 1.35; padding-right: 14px; border-right: 2px solid #ffffff66; }
+.sumcard .stt { flex: 1; min-width: 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.sumcard .stt h2 { font-size: clamp(1.4rem, 3.4vw, 2.3rem); font-weight: 700; font-style: italic; color: #fff; text-shadow: 0 2px 0 #0b3d91; }
+.sumcard .stt h2 span { color: #fde047; }
+.sumcard .sdate { background: #fef9c3; color: #0f172a; border-radius: 999px; padding: 3px 14px; font-weight: 600; font-size: .95rem; }
+.sumcard .sbtn { display: flex; gap: 8px; align-items: center; }
+.sumcard .sbtn .btn { background: #fff; color: #0b3d91; border-color: #fff; font-weight: 600; }
+.sumcard .close { background: #ffffff22; color: #fff; border-color: #ffffff88; }
+.sumcard .sg1 { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 12px; }
+.sumcard .sbig, .sumcard .st3, .sumcard .spb, .sumcard .stw, .sumcard .sdw { background: #fff; border-radius: 16px; box-shadow: 0 6px 18px -12px #0b3d91; }
+.sumcard .sbig { border: 3px solid #1d5fa8; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.sumcard .sbl { font-family: var(--f-display); font-weight: 700; color: #0b3d91; font-size: 1.05rem; line-height: 1.3; }
+.sumcard .sbl small { display: block; font-weight: 500; font-size: .85rem; color: #334155; }
+.sumcard .sbv { font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; }
+.sumcard .sbv b { font-size: 2.8rem; font-weight: 800; line-height: 1; }
+.sumcard .sbp { background: #dbeafe; border-radius: 10px; padding: 3px 10px; font-weight: 600; align-self: stretch; text-align: center; }
+.sumcard .sbp b { color: #1d4ed8; font-size: 1.4rem; }
+.sumcard .st3 { padding: 12px; display: flex; flex-direction: column; justify-content: space-between; border: 3px solid; }
+.sumcard .st3 .stl { font-family: var(--f-display); font-weight: 700; font-size: 1.02rem; line-height: 1.3; }
+.sumcard .st3 .stv { font-family: var(--f-display); font-weight: 800; font-size: 3rem; line-height: 1.05; text-align: center; border-radius: 12px; padding: 6px 0; }
+.sumcard .st3 .stv small { font-size: 1.3rem; font-weight: 700; }
+.sumcard .st3.g { border-color: #22c55e; } .sumcard .st3.g .stl { color: #15803d; } .sumcard .st3.g .stv { color: #15803d; background: #ecfdf3; }
+.sumcard .st3.y { border-color: #f5b301; } .sumcard .st3.y .stl { color: #b45309; } .sumcard .st3.y .stv { color: #c2410c; background: #fffbeb; }
+.sumcard .st3.r { border-color: #ef4444; } .sumcard .st3.r .stl { color: #b91c1c; } .sumcard .st3.r .stv { color: #b91c1c; background: #fef2f2; }
+.sumcard .sg2 { display: grid; grid-template-columns: minmax(240px, .8fr) 1.6fr; gap: 12px; }
+.sumcard .sdw { padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.sumcard .sdonut { width: min(230px, 100%); }
+.sumcard .sdonut .dn1 { font-family: var(--f-display); font-weight: 800; font-size: 30px; fill: #0f172a; }
+.sumcard .sdonut .dn2 { font-family: var(--f-display); font-weight: 600; font-size: 13px; fill: #334155; }
+.sumcard .slg { display: flex; flex-direction: column; gap: 4px; font-size: .92rem; font-weight: 500; }
+.sumcard .slg i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -2px; }
+.sumcard .stw { overflow: hidden; }
+.sumcard .stab { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
+.sumcard .stab th { background: #0b3d91; color: #fff; font-size: .95rem; padding: 8px; border-bottom: 0; }
+.sumcard .stab th.ak { background: #1d5fa8; } .sumcard .stab th.ag { background: #ea7a1c; }
+.sumcard .stab th small { font-weight: 500; font-size: .78rem; }
+.sumcard .stab td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; font-family: var(--f-display); font-weight: 600; font-size: 1.15rem; color: #0f172a; }
+.sumcard .stab td.l { font-family: var(--f-body); font-size: .98rem; font-weight: 600; }
+.sumcard .stab tr.rv td { background: #e0ecfb; }
+.sumcard .stab tr.lf td { background: #fde8e8; color: #b91c1c; }
+.sumcard .stab .dt { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-style: normal; font-size: .8rem; margin-right: 8px; vertical-align: 1px; }
+.sumcard .dt.g { background: #16a34a; } .sumcard .dt.y { background: #f59e0b; } .sumcard .dt.r { background: #dc2626; }
+.sumcard .sg3 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sumcard .spb { padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.sumcard .spl { font-family: var(--f-display); font-weight: 700; color: #0b3d91; }
+.sumcard .spv { font-family: var(--f-display); font-weight: 800; font-size: 2.4rem; line-height: 1.1; text-align: center; }
+.sumcard .spv.b { color: #1d3f91; } .sumcard .spv.g { color: #15803d; }
+.sumcard .sbar { height: 14px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.sumcard .sbar i { display: block; height: 100%; border-radius: 999px; }
+.sumcard .sps { text-align: center; font-size: .92rem; color: #334155; font-weight: 500; }
+.sumcard .snote { margin: 0; font-size: .8rem; color: #475569; text-align: center; }
+@media (max-width: 860px) {
+  .sumcard .sg1 { grid-template-columns: 1fr 1fr; } .sumcard .sbig { grid-column: 1 / -1; }
+  .sumcard .sg2, .sumcard .sg3 { grid-template-columns: 1fr; }
+  .sumcard .sorg { display: none; } .sumcard .st3 .stv { font-size: 2.3rem; }
+}
+
 /* search */
 .searchbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
 .qbox { font: inherit; font-size: 1rem; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 18px; flex: 1 1 320px; max-width: 560px; }
@@ -432,6 +500,7 @@ body:not(.unlocked) .proj :is(input, textarea):disabled { opacity: 1; color: var
   </section>
 </div>
 <div class="scrim" id="scrim" hidden></div>
+<div class="sumbg" id="sumBg" hidden><div class="sumcard" id="sumCard" role="dialog" aria-modal="true" aria-label="สรุปภาพรวมขั้นตอน"></div></div>
 <div class="modal-bg" id="pwBg" hidden>
   <form class="modal" id="pwForm" role="dialog" aria-modal="true" aria-labelledby="pwTitle" autocomplete="off">
     <h2 id="pwTitle">ใส่รหัสเพื่อแก้ไข</h2>
@@ -1199,10 +1268,73 @@ function renderStepDrawer(j) {
 }
 $('stepSum').addEventListener('click', e => {
   const b = e.target.closest('button.sc'); if (!b) return;
-  drawerTier = 'S' + b.dataset.j; lastFocus = b; renderDrawer();
+  openSum(+b.dataset.j, b);
+});
+function openStepDrawer(j, from) {
+  drawerTier = 'S' + j; lastFocus = from || document.activeElement; renderDrawer();
   $('scrim').hidden = false; $('drawer').hidden = false;
   requestAnimationFrame(() => { $('scrim').classList.add('on'); $('drawer').classList.add('on'); $('drClose').focus(); });
-});
+}
+/* ---- สรุปภาพรวมรายขั้นตอน (อินโฟกราฟิก) ---- */
+const SUM_LBL = {
+  design: { t: 'สรุปสถานะแบบ', recv: 'ได้รับแบบจากเขตทั้งหมด', recvSub: '(รวมแบบที่ส่งกลับแก้ไข)', done: 'ส่งพัสดุแล้ว', issue: 'ส่งกลับ วบ.แก้ไขแบบ', none: 'ยังไม่ได้รับแบบ', pRecv: 'ความก้าวหน้าการได้รับแบบ', pDone: 'ความก้าวหน้าการส่งพัสดุ', vRecv: 'ได้รับแบบ', vDone: 'ส่งพัสดุแล้ว' },
+};
+function sumLbl(m) {
+  const nm = m.t || m.n.replace(/<br>/g, ' ');
+  return Object.assign({ t: 'สรุปสถานะ' + nm, recv: 'ดำเนินการแล้วทั้งหมด', recvSub: '(รวมที่ติดปัญหา / มีหมายเหตุ)', done: 'เสร็จแล้ว', issue: 'ติดปัญหา / มีหมายเหตุ', none: 'ยังไม่ดำเนินการ', pRecv: 'ความก้าวหน้า (รวมที่ติดปัญหา)', pDone: 'ความก้าวหน้า (เสร็จแล้ว)', vRecv: 'ดำเนินการแล้ว', vDone: 'เสร็จแล้ว' }, SUM_LBL[m.k] || {});
+}
+var SUMJ = null, sumFrom = null;
+const AUTH_CUT = 10e6; /* อำนาจเขต > 10 ล้านบาท · อำนาจแขวง ≤ 10 ล้านบาท */
+function sumData(j) {
+  const m = MS[j], c = { done: [0, 0], issue: [0, 0], none: [0, 0] };
+  S.projects.forEach(p => {
+    const st = projStatus(p); if (!st) return;
+    const a = (+p.amt || 0) > AUTH_CUT ? 0 : 1;
+    const k = isoOK(st.rec[m.k]) ? 'done' : ((st.notes || {})[m.k] ? 'issue' : 'none');
+    c[k][a]++;
+  });
+  return c;
+}
+function renderSum() {
+  if (SUMJ == null || !lastR) return;
+  const m = MS[SUMJ]; if (!m) return; const L = sumLbl(m), c = sumData(SUMJ);
+  const sum = a => a[0] + a[1], done = sum(c.done), issue = sum(c.issue), none = sum(c.none), tot = done + issue + none, recv = done + issue;
+  const pct = n => tot ? (n / tot * 100).toFixed(2) : '0.00';
+  const td = new Date(), dt = `${td.getDate()} ${['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][td.getMonth()]} ${td.getFullYear() + 543}`;
+  /* donut */
+  const R = 70, C = 2 * Math.PI * R; let off = 0;
+  const seg = (n, col) => { if (!n) return ''; const len = n / tot * C; const s = `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${col}" stroke-width="36" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`; off += len; return s; };
+  const donut = `<svg viewBox="0 0 180 180" class="sdonut" role="img" aria-label="สัดส่วน">${tot ? seg(done, '#16a34a') + seg(issue, '#f5b301') + seg(none, '#e11d2e') : ''}<text x="90" y="86" text-anchor="middle" class="dn1">${tot}</text><text x="90" y="108" text-anchor="middle" class="dn2">งานทั้งหมด</text></svg>`;
+  const row = (cls, ic, lb, a) => `<tr class="${cls}"><td class="l">${ic}${esc(lb)}</td><td>${a[0]}</td><td>${a[1]}</td><td><b>${a[0] + a[1]}</b></td></tr>`;
+  const recvA = [c.done[0] + c.issue[0], c.done[1] + c.issue[1]], totA = [recvA[0] + c.none[0], recvA[1] + c.none[1]], leftA = [totA[0] - c.done[0], totA[1] - c.done[1]];
+  $('sumCard').innerHTML = `
+   <div class="sh"><img src="../doh-seal.png" alt="ตรากรมทางหลวง" onerror="this.remove()"><div class="sorg">แขวงทางหลวงกระบี่<br>กรมทางหลวง</div>
+     <div class="stt"><h2>${esc(L.t)} ปี <span>${esc(S.fy)}</span></h2><span class="sdate">📅 ณ วันที่ ${dt}</span></div>
+     <div class="sbtn"><button type="button" class="btn" id="sumList">ดูรายชื่อโครงการ →</button><button type="button" class="close" id="sumClose" aria-label="ปิด">×</button></div></div>
+   <div class="sg1">
+     <div class="sbig"><div class="sbl">${esc(L.recv)}<small>${esc(L.recvSub)}</small></div><div class="sbv"><b>${recv}</b> จาก <b>${tot}</b> งาน</div><div class="sbp">คิดเป็น <b>${pct(recv)}%</b></div></div>
+     <div class="st3 g"><div class="stl">✅ ${esc(L.done)}</div><div class="stv">${done} <small>งาน</small></div></div>
+     <div class="st3 y"><div class="stl">🔄 ${esc(L.issue)}</div><div class="stv">${issue} <small>งาน</small></div></div>
+     <div class="st3 r"><div class="stl">⛔ ${esc(L.none)}</div><div class="stv">${none} <small>งาน</small></div></div>
+   </div>
+   <div class="sg2">
+     <div class="sdw">${donut}<div class="slg"><span><i style="background:#16a34a"></i>${esc(L.done)} ${done} งาน (${pct(done)}%)</span><span><i style="background:#f5b301"></i>${esc(L.issue)} ${issue} งาน (${pct(issue)}%)</span><span><i style="background:#e11d2e"></i>${esc(L.none)} ${none} งาน (${pct(none)}%)</span></div></div>
+     <div class="stw"><table class="stab"><thead><tr><th class="l">สถานะ</th><th class="ak">อำนาจเขต<br><small>(&gt; 10 ล้านบาท)</small></th><th class="ag">อำนาจแขวง<br><small>(≤ 10 ล้านบาท)</small></th><th>รวม</th></tr></thead><tbody>
+       ${row('rv', '', L.recv, recvA)}${row('', '<i class="dt g">✓</i>', L.done, c.done)}${row('', '<i class="dt y">↻</i>', L.issue, c.issue)}${row('', '<i class="dt r">✕</i>', L.none, c.none)}${row('rv', '', 'รวมทั้งหมด', totA)}${row('lf', '', `งานคงค้าง (ยังไม่${L.done})`, leftA)}
+     </tbody></table></div>
+   </div>
+   <div class="sg3">
+     <div class="spb"><div class="spl">${esc(L.pRecv)}</div><div class="spv b">${pct(recv)}%</div><div class="sbar"><i style="width:${pct(recv)}%;background:#1d5fa8"></i></div><div class="sps">${esc(L.vRecv)} ${recv} งาน จากทั้งหมด ${tot} งาน</div></div>
+     <div class="spb"><div class="spl">${esc(L.pDone)}</div><div class="spv g">${pct(done)}%</div><div class="sbar"><i style="width:${pct(done)}%;background:#16a34a"></i></div><div class="sps">${esc(L.vDone)} ${done} งาน จากทั้งหมด ${tot} งาน</div></div>
+   </div>
+   <p class="snote">นับจากตารางบันทึกผล: มีวันที่ = ${esc(L.done)} · ยังไม่มีวันที่แต่มีหมายเหตุ = ${esc(L.issue)} · ไม่มีทั้งสองอย่าง = ${esc(L.none)}</p>`;
+  $('sumClose').onclick = closeSum;
+  $('sumList').onclick = () => { const j = SUMJ; closeSum(); openStepDrawer(j, sumFrom); };
+}
+function openSum(j, from) { SUMJ = j; sumFrom = from || null; renderSum(); $('sumBg').hidden = false; setTimeout(() => $('sumClose') && $('sumClose').focus(), 30); }
+function closeSum() { SUMJ = null; $('sumBg').hidden = true; sumFrom && sumFrom.focus && sumFrom.focus(); }
+$('sumBg').addEventListener('click', e => { if (e.target === $('sumBg')) closeSum(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && SUMJ != null) closeSum(); });
 function todayDN() { const d = new Date(); return toDN(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`); }
 function pkey(p) {
   const id = String(p.id || '').trim();
@@ -1251,6 +1383,7 @@ function renderProgress(force) {
       const pct = tot ? Math.round(done / tot * 100) : 0;
       return `<button type="button" class="sc" data-j="${j}" style="--c:${MC[j % MC.length]}"><div class="sch"><span class="mn">${j + 1}</span><span>${esc(m.t || m.n.replace(/<br>/g, ' '))}</span></div><div class="scn"><b>${done}</b>/ ${tot} โครงการที่เสร็จแล้ว</div><div class="bar" title="${pct}%"><i style="width:${pct}%"></i></div><div class="scs">${cur ? `<span class="cur">อยู่ขั้นนี้ ${cur}</span>` : ''}<span>ยังไม่เสร็จ ${tot - done}</span>${ov ? `<span class="ov">เลยแผน ${ov}</span>` : ''}</div><span class="scmore">ดูรายชื่อโครงการ →</span></button>`;
     }).join(''); }
+  if (SUMJ != null) renderSum();
   const ae = document.activeElement;
   if (!force && ae && tbl.contains(ae) && tbl.rows.length === S.projects.length + 1) {
     S.projects.forEach((p, k) => { const st = rows[k]; if (!st) return;
