@@ -5,6 +5,7 @@
  * ติดตั้ง (ครั้งเดียว):
  *  1. สร้าง Google Sheet ใหม่ → ส่วนขยาย › Apps Script
  *  2. วางไฟล์นี้เป็น Code.gs · เพิ่มไฟล์สคริปต์ชื่อ Seed แล้ววางไฟล์ Seed.gs (ข้อมูลตั้งต้น)
+ *     เพิ่มไฟล์ HTML ชื่อ Index แล้ววางไฟล์ Index.html (หน้าเว็บ Timeline · เปิด URL /exec แล้วเห็นหน้าเว็บเลย)
  *  3. เลือกฟังก์ชัน setup → Run → อนุญาตสิทธิ์ (สร้างชีตและนำเข้าข้อมูลเดิม)
  *  4. Deploy › New deployment › Web app · Execute as: Me · Who has access: Anyone → คัดลอก URL /exec
  *  5. ส่ง URL ให้ผู้ดูแลหน้าเว็บใส่ในหน้า Timeline (หรือเปิดหน้าเว็บด้วย ?api=URL ครั้งแรก)
@@ -169,39 +170,50 @@ function log_(who, action, detail) {
 
 /* ---------------- web ---------------- */
 function json_(o) { return ContentService.createTextOutput(typeof o === 'string' ? o : JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+const TITLE = 'Timeline จัดซื้อจัดจ้าง (หาผู้รับจ้าง) ปีงบประมาณ 2570';
+/* เปิด URL /exec ตรง ๆ = หน้าเว็บ Timeline (ไฟล์ Index) · มี ?t= หรือ ?data=1 = ส่งข้อมูล JSON */
 function doGet(e) {
-  try { return json_(readAll_()); } catch (err) { return json_({ ok: false, error: String(err) }); }
+  const p = (e && e.parameter) || {};
+  if (p.t || p.data) { try { return json_(readAll_()); } catch (err) { return json_({ ok: false, error: String(err) }); } }
+  return HtmlService.createHtmlOutputFromFile('Index').setTitle(TITLE)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover');
 }
+/* เรียกจากหน้าเว็บที่เปิดผ่าน Apps Script (google.script.run) */
+function apiAll() { return readAll_(); }
+function apiPost(s) { let b = {}; try { b = JSON.parse(s || '{}'); } catch (err) { return JSON.stringify({ ok: false, error: 'bad_json' }); } return JSON.stringify(handle_(b)); }
 function doPost(e) {
   let b = {}; try { b = JSON.parse(e.postData.contents || '{}'); } catch (err) { return json_({ ok: false, error: 'bad_json' }); }
+  return json_(handle_(b));
+}
+function handle_(b) {
   const P = pw_(), role = b.pw === P.plan ? 'plan' : b.pw === P.prog ? 'prog' : '';
-  if (b.action === 'check') return json_({ ok: true, role });
-  if (!role) return json_({ ok: false, error: 'no_permission' });
+  if (b.action === 'check') return ({ ok: true, role });
+  if (!role) return ({ ok: false, error: 'no_permission' });
   const who = String(b.who || '').slice(0, 60);
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(15000)) return json_({ ok: false, error: 'busy' });
+  if (!lock.tryLock(15000)) return ({ ok: false, error: 'busy' });
   try {
     if (b.action === 'setPlan') {
-      if (role !== 'plan') return json_({ ok: false, error: 'no_permission' });
+      if (role !== 'plan') return ({ ok: false, error: 'no_permission' });
       const p = b.data || {};
-      if (!Array.isArray(p.days) || !Array.isArray(p.projects) || !Array.isArray(p.hols)) return json_({ ok: false, error: 'bad_plan' });
+      if (!Array.isArray(p.days) || !Array.isArray(p.projects) || !Array.isArray(p.hols)) return ({ ok: false, error: 'bad_plan' });
       writePlan_(p, who); log_(who, 'แก้แผน', p.projects.length + ' โครงการ');
     } else if (b.action === 'patchProg' || b.action === 'setProg') {
-      const key = String(b.key || ''); if (!/^[\w.-]{1,80}$/.test(key)) return json_({ ok: false, error: 'bad_key' });
+      const key = String(b.key || ''); if (!/^[\w.-]{1,80}$/.test(key)) return ({ ok: false, error: 'bad_key' });
       const rec = b.data || {};
       if (role !== 'plan') {
-        if (b.action === 'setProg') return json_({ ok: false, error: 'no_permission' });
+        if (b.action === 'setProg') return ({ ok: false, error: 'no_permission' });
         const bad = ['d', 'n', 'w', 't'].some(f => Object.keys(rec[f] || {}).some(m => PROG_FIELDS.indexOf(m) < 0));
-        if (bad) return json_({ ok: false, error: 'no_permission' });
+        if (bad) return ({ ok: false, error: 'no_permission' });
       }
       saveProgRow_(key, rec, b.action === 'setProg');
       log_(who, 'บันทึกผล', key + ' ' + JSON.stringify({ d: rec.d || {}, n: rec.n || {} }));
     } else if (b.action === 'delProg') {
-      if (role !== 'plan') return json_({ ok: false, error: 'no_permission' });
+      if (role !== 'plan') return ({ ok: false, error: 'no_permission' });
       deleteProgRow_(String(b.key || '')); log_(who, 'ลบ', b.key);
-    } else return json_({ ok: false, error: 'bad_action' });
+    } else return ({ ok: false, error: 'bad_action' });
     SpreadsheetApp.flush();
     CacheService.getScriptCache().remove('all');
-    return json_({ ok: true, role });
+    return ({ ok: true, role });
   } finally { lock.releaseLock(); }
 }

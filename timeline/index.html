@@ -529,6 +529,9 @@ const TL_API = 'https://script.google.com/macros/s/AKfycbxHmyhbM768aZBi4VSI-eLYX
     if (q && /^https:\/\/script\.google(usercontent)?\.com\//.test(q)) { localStorage.setItem(LSK, q); }
     api = (q && /^https:\/\/script\.google/.test(q)) ? q : (/^https:/.test(TL_API) ? TL_API : (localStorage.getItem(LSK) || ''));
   } catch (e) { api = /^https:/.test(TL_API) ? TL_API : ''; }
+  const GS = (typeof google !== 'undefined' && google.script && google.script.run) ? google.script.run : null; /* เปิดจาก Apps Script โดยตรง */
+  const gsCall = (fn, arg) => new Promise((ok, no) => { const r = GS.withSuccessHandler(ok).withFailureHandler(no); arg === undefined ? r[fn]() : r[fn](arg); });
+  if (GS) api = 'gas';
   const S = { plan: null, prog: {}, loaded: false };
   const docL = {}, colL = [];
   let inflight = null, lastPlan = null, lastProg = null;
@@ -544,8 +547,8 @@ const TL_API = 'https://script.google.com/macros/s/AKfycbxHmyhbM768aZBi4VSI-eLYX
   function fetchAll() {
     if (inflight) return inflight;
     inflight = (async () => {
-      const r = await fetch(api + (api.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
-      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error');
+      const j = GS ? JSON.parse(await gsCall('apiAll')) : await (await fetch(api + (api.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' })).json();
+      if (!j.ok) throw new Error(j.error || 'error');
       S.plan = j.plan || null; S.prog = j.progress || {}; S.loaded = true; emit(); return j;
     })().finally(() => { inflight = null; });
     return inflight;
@@ -553,8 +556,8 @@ const TL_API = 'https://script.google.com/macros/s/AKfycbxHmyhbM768aZBi4VSI-eLYX
   const pw = () => { try { return sessionStorage.getItem('tl-unlock') || ''; } catch (e) { return ''; } };
   const who = () => { try { return localStorage.getItem(WHOK) || ''; } catch (e) { return ''; } };
   async function post(body) {
-    const r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ pw: pw(), who: who() }, body)) });
-    const j = await r.json();
+    const payload = JSON.stringify(Object.assign({ pw: pw(), who: who() }, body));
+    const j = GS ? JSON.parse(await gsCall('apiPost', payload)) : await (await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: payload })).json();
     if (!j.ok) { const e = new Error(j.error || 'error'); e.code = 'invalid_argument'; throw e; }
     return j;
   }
