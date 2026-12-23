@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">345</span> · <span id="appDate">23 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">346</span> · <span id="appDate">23 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='345',APP_DATE='23 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='346',APP_DATE='23 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -616,16 +616,26 @@ function planTitleOf(X,wb){const nz=n=>n.replace(/\s/g,'').toUpperCase();const L
 /* ดึงชื่อแผนจากไฟล์ Excel ที่แนบไว้ในขั้นเตรียมการ (ถ้ายังไม่ได้ตั้ง) */
 const ptTried=new Set();
 /* ตำบล/อำเภอ/จังหวัดของพื้นที่ก่อสร้าง จากไฟล์ Excel เล่มแผน (แผ่น HOME: “พื้นที่จังหวัด / พื้นที่อำเภอ / พื้นที่ตำบล”) — ใช้เติมในสัญญาข้อ ๑ เท่านั้น */
-function planSiteOf(X,wb){const o={};const K={'พื้นที่ตำบล':'tambon','พื้นที่อำเภอ':'amphoe','พื้นที่จังหวัด':'province'};
+function planSiteOf(X,wb){const o={};const K={'พื้นที่ตำบล':'tambon','พื้นที่อำเภอ':'amphoe','พื้นที่จังหวัด':'province','ตำบล':'tambon','อำเภอ':'amphoe','จังหวัด':'province','ต.':'tambon','อ.':'amphoe','จ.':'province'};
+  const cl=v=>String(v==null?'':v).replace(/\s+/g,' ').trim().replace(/^(ตำบล|ต\.|อำเภอ|อ\.|จังหวัด|จ\.)\s*/,'').replace(/^[:：]\s*/,'');
+  const ok=v=>v&&!/^[-–.…]+$|^#N\/A$|^0$|^(ตำบล|อำเภอ|จังหวัด)$/.test(v)&&v.length<40;
   const names=[...wb.SheetNames.filter(n=>/^HOME$/i.test(n.trim())),...wb.SheetNames.filter(n=>!/^HOME$/i.test(n.trim()))];
-  for(const n of names){const R=sheetAOA(X,wb.Sheets[n]);for(const r of R){for(let c=0;c<(r||[]).length;c++){const k=K[String(r[c]||'').replace(/\s+/g,'')];if(!k||o[k])continue;
-      for(let j=c+1;j<Math.min(r.length,c+4);j++){const v=String(r[j]==null?'':r[j]).replace(/\s+/g,' ').trim().replace(/^(ตำบล|ต\.|อำเภอ|อ\.|จังหวัด|จ\.)\s*/,'');if(v&&!/^[-–]+$|^#N\/A$|^0$/.test(v)){o[k]=v;break}}}}
+  for(const n of names){const R=sheetAOA(X,wb.Sheets[n]);for(const r of R){for(let c=0;c<(r||[]).length;c++){const raw=String(r[c]==null?'':r[c]);const k=K[raw.replace(/\s+/g,'').replace(/[:：]$/,'')];
+      if(k&&!o[k]){for(let j=c+1;j<Math.min(r.length,c+9);j++){const v=cl(r[j]);if(ok(v)){o[k]=v;break}}continue}
+      /* ข้อความในเซลล์เดียว เช่น “ต.ไสไทย อ.เมืองกระบี่ จ.กระบี่” หรือ “ตำบลไสไทย อำเภอเมืองกระบี่ จังหวัดกระบี่” */
+      const m=raw.match(/(?:ตำบล|ต\.)\s*([^\s,]+)\s*(?:อำเภอ|อ\.)\s*([^\s,]+)\s*(?:จังหวัด|จ\.)\s*([^\s,]+)/);
+      if(m&&ok(cl(m[1]))&&!(o.tambon&&o.amphoe&&o.province)){o.tambon=o.tambon||cl(m[1]);o.amphoe=o.amphoe||cl(m[2]);o.province=o.province||cl(m[3])}}}
     if(o.tambon&&o.amphoe&&o.province)break}return (o.tambon||o.amphoe||o.province)?o:null}
 const siteTried=new Set();
-async function siteFromXls(p){const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(!f||!central()||siteTried.has(p.id+'|'+f.id))return;siteTried.add(p.id+'|'+f.id);
-  try{const j=await srvCall({action:'files.get',id:f.id});const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+async function siteFromXls(p,loud){const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];
+  if(!f||!central()){if(loud)alert('ยังไม่มีไฟล์ Excel เล่มแผนที่แนบไว้ในขั้นเตรียมการ');return}
+  if(!loud&&siteTried.has(p.id+'|'+f.id))return;siteTried.add(p.id+'|'+f.id);
+  try{if(loud)toast('กำลังอ่าน '+f.name+'…');const j=await srvCall({action:'files.get',id:f.id});if(!j||!j.b64)throw new Error('ดาวน์โหลดไฟล์ '+f.name+' ไม่สำเร็จ');
+    const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     const X=await loadXLSX();const st=planSiteOf(X,X.read(u,{type:'array'}));const pc=S.projects.find(x=>x.id===p.id)||p;
-    if(st){pc.site=Object.assign({},st,{src:f.name,fid:f.id});touch(pc);if(tab==='report')render()}}catch(e){}}
+    pc.site=Object.assign({},st||{},{src:f.name,fid:f.id});touch(pc);if(loud||tab==='report')render();
+    if(loud){if(st)toast('ดึงสถานที่จาก Excel แล้ว: ต.'+(st.tambon||'-')+' อ.'+(st.amphoe||'-')+' จ.'+(st.province||'-'));else alert('ไม่พบ “พื้นที่ตำบล / พื้นที่อำเภอ / พื้นที่จังหวัด” ในไฟล์ '+f.name+' — กรอกในช่องสถานที่ก่อสร้างของสัญญาได้เลย')}}
+  catch(e){if(loud)alert(e.message)}}
 function siteOf(p){const st=p.site||{};const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(f&&st.fid!==f.id)siteFromXls(p);return st}
 async function planTitleFromXls(p,quiet){const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(!f||!central()){if(!quiet)alert('ยังไม่มีไฟล์ Excel ที่แนบไว้ในขั้นเตรียมการ — กด “เลือกไฟล์” แทน');return}
   try{if(!quiet)toast('กำลังอ่าน '+f.name+'…');const j=await srvCall({action:'files.get',id:f.id});const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
@@ -4770,8 +4780,8 @@ function conCard(p){const C=conOf(p);const F=(k,l,ph='',cls='s3',type='text')=>`
    ${F('certNo','หนังสือรับรองบริษัท ที่','ตง.๐๐๒๖๑๖','s3')}${F('certDate','ลงวันที่','','s3','date')}${F('poaDate','หนังสือมอบอำนาจลงวันที่ (ถ้ามี)','','s3','date')}
    <div class="s12 muted" style="font-size:13px;margin-top:4px"><b>หลักประกันสัญญา</b> (จำนวนเงิน = ร้อยละ ๕ จากการ์ดเรียกลงนาม)</div>
    ${F('bondType','ประเภท',bk.secType||'หนังสือค้ำประกันของธนาคาร','s3')}${F('bondBank','ธนาคาร/สาขา','ธนาคารกรุงไทย จำกัด (มหาชน) ...','s4')}${F('bondNo','เลขที่','','s2')}${F('bondDate','ลงวันที่','','s3','date')}
-   <div class="s12 muted" style="font-size:13px;margin-top:4px"><b>สถานที่ก่อสร้าง</b></div>
-   ${F('siteTambon','ตำบล','','s4')}${F('siteAmphoe','อำเภอ','','s4')}${F('siteProvince','จังหวัด',conProvince(p),'s4')}
+   <div class="s12 muted" style="font-size:13px;margin-top:4px"><b>สถานที่ก่อสร้าง</b> · ว่าง = ใช้ค่าจากไฟล์ Excel เล่มแผน <button type="button" class="btn sm" data-siteget style="margin-left:6px">ดึงจาก Excel เล่มแผน</button></div>
+   ${F('siteTambon','ตำบล',(p.site||{}).tambon||'','s4')}${F('siteAmphoe','อำเภอ',(p.site||{}).amphoe||'','s4')}${F('siteProvince','จังหวัด',(p.site||{}).province||conProvince(p),'s4')}
    <details class="s12"><summary class="muted" style="cursor:pointer;font-size:13px">เงื่อนไขอื่นในสัญญา (ค่าเริ่มต้นตามเอกสารประกวดราคา — ตรวจให้ตรงกับที่แขวงใช้)</summary><div class="grid g12" style="margin-top:8px">
     ${F('bondDays','ข้อ ๓ หาหลักประกันใหม่ภายใน (วัน)','','s3')}${F('retPct','ข้อ ๖ หักประกันผลงาน (ร้อยละ)','','s3')}${F('retMin','ข้อ ๖ ขอคืนเมื่อถูกหักไม่ต่ำกว่า (บาท)','','s3')}${F('planDays','ข้อ ๗ (ก) เสนอแผนงานภายใน (วัน)','','s3')}
     ${F('warrM','ข้อ ๘ รับประกัน + เดือน','-','s3')}${F('fixDays','ข้อ ๘ แก้ไขภายใน (วัน)','','s3')}${F('subPct','ข้อ ๙ ค่าปรับจ้างช่วง (ร้อยละ)','','s3')}${F('ctrl','ข้อ ๑๗ ค่าควบคุมงานวันละ (บาท)','-','s3')}
@@ -4782,7 +4792,7 @@ function conCard(p){const C=conOf(p);const F=(k,l,ph='',cls='s3',type='text')=>`
    <details class="s12"><summary class="muted" style="cursor:pointer;font-size:13px">รายการผนวกแนบท้ายสัญญา (ข้อ ๒) — ใช้ทุกโครงการ</summary><textarea class="i" rows="9" id="conAnnex" style="width:100%;margin-top:6px">${esc(S.settings.conAnnex||CON_ANNEX_DEF)}</textarea><div class="muted" style="font-size:12px">หนึ่งบรรทัดต่อหนึ่งผนวก: ชื่อเอกสาร|จำนวน|หน่วย · มีค่า K ระบบเพิ่ม “สูตรการปรับราคา” ให้</div></details>
    <div class="s12 muted" style="font-size:12.5px">ค่าปรับรายวัน = ร้อยละ ${esc(torOf(p).fineDaily||'0.10')} ของราคาค่าจ้าง (ตั้งที่การ์ด TOR) · ระยะเวลา/วันลงนาม/ราคา ดึงจากโครงการ · รายการผนวกแก้ได้ที่ตั้งค่า</div>
   </div></div>`}
-function bindCon(el,p){const C=conOf(p);const ta=$('#conAnnex',el);if(ta)ta.oninput=()=>{S.settings.conAnnex=ta.value;save()};$$('[data-con]',el).forEach(i=>i.addEventListener(i.type==='checkbox'||i.tagName==='SELECT'||i.type==='date'?'change':'input',()=>{C[i.dataset.con]=i.type==='checkbox'?i.checked:i.value;touch(p);if(['direct','advOn'].includes(i.dataset.con))rSignTab()}))}
+function bindCon(el,p){const C=conOf(p);const ta=$('#conAnnex',el);if(ta)ta.oninput=()=>{S.settings.conAnnex=ta.value;save()};{const sg=$('[data-siteget]',el);if(sg)sg.onclick=()=>siteFromXls(p,true)}$$('[data-con]',el).forEach(i=>i.addEventListener(i.type==='checkbox'||i.tagName==='SELECT'||i.type==='date'?'change':'input',()=>{C[i.dataset.con]=i.type==='checkbox'?i.checked:i.value;touch(p);if(['direct','advOn'].includes(i.dataset.con))rSignTab()}))}
 
 /* ระเบียบกระทรวงการคลังฯ (ฉบับที่ ๓) พ.ศ. ๒๕๖๙ — การประเมินผลการปฏิบัติงานของผู้ประกอบการ (หมวด ๗)
    กรมทางหลวง: งานก่อสร้างมูลค่าสัญญาตั้งแต่ ๕ ล้านบาท ต้องแจ้งเงื่อนไขการประเมินไว้ในประกาศ/เอกสารเชิญชวน (ข้อ ๑๙๐/๑ ๑๙๐/๒) */
