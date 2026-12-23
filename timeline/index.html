@@ -1,0 +1,1397 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Timeline จัดหาผู้รับจ้าง ปีงบ 2570</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one working column — controls strip, verdict tiles, the Gantt as the centerpiece, then the editable step table and per-project list. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #14181f; --ink-2: #4b5462; --ink-3: #7b8494;
+  --line: #dde1e7; --line-2: #eceef2; --accent: #1d5fa8; --accent-soft: #e6eef8;
+  --ok: #0a7a33; --ok-bg: #e3f4e8; --bad: #b42323; --bad-bg: #fbe7e7; --warn-bg: #fff4d6;
+  --deadline: #d03b3b;
+  --p1: #2a78d6; --p2: #eb6834; --p3: #6250d6; --p4: #1baf7a; --p5: #eda100; --p6: #e87ba4;
+  --on-strong: #ffffff; --on-light: #101114;
+  --u1: #0f766e; --u2: #b45309; --u3: #7c3aed; --u4: #be123c; --u5: #4d7c0f; --u6: #0369a1;
+  --f-display: "Prompt", "Anuphan", "Leelawadee UI", Tahoma, sans-serif;
+  --f-body: "Anuphan", "Leelawadee UI", Tahoma, sans-serif;
+  --f-num: "Prompt", "Anuphan", "Leelawadee UI", Tahoma, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121519; --panel: #1a1e24; --ink: #eef0f3; --ink-2: #b7bdc7; --ink-3: #8a92a0;
+  --line: #2e343d; --line-2: #252a31; --accent: #6ea8ea; --accent-soft: #1f2d3f;
+  --ok: #5fd28a; --ok-bg: #173323; --bad: #ff8a8a; --bad-bg: #3a1c1e; --warn-bg: #3a3118;
+  --deadline: #ff6b6b;
+  --p1: #3987e5; --p2: #d95926; --p3: #9085e9; --p4: #199e70; --p5: #c98500; --p6: #d55181;
+  --u1: #5eead4; --u2: #fbbf24; --u3: #c4b5fd; --u4: #fda4af; --u5: #bef264; --u6: #7dd3fc;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121519; --panel: #1a1e24; --ink: #eef0f3; --ink-2: #b7bdc7; --ink-3: #8a92a0;
+  --line: #2e343d; --line-2: #252a31; --accent: #6ea8ea; --accent-soft: #1f2d3f;
+  --ok: #5fd28a; --ok-bg: #173323; --bad: #ff8a8a; --bad-bg: #3a1c1e; --warn-bg: #3a3118;
+  --deadline: #ff6b6b;
+  --p1: #3987e5; --p2: #d95926; --p3: #9085e9; --p4: #199e70; --p5: #c98500; --p6: #d55181;
+  --u1: #5eead4; --u2: #fbbf24; --u3: #c4b5fd; --u4: #fda4af; --u5: #bef264; --u6: #7dd3fc;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; letter-spacing: 0.005em; }
+.wrap { max-width: none; margin: 0; padding-block: 28px 56px;
+  padding-left: max(16px, 2.2vw, env(safe-area-inset-left, 0px)); padding-right: max(16px, 2.2vw, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 22px; }
+h1, h2 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; font-weight: 600; letter-spacing: -0.005em; line-height: 1.3; }
+h2 { font-size: 1.15rem; font-weight: 600; }
+.sub { color: var(--ink-2); margin: 4px 0 0; }
+.credit { margin: 10px 0 0; display: inline-block; font-size: 0.85rem; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 12px; }
+.credit b { font-family: var(--f-display); font-weight: 600; letter-spacing: 0.01em; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.hint { color: var(--ink-3); font-size: 0.9rem; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label, .lbl { font-size: 0.9rem; color: var(--ink-2); font-weight: 500; letter-spacing: 0.02em; }
+input[type="date"], input[type="number"] { font: inherit; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+input[type="number"] { width: 4.2em; text-align: center; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { font: inherit; font-size: 0.95rem; border: 0; background: var(--panel); color: var(--ink-2); padding: 7px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.btn { font: inherit; font-size: 0.95rem; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
+  border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.btn:hover, .seg button:hover { color: var(--ink); }
+
+/* verdict tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.tile .v { font-family: var(--f-display); font-size: 1.8rem; font-weight: 600; line-height: 1.2; }
+.tile .v small { font-size: 0.9rem; font-weight: 500; color: var(--ink-2); }
+.tile.ok .v { color: var(--ok); } .tile.bad .v { color: var(--bad); }
+@media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* chart */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; color: var(--ink-2); margin-bottom: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.scroll { overflow-x: auto; }
+#chart { display: block; min-width: 760px; width: 100%; }
+#chart text { font-family: var(--f-body); }
+#chart .n { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+
+/* tables */
+table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line-2); text-align: center; vertical-align: middle; }
+th { font-family: var(--f-display); font-weight: 500; color: var(--ink-2); font-size: 0.92rem; background: var(--bg); }
+td.l, th.l { text-align: left; }
+tr.price td { background: color-mix(in srgb, var(--p2) 12%, transparent); }
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 8px; vertical-align: 1px; }
+.pill { display: inline-block; border-radius: 999px; padding: 2px 12px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+.pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
+.tight { background: var(--warn-bg); }
+.bad-t { color: var(--bad); font-weight: 600; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.hol { display: flex; flex-direction: column; gap: 6px; }
+.hol-row { display: flex; gap: 8px; align-items: center; }
+.hol-row span { color: var(--ink-2); font-size: 0.95rem; flex: 1; min-width: 0; }
+.x { border: 0; background: none; color: var(--ink-3); cursor: pointer; font-size: 1.1rem; padding: 0 4px; }
+details summary { cursor: pointer; font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; }
+.proj td:nth-child(3) { text-align: left; max-width: 520px; }
+.proj td { vertical-align: top; }
+.proj input[type="text"], .proj textarea, .proj input.amt { font: inherit; font-size: 1rem; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 5px 8px; width: 100%; }
+.proj input[type="text"]:hover, .proj textarea:hover, .proj input.amt:hover { border-color: var(--line); }
+.proj input[type="text"]:focus, .proj textarea:focus, .proj input.amt:focus { border-color: var(--accent); background: var(--panel); outline: none; }
+.proj textarea { resize: vertical; min-height: 2.6em; line-height: 1.5; min-width: 320px; field-sizing: content; overflow: hidden; }
+.proj textarea.km { min-width: 11em; width: 13em; font-family: var(--f-num); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.proj td:nth-child(2) input { font-weight: 600; }
+.uchip { display: inline-block; font-family: var(--f-display); font-size: 0.82rem; font-weight: 600; color: var(--u, var(--accent)); background: color-mix(in srgb, var(--u, var(--accent)) 15%, transparent); border: 1px solid color-mix(in srgb, var(--u, var(--accent)) 35%, transparent); border-radius: 999px; padding: 0 9px; margin-right: 6px; vertical-align: 1px; white-space: nowrap; }
+.umix { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.umix .uchip { margin: 0; }
+.proj input.unit, .proj input.unit:disabled { opacity: 1 !important; -webkit-text-fill-color: var(--u, var(--ink)); font-weight: 600; color: var(--u, var(--ink)) !important; background: color-mix(in srgb, var(--u, transparent) 14%, transparent); border-radius: 999px; text-align: center; font-family: var(--f-display); }
+.proj tr[data-k] td:first-child { box-shadow: inset 4px 0 0 var(--u, transparent); }
+.ulegend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.ulegend .umix { margin-top: 0; }
+.plist .kmline { display: block; font-size: 0.85rem; color: var(--ink-3); font-family: var(--f-num); }
+.proj input.amt { text-align: right; width: 10em; font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.proj input.unit { width: 5em; } .proj input.pid { width: 7.5em; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn.primary { background: var(--accent); color: var(--panel); border-color: var(--accent); font-weight: 600; }
+.btn.danger { color: var(--bad); }
+.btn.danger.arm { background: var(--bad); color: var(--panel); border-color: var(--bad); }
+.paste { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 14px; }
+.paste textarea { font: inherit; font-size: 0.88rem; width: 100%; min-height: 8em; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--panel); color: var(--ink); }
+.msg { font-size: 0.95rem; color: var(--ok); min-height: 1.3em; }
+.empty { padding: 28px; text-align: center; color: var(--ink-2); }
+input.fy { width: 5.5em; font-family: var(--f-num); }
+
+/* tabs */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px; align-self: flex-start; max-width: 100%; }
+.tabs button { font: inherit; font-family: var(--f-display); font-weight: 500; font-size: 0.95rem; border: 0; background: none; color: var(--ink-2); padding: 8px 16px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.tabs button:hover { color: var(--ink); background: var(--bg); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--panel); }
+.badge { font-family: var(--f-num); font-size: 0.75rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 0 8px; line-height: 1.6; }
+.tabs button[aria-selected="true"] .badge { background: color-mix(in srgb, var(--panel) 22%, transparent); color: var(--panel); }
+@media (max-width: 560px) { .tabs { border-radius: 14px; } .tabs button { flex: 1 1 45%; justify-content: center; } }
+
+/* result cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.card { text-align: left; font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 10px; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--ink) 45%, transparent); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card h3 { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 1.08rem; }
+.card .meta { color: var(--ink-2); font-size: 0.92rem; }
+.card .big { font-family: var(--f-display); font-weight: 600; font-size: 1.6rem; line-height: 1.15; }
+.card .big small { font-size: 0.8rem; font-weight: 500; color: var(--ink-2); display: block; font-family: var(--f-body); }
+.card.bad .big { color: var(--bad); }
+.mini { display: flex; height: 8px; border-radius: 999px; overflow: hidden; gap: 2px; }
+.mini i { display: block; height: 100%; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; font-size: 0.95rem; }
+.facts span { color: var(--ink-2); }
+.facts b { font-weight: 600; text-align: right; }
+.more { font-size: 0.9rem; color: var(--accent); font-weight: 600; }
+
+/* chart rows clickable */
+#chart .row { cursor: pointer; }
+#chart .row .hit { fill: transparent; }
+#chart .row:hover .hit { fill: color-mix(in srgb, var(--accent) 7%, transparent); }
+
+/* drawer */
+.scrim { position: fixed; inset: 0; background: color-mix(in srgb, #000 38%, transparent); z-index: 40; opacity: 0; transition: opacity .2s ease; }
+.scrim.on { opacity: 1; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: var(--panel); z-index: 41; box-shadow: -18px 0 40px -20px color-mix(in srgb, #000 50%, transparent);
+  display: flex; flex-direction: column; transform: translateX(105%); transition: transform .25s cubic-bezier(.2,.8,.2,1);
+  padding-top: env(safe-area-inset-top, 0px); padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.drawer.on { transform: none; }
+.dr-head { padding: 20px 22px 14px; border-bottom: 1px solid var(--line-2); display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.dr-head h2 { font-size: 1.4rem; }
+.dr-body { overflow-y: auto; padding: 18px 22px 28px; display: flex; flex-direction: column; gap: 20px; }
+.close { font: inherit; font-size: 1.4rem; line-height: 1; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2); border-radius: 999px; width: 38px; height: 38px; cursor: pointer; flex: none; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.kpis div { background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+.kpis b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1.1rem; }
+.kpis span { font-size: 0.85rem; color: var(--ink-2); }
+.stepper { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.stepper li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 12px; padding-bottom: 14px; position: relative; }
+.stepper li::before { content: ""; position: absolute; left: 8px; top: 18px; bottom: 0; width: 2px; background: var(--line); }
+.stepper li:last-child::before { display: none; }
+.stepper .dot { width: 18px; height: 18px; border-radius: 50%; margin-top: 2px; border: 3px solid var(--panel); box-shadow: 0 0 0 1px var(--line); z-index: 1; }
+.stepper .nm { font-weight: 500; }
+.stepper .nm small { display: block; color: var(--ink-3); font-size: 0.86rem; font-weight: 400; }
+.stepper .dt { text-align: right; font-family: var(--f-display); font-weight: 500; white-space: nowrap; font-size: 1rem; }
+.stepper li.skip { opacity: .45; }
+.stepper li.final .dt { color: var(--accent); font-weight: 700; }
+.plist { display: flex; flex-direction: column; gap: 8px; }
+.plist div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; font-size: 0.95rem; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
+.plist b { font-family: var(--f-num); font-weight: 500; white-space: nowrap; }
+.dr-body h3 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 600; font-size: 1rem; }
+@media (max-width: 600px) { .drawer { top: auto; width: 100%; height: 88%; border-radius: 20px 20px 0 0; transform: translateY(105%); } }
+@media (prefers-reduced-motion: reduce) { .drawer, .scrim, .card { transition: none; } }
+.holname { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; flex: 1; min-width: 0; }
+.proj th, .proj td[id^="pg"], .proj td[id^="pp"], .proj td[id^="ps"], .proj td[id^="pr"] { white-space: nowrap; }
+
+/* progress log */
+.psum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.psum span { border-radius: 999px; padding: 4px 12px; font-size: 0.92rem; font-weight: 600; background: var(--bg); border: 1px solid var(--line); }
+.psum .g { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+.psum .r { color: var(--bad); background: var(--bad-bg); border-color: transparent; }
+.psum .w { background: var(--warn-bg); border-color: transparent; }
+.prog-scroll { max-height: 75vh; overflow: auto; }
+table.prog { font-size: 0.92rem; width: max-content; min-width: 100%; }
+table.prog th { position: sticky; top: 0; z-index: 2; white-space: nowrap; font-size: 0.85rem; line-height: 1.35; }
+table.prog th.pj, table.prog td.pj { position: sticky; left: 0; z-index: 1; background: var(--panel); text-align: left; min-width: 260px; max-width: 320px; box-shadow: inset -1px 0 0 var(--line); }
+table.prog th.pj { z-index: 3; background: var(--bg); }
+table.prog td.pj { box-shadow: inset 4px 0 0 var(--u, transparent), inset -1px 0 0 var(--line); font-size: 0.88rem; line-height: 1.45; }
+table.prog td.pj small { display: block; color: var(--ink-3); font-family: var(--f-num); }
+table.prog td.mc { padding: 6px 6px; vertical-align: top; width: 11em; min-width: 11em; max-width: 11em; }
+table.prog td.mc input { font: inherit; font-size: 0.85rem; width: 100%; padding: 3px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
+table.prog td.mc input:disabled { opacity: 1; border-color: transparent; background: transparent; -webkit-text-fill-color: var(--ink); }
+table.prog td.mc .pl { display: block; font-size: 0.76rem; color: var(--ink-3); margin-top: 2px; }
+.mb { display: inline-block; margin-top: 3px; border-radius: 999px; padding: 0 8px; font-size: 0.76rem; font-weight: 700; }
+.mb.ok { background: var(--ok-bg); color: var(--ok); } .mb.late { background: var(--bad-bg); color: var(--bad); } .mb.over { background: var(--warn-bg); color: var(--ink); }
+table.prog th.mh { --c: var(--accent); background: color-mix(in srgb, var(--c) 16%, var(--panel)); color: var(--ink); border-top: 5px solid var(--c); border-left: 1px solid color-mix(in srgb, var(--c) 35%, var(--panel)); font-weight: 600; }
+table.prog th.mh .mn { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--f-num); font-size: 0.78rem; margin-right: 5px; vertical-align: 1px; }
+table.prog td.mc { --c: var(--accent); background: color-mix(in srgb, var(--c) 7%, var(--panel)); border-left: 1px solid color-mix(in srgb, var(--c) 30%, var(--panel)); box-shadow: inset 0 3px 0 color-mix(in srgb, var(--c) 55%, transparent); }
+table.prog td.mc input { border-color: color-mix(in srgb, var(--c) 45%, var(--line)) !important; }
+table.prog td.mc input:disabled { border-color: transparent !important; }
+table.prog td.mc .pl { color: color-mix(in srgb, var(--c) 70%, var(--ink-2)); font-weight: 500; }
+table.prog td.mc.over { background: color-mix(in srgb, var(--warn-bg) 80%, var(--c) 8%); }
+table.prog td.st { text-align: left; min-width: 12em; font-size: 0.88rem; }
+table.prog td.mc textarea.note { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 0.78rem; line-height: 1.4; min-height: 1.9em; resize: none; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; box-sizing: border-box; max-width: 100%; padding: 3px 5px; border: 1px dashed var(--line); border-radius: 6px; background: transparent; color: var(--ink); }
+table.prog td.mc textarea.note:focus { border-style: solid; border-color: var(--accent); background: var(--panel); outline: none; }
+table.prog td.mc textarea.note:disabled { border-color: transparent; resize: none; opacity: 1; -webkit-text-fill-color: var(--ink); }
+table.prog td.mc textarea.note:not(:placeholder-shown) { color: var(--bad); -webkit-text-fill-color: var(--bad); font-weight: 700; font-size: 0.82rem; background: var(--bad-bg); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); border-left: 4px solid var(--bad); }
+table.prog td.mc textarea.note:not(:placeholder-shown):focus { background: var(--panel); }
+table.prog td.mc textarea.note:disabled:not(:placeholder-shown) { border-color: color-mix(in srgb, var(--bad) 45%, transparent); border-left-color: var(--bad); }
+table.prog td.st small.why { font-weight: 700; }
+table.prog td.mc textarea.note:disabled:placeholder-shown { display: none; }
+table.prog td.mc.has-note { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--c) 55%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--bad) 55%, transparent); }
+table.prog td.st small.why { display: block; color: var(--bad); margin-top: 2px; }
+
+/* step summary */
+.sshead { margin: 14px 0 8px; font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+.stepsum { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.sc { --c: var(--accent); background: color-mix(in srgb, var(--c) 8%, var(--panel)); border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); border-top: 5px solid var(--c); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.sc .sch { font-family: var(--f-display); font-weight: 600; font-size: 0.95rem; line-height: 1.3; display: flex; gap: 6px; align-items: flex-start; }
+.sc .sch .mn { flex: none; display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--c); color: #fff; font-family: var(--f-num); font-size: 0.78rem; }
+.sc .scn { font-size: 0.9rem; color: var(--ink-2); }
+.sc .scn b { font-family: var(--f-display); font-size: 1.7rem; font-weight: 700; color: var(--c); line-height: 1; margin-right: 4px; }
+.sc .bar { height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--c) 15%, var(--panel)); overflow: hidden; }
+.sc .bar i { display: block; height: 100%; background: var(--c); border-radius: 999px; }
+.sc .scs { display: flex; flex-wrap: wrap; gap: 4px; font-size: 0.8rem; }
+.sc .scs span { border-radius: 999px; padding: 0 8px; background: var(--panel); border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
+.sc .scs span.cur { color: var(--c); border-color: color-mix(in srgb, var(--c) 45%, transparent); font-weight: 700; }
+.sc .scs span.ov { color: var(--bad); background: var(--bad-bg); border-color: transparent; font-weight: 700; }
+
+button.sc { font: inherit; color: inherit; text-align: left; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+button.sc:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--c) 70%, transparent); border-color: var(--c); }
+.sc .scmore { font-size: 0.8rem; font-weight: 600; color: var(--c); }
+.sdgrp h3 { display: flex; align-items: center; gap: 8px; }
+.sdgrp h3 .cnt { font-family: var(--f-num); font-size: 0.8rem; border-radius: 999px; padding: 0 9px; background: var(--bg); color: var(--ink-2); }
+.sdgrp h3.ov .cnt { background: var(--bad-bg); color: var(--bad); }
+.sdgrp h3.ok .cnt { background: var(--ok-bg); color: var(--ok); }
+.sditem { padding: 9px 0; border-bottom: 1px solid var(--line-2); font-size: 0.93rem; line-height: 1.45; }
+.sditem .sdm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; font-size: 0.85rem; color: var(--ink-2); }
+.sditem .sdm b { font-family: var(--f-display); color: var(--ink); }
+.sditem .sdn { margin-top: 5px; color: var(--bad); font-weight: 700; font-size: 0.85rem; background: var(--bad-bg); border-left: 4px solid var(--bad); border-radius: 6px; padding: 3px 8px; }
+
+/* mobile */
+@media (max-width: 700px) {
+  body { font-size: 15px; }
+  .wrap { padding-block: 16px 40px; gap: 16px; }
+  h1 { font-size: 1.45rem; }
+  .panel { padding: 12px; border-radius: 12px; }
+  .panel-head .hint { font-size: 0.82rem; }
+  table.prog th.pj, table.prog td.pj { min-width: 0; width: 38vw; max-width: 38vw; padding: 8px 8px 8px 10px; }
+  table.prog td.pj { font-size: 0.78rem; line-height: 1.4; }
+  table.prog td.pj .pjn { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  table.prog td.pj .uchip { font-size: 0.7rem; padding: 0 6px; margin-right: 3px; }
+  table.prog td.pj small { font-size: 0.7rem; margin-top: 2px; }
+  table.prog th { font-size: 0.76rem; padding: 8px 6px; }
+  table.prog th.mh .mn { width: 1.3em; height: 1.3em; font-size: 0.7rem; margin-right: 3px; }
+  table.prog td.mc { width: 9.6em; min-width: 9.6em; max-width: 9.6em; padding: 5px 4px; }
+  table.prog td.mc input { font-size: 0.78rem; padding: 2px 3px; }
+  table.prog td.mc .pl, .mb { font-size: 0.7rem; }
+  table.prog td.st { min-width: 9em; font-size: 0.78rem; }
+  .prog-scroll { max-height: 72vh; border-radius: 10px; border: 1px solid var(--line-2); }
+  .stepsum { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sc { padding: 8px 10px; gap: 4px; border-radius: 10px; }
+  .sc .sch { font-size: 0.82rem; }
+  .sc .scn { font-size: 0.75rem; }
+  .sc .scn b { font-size: 1.35rem; }
+  .sc .scs { font-size: 0.7rem; }
+  .sc .scmore { font-size: 0.72rem; }
+  .psum span { font-size: 0.8rem; padding: 3px 10px; }
+  .qbox { flex-basis: 100%; max-width: none; font-size: 0.95rem; padding: 8px 14px; }
+  .tabs button { font-size: 0.85rem; padding: 7px 10px; }
+}
+
+.who { display: block; font-size: 0.72rem; color: var(--ink-3); margin-top: 2px; line-height: 1.3; }
+.who:empty { display: none; }
+.sditem .sdm .who { display: inline; margin: 0; }
+
+.pullbar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-bottom: 10px; }
+#pullBtn:disabled { opacity: .6; }
+
+/* search */
+.searchbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 12px; }
+.qbox { font: inherit; font-size: 1rem; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line); border-radius: 999px; padding: 9px 18px; flex: 1 1 320px; max-width: 560px; }
+.qbox:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.qbox:disabled { opacity: 1 !important; cursor: text !important; }
+.fsel { font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--panel); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 14px; max-width: 100%; cursor: pointer; }
+.fsel:focus { border-color: var(--accent); outline: none; }
+.fsel:disabled { opacity: .5 !important; cursor: not-allowed !important; }
+#fStep, #fStep2 { min-width: 13em; }
+.fand { font-weight: 700; color: var(--ink-2); }
+.fpre { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fchip { font: inherit; font-size: 0.85rem; border: 1px dashed var(--accent); color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.fchip:hover { border-style: solid; }
+.qcount { font-size: 0.92rem; font-weight: 600; color: var(--accent); }
+.qcount.none { color: var(--bad); }
+
+/* shared data status */
+.sync { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; border-radius: 999px; padding: 4px 12px; border: 1px solid var(--line); color: var(--ink-2); background: var(--panel); }
+.sync[data-s="ok"] { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.sync[data-s="err"], .sync[data-s="local"] { color: var(--bad); background: var(--bad-bg); border-color: transparent; }
+.sync[data-s="empty"] { background: var(--warn-bg); color: var(--ink); border-color: transparent; }
+body:not(.unlocked) #pushAll, #pushAll[hidden] { display: none; }
+#pushAll.arm { background: var(--bad); color: var(--panel); border-color: var(--bad); }
+
+/* edit lock */
+.lockbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.lockstate { display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem; font-weight: 600; border-radius: 999px; padding: 4px 12px; background: var(--bg); color: var(--ink-2); border: 1px solid var(--line); }
+body.unlocked .lockstate { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+body:not(.unlocked) :is(input, textarea, button.x, .seg button, .toolbar .btn:not(#copyAll), #reset, #addHol):disabled { opacity: .55; cursor: not-allowed; }
+body:not(.unlocked) .proj :is(input, textarea):disabled { opacity: 1; color: var(--ink); }
+.modal-bg { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, #000 42%, transparent); display: grid; place-items: center; padding: 16px; }
+.modal { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; width: min(380px, 100%); display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 50px -20px color-mix(in srgb, #000 60%, transparent); }
+.modal h2 { font-size: 1.2rem; }
+.modal input { font: inherit; font-size: 1.1rem; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; letter-spacing: .08em; }
+.modal input:focus { border-color: var(--accent); outline: none; }
+.modal .err { color: var(--bad); font-size: 0.92rem; min-height: 1.3em; }
+.modal .row { display: flex; gap: 8px; justify-content: flex-end; }
+@keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+.modal.shake { animation: shake .3s; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Timeline จัดซื้อจัดจ้าง (หาผู้รับจ้าง) ปีงบประมาณ <span id="fyH">2570</span></h1>
+    <p class="sub">แขวงทางหลวงกระบี่ · <span id="nProj">0</span> โครงการ · ปรับจำนวนวันทำการ เพิ่มหรือลบโครงการได้ แล้ว Timeline จะคำนวณใหม่ทันที</p>
+    <p class="credit">Concept Design by <b>Narama Woraklan</b></p>
+    <div class="lockbar"><span class="lockstate" id="lockState" role="status">🔒 ดูอย่างเดียว · ต้องใส่รหัสก่อนปรับ Timeline</span><button type="button" class="btn primary" id="lockBtn">ใส่รหัสเพื่อแก้ไข</button><span class="sync" id="syncState" data-s="wait" role="status">กำลังเชื่อมต่อข้อมูลกลาง…</span><button type="button" class="btn" id="pushAll">ใช้ข้อมูลในเครื่องนี้เป็นข้อมูลกลาง</button></div>
+  </header>
+
+  <section class="panel controls" aria-label="ตั้งค่า">
+    <div class="field"><label for="fy">ปีงบประมาณ</label><input type="number" id="fy" class="fy" min="2500" max="2700" step="1"></div>
+    <div class="field"><label for="start">เริ่มดำเนินการ (ทุกกลุ่ม)</label><input type="date" id="start"></div>
+    <div class="field"><label for="dead">ลงนามในสัญญาไม่เกิน</label><input type="date" id="dead"></div>
+    <div class="field"><span class="lbl">ระยะประกาศเชิญชวน</span>
+      <div class="seg" role="group" aria-label="ระยะประกาศเชิญชวน">
+        <button type="button" id="pA" aria-pressed="true">ตามวงเงิน (20/12/10/5)</button>
+        <button type="button" id="pB" aria-pressed="false">5 วันทำการทุกโครงการ</button>
+      </div></div>
+    <button type="button" class="btn" id="reset">คืนค่าตั้งต้นของจำนวนวัน</button>
+  </section>
+
+  <section class="tiles" aria-label="สรุปผล">
+    <div class="tile" id="tOk"><div class="lbl">ลงนามทันกำหนด</div><div class="v"></div></div>
+    <div class="tile" id="tBad"><div class="lbl">ลงนามไม่ทัน</div><div class="v"></div></div>
+    <div class="tile"><div class="lbl">ลงนามเร็วสุด</div><div class="v" id="tFirst"></div></div>
+    <div class="tile"><div class="lbl">ลงนามช้าสุด</div><div class="v" id="tLast"></div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Timeline รายกลุ่มวงเงิน</h2><span class="hint">ตัวเลขในแถบ = วันที่เริ่ม–สิ้นสุดของขั้นตอน · แสดงเฉพาะกลุ่มที่มีโครงการ</span></div>
+    <div class="legend" id="legend"></div>
+    <div class="scroll"><svg id="chart" role="img" aria-label="แผนภูมิ Timeline รายกลุ่มวงเงิน"></svg></div>
+    <div class="empty" id="chartEmpty" hidden>ยังไม่มีโครงการ เพิ่มโครงการหรือวางรายการจาก Excel ในส่วน "รายการโครงการ" ด้านล่าง</div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="ส่วนของหน้า">
+    <button type="button" role="tab" id="tab-result" aria-controls="pane-result" aria-selected="true">ผลรายกลุ่มวงเงิน</button>
+    <button type="button" role="tab" id="tab-prog" aria-controls="pane-prog" aria-selected="false">บันทึกผลการดำเนินงาน <span class="badge" id="bProg">0</span></button>
+    <button type="button" role="tab" id="tab-steps" aria-controls="pane-steps" aria-selected="false">จำนวนวันทำการ</button>
+    <button type="button" role="tab" id="tab-proj" aria-controls="pane-proj" aria-selected="false">รายการโครงการ <span class="badge" id="bProj">0</span></button>
+    <button type="button" role="tab" id="tab-hol" aria-controls="pane-hol" aria-selected="false">วันหยุด <span class="badge" id="bHol">0</span></button>
+  </nav>
+
+  <section class="panel pane" role="tabpanel" id="pane-result" aria-labelledby="tab-result">
+    <div class="panel-head"><h2>ผลรายกลุ่มวงเงิน</h2><span class="hint">คลิกการ์ดหรือแถบใน Timeline เพื่อดูทุกขั้นตอนของกลุ่มนั้น</span></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="panel pane" role="tabpanel" id="pane-prog" aria-labelledby="tab-prog" hidden>
+    <div class="panel-head"><h2>บันทึกผลการดำเนินงาน เทียบกับแผน</h2><span class="hint">ใส่วันที่ทำเสร็จจริงของแต่ละขั้น · ใต้ช่องคือวันตามแผน · ตัวเลขคือวันทำการที่เร็ว/ช้ากว่าแผน</span></div>
+    <div class="searchbar"><input type="search" class="qbox" id="qProg" placeholder="🔍 ค้นหาโครงการ: ชื่อ · ID · หมายเลขทางหลวง · ตอน · หน่วย" aria-label="ค้นหาโครงการ"><select id="fStep" class="fsel" aria-label="กรองตามขั้นตอน"><option value="">ทุกขั้นตอน</option></select><select id="fStat" class="fsel" aria-label="สถานะของขั้นตอน" disabled><option value="all">ทุกสถานะ</option><option value="done">✓ เสร็จแล้ว</option><option value="todo">ยังไม่เสร็จ</option><option value="over">⚠ เลยแผน</option><option value="cur">อยู่ขั้นนี้ (ขั้นล่าสุด)</option><option value="note">มีหมายเหตุ / ปัญหา</option></select><span class="fand">และ</span><select id="fStep2" class="fsel" aria-label="กรองตามขั้นตอน เงื่อนไขที่ 2"><option value="">เงื่อนไขที่ 2 (ไม่ใช้)</option></select><select id="fStat2" class="fsel" aria-label="สถานะ เงื่อนไขที่ 2" disabled><option value="done">✓ เสร็จแล้ว</option><option value="todo" selected>ยังไม่เสร็จ</option><option value="over">⚠ เลยแผน</option><option value="cur">อยู่ขั้นนี้ (ขั้นล่าสุด)</option><option value="note">มีหมายเหตุ / ปัญหา</option></select><button type="button" class="btn qclear" data-q="qProg" hidden>ล้างตัวกรอง</button><div class="fpre" id="fPresets"></div><span class="qcount" id="qcProg" role="status"></span></div>
+    <div class="pullbar"><button type="button" class="btn" id="pullBtn">🔄 ดึงข้อมูลล่าสุด</button><span class="hint" id="pullAt"></span></div>
+    <div class="psum" id="progSum"></div>
+    <h3 class="sshead">สรุปภาพรวมรายขั้นตอน</h3>
+    <div class="stepsum" id="stepSum"></div>
+    <div class="msg" id="progMsg" role="status"></div>
+    <div class="scroll prog-scroll"><table id="progTable" class="prog"></table></div>
+  </section>
+
+  <section class="panel pane" role="tabpanel" id="pane-steps" aria-labelledby="tab-steps" hidden>
+    <div class="panel-head"><h2>จำนวนวันทำการแต่ละขั้นตอน</h2><span class="hint">ราคากลางกำหนดได้ 3–5 วันทำการ · แก้ตัวเลขแล้ว Timeline ขยับทันที</span></div>
+    <div class="scroll"><table id="steps"></table></div>
+  </section>
+
+  <section class="panel pane" role="tabpanel" id="pane-proj" aria-labelledby="tab-proj" hidden>
+    <div class="panel-head"><h2>รายการโครงการ (<span id="nProj2">0</span>)</h2><span class="hint">แก้ไขในตารางได้ทันที · กลุ่มวงเงินจัดให้อัตโนมัติจากวงเงินงบประมาณ</span></div>
+    <div class="toolbar">
+      <button type="button" class="btn primary" id="addProj">+ เพิ่มโครงการ</button>
+      <button type="button" class="btn" id="togglePaste">วางรายการจาก Excel</button>
+      <button type="button" class="btn" id="copyAll">คัดลอกรายการทั้งหมด</button>
+      <button type="button" class="btn" id="loadSample">โหลดรายการปีงบ 2570</button>
+      <button type="button" class="btn danger" id="clearAll">ลบทั้งหมด</button>
+    </div>
+    <div class="paste" id="pastePanel" hidden>
+      <label for="pasteBox" class="lbl">คัดลอกแถวจาก Excel แล้ววางที่นี่ เรียงคอลัมน์: หน่วย · ID · ชื่อโครงการ · กม. ดำเนินการ · วงเงินงบประมาณ (ไม่มีคอลัมน์ กม. ก็ได้ หรือ 2 คอลัมน์: ชื่อโครงการ · วงเงิน)</label>
+      <textarea id="pasteBox" placeholder="สป.&#9;70032648&#9;งานปรับปรุงจุดเสี่ยง ทางหลวงหมายเลข 4037 ...&#9;30+475 - 30+900&#9;9,800,000"></textarea>
+      <div class="toolbar">
+        <button type="button" class="btn primary" id="pasteAppend">เพิ่มต่อท้ายรายการ</button>
+        <button type="button" class="btn" id="pasteReplace">แทนที่รายการทั้งหมด</button>
+      </div>
+    </div>
+    <div class="searchbar" style="margin-top:12px"><input type="search" class="qbox" id="qProj" placeholder="🔍 ค้นหาโครงการ: ชื่อ · ID · หมายเลขทางหลวง · ตอน · หน่วย" aria-label="ค้นหาโครงการ"><button type="button" class="btn qclear" data-q="qProj" hidden>ล้างคำค้น</button><span class="qcount" id="qcProj" role="status"></span></div>
+    <div class="ulegend" id="ulegend"></div>
+    <div class="msg" id="projMsg" role="status"></div>
+    <div class="scroll"><table id="projects" class="proj"></table></div>
+  </section>
+
+  <section class="panel pane" role="tabpanel" id="pane-hol" aria-labelledby="tab-hol" hidden>
+    <div class="panel-head"><h2>วันหยุดราชการ</h2><span class="hint">ไม่นับเสาร์–อาทิตย์และวันหยุดในรายการนี้เป็นวันทำการ</span></div>
+    <div class="hol" id="hols"></div>
+    <div class="hol-row" style="margin-top:12px"><input type="date" id="newHol" aria-label="วันหยุดที่จะเพิ่ม"><input type="text" id="newHolName" class="holname" placeholder="ชื่อวันหยุด (ไม่ใส่ก็ได้)" aria-label="ชื่อวันหยุด"><button type="button" class="btn" id="addHol">เพิ่มวันหยุด</button></div>
+  </section>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="modal-bg" id="pwBg" hidden>
+  <form class="modal" id="pwForm" role="dialog" aria-modal="true" aria-labelledby="pwTitle" autocomplete="off">
+    <h2 id="pwTitle">ใส่รหัสเพื่อแก้ไข</h2>
+    <p class="hint" style="margin:0">รหัสผู้ปรับแผน: แก้วันที่ จำนวนวันทำการ โครงการ วันหยุด และบันทึกผลได้<br>รหัสผู้บันทึกผล: แก้ได้เฉพาะช่อง "แบบ" ในตารางบันทึกผล</p>
+    <input type="password" id="pwIn" aria-label="รหัส" placeholder="รหัส" autocomplete="off">
+    <input type="text" id="pwName" aria-label="ชื่อผู้บันทึก" placeholder="ชื่อผู้บันทึก (แสดงใต้ช่องที่แก้)" autocomplete="name" maxlength="40" style="letter-spacing:0;font-size:1rem">
+    <div class="err" id="pwErr" role="alert"></div>
+    <div class="row"><button type="button" class="btn" id="pwCancel">ยกเลิก</button><button type="submit" class="btn primary">ปลดล็อก</button></div>
+  </form>
+</div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" hidden>
+  <div class="dr-head"><div><h2 id="drTitle"></h2><p class="sub" id="drSub"></p></div><button type="button" class="close" id="drClose" aria-label="ปิด">×</button></div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<script>
+/* ---- เชื่อมข้อมูลกลางผ่าน Google Apps Script + Google Sheet ----
+   ใส่ URL /exec ของ Apps Script ที่ TL_API (หรือเปิดหน้าเว็บด้วย ?api=URL ครั้งแรก ระบบจำไว้ในเครื่อง)
+   หน้าเว็บส่วนอื่นเรียกใช้ผ่าน window.claude.use('db') / use('user') ตามเดิม */
+const TL_API = '__TL_API__';
+(function () {
+  const LSK = 'tl-api', WHOK = 'tl-who';
+  let api = '';
+  try {
+    const q = new URLSearchParams(location.search).get('api');
+    if (q && /^https:\/\/script\.google(usercontent)?\.com\//.test(q)) { localStorage.setItem(LSK, q); }
+    api = (q && /^https:\/\/script\.google/.test(q)) ? q : (/^https:/.test(TL_API) ? TL_API : (localStorage.getItem(LSK) || ''));
+  } catch (e) { api = /^https:/.test(TL_API) ? TL_API : ''; }
+  const S = { plan: null, prog: {}, loaded: false };
+  const docL = {}, colL = [];
+  let inflight = null, lastPlan = null, lastProg = null;
+  const clone = o => (o == null ? o : JSON.parse(JSON.stringify(o)));
+  const meta = { fromCache: false, hasPendingWrites: false };
+  const snapDoc = (id, data) => ({ id, exists: !!data, data: () => (data ? clone(data) : undefined), metadata: meta });
+  const qsnap = () => { const docs = Object.keys(S.prog).sort().map(k => snapDoc(k, S.prog[k])); return { docs, size: docs.length, empty: !docs.length, metadata: meta, docChanges: () => [] }; };
+  function emit() {
+    const ps = JSON.stringify(S.plan), gs = JSON.stringify(S.prog);
+    if (ps !== lastPlan) { lastPlan = ps; (docL['plan/main'] || []).forEach(f => { try { f(snapDoc('main', S.plan)); } catch (e) {} }); }
+    if (gs !== lastProg) { lastProg = gs; colL.forEach(f => { try { f(qsnap()); } catch (e) {} }); }
+  }
+  function fetchAll() {
+    if (inflight) return inflight;
+    inflight = (async () => {
+      const r = await fetch(api + (api.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'error');
+      S.plan = j.plan || null; S.prog = j.progress || {}; S.loaded = true; emit(); return j;
+    })().finally(() => { inflight = null; });
+    return inflight;
+  }
+  const pw = () => { try { return sessionStorage.getItem('tl-unlock') || ''; } catch (e) { return ''; } };
+  const who = () => { try { return localStorage.getItem(WHOK) || ''; } catch (e) { return ''; } };
+  async function post(body) {
+    const r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ pw: pw(), who: who() }, body)) });
+    const j = await r.json();
+    if (!j.ok) { const e = new Error(j.error || 'error'); e.code = 'invalid_argument'; throw e; }
+    return j;
+  }
+  const later = () => setTimeout(() => fetchAll().catch(() => {}), 1500);
+  function merge(a, b) { Object.keys(b).forEach(k => { const v = b[k]; if (v && typeof v === 'object' && !Array.isArray(v)) a[k] = merge(a[k] && typeof a[k] === 'object' ? a[k] : {}, v); else a[k] = v; }); return a; }
+  function docRef(path) {
+    const [col, id] = path.split('/');
+    const cur = () => (col === 'plan' ? S.plan : S.prog[id]);
+    return {
+      id, path,
+      async get() { if (!(col === 'progress' && S.loaded)) await fetchAll(); return snapDoc(id, cur()); },
+      async set(data) {
+        if (col === 'plan') { await post({ action: 'setPlan', data }); S.plan = clone(data); }
+        else { await post({ action: 'setProg', key: id, data }); S.prog[id] = clone(data); }
+        emit(); later();
+      },
+      async update(data) { await post({ action: 'patchProg', key: id, data }); S.prog[id] = merge(S.prog[id] || { d: {}, n: {}, w: {}, t: {} }, clone(data)); emit(); later(); },
+      async delete() { await post({ action: 'delProg', key: id }); delete S.prog[id]; emit(); },
+      onSnapshot(next, err) {
+        (docL[path] = docL[path] || []).push(next);
+        if (S.loaded) next(snapDoc(id, cur())); else fetchAll().catch(e => err && err({ code: 'unavailable', message: String(e) }));
+        return () => {};
+      },
+    };
+  }
+  const db = {
+    doc: docRef,
+    collection(name) {
+      return {
+        path: name, doc: id => docRef(name + '/' + id),
+        async get() { await fetchAll(); return qsnap(); },
+        onSnapshot(next, err) { colL.push(next); if (S.loaded) next(qsnap()); else fetchAll().catch(e => err && err({ code: 'unavailable', message: String(e) })); return () => {}; },
+      };
+    },
+  };
+  const user = {
+    async id() { return who() || null; },
+    async me() { return { id: who() || '', name: who() || '' }; },
+    async profiles(ids) { const o = {}; (ids || []).forEach(i => { o[i] = { id: i, name: i }; }); return o; },
+    async isOwner() { return false; }, async canEdit() { return null; }, async can() { return null; },
+  };
+  window.TL_SERVER = { api, fetchAll };
+  window.claude = { use: async name => (name === 'db' ? (api ? db : null) : name === 'user' ? user : null) };
+  setInterval(() => { if (api && document.visibilityState === 'visible') fetchAll().catch(() => {}); }, 8000);
+})();
+</script>
+<script>
+const SAMPLE_OLD = [["สร.", "70022443", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน เขาคราม - ตลาดเก่า ระหว่าง กม. 958+958 - 959+233 และ กม. 962+117 - 963+375 ปริมาณงาน 1 แห่ง จ.กระบี่", 14500000.0], ["สร.", "70023165", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 1 จ.กระบี่", 9800000.0], ["สร.", "70023291", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 7 จ.กระบี่", 9800000.0], ["สร.", "70023177", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 5 จ.กระบี่", 9800000.0], ["สร.", "70023180", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 6 จ.กระบี่", 9600000.0], ["สร.", "70023921", "งานบูรณะโครงข่ายทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 2 จ.ตรัง", 25000000.0], ["สร.", "70023271", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 2 จ.กระบี่", 9000000.0], ["สร.", "70023537", "งานฟื้นฟูทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 2 จ.กระบี่", 50000000.0], ["สร.", "70023371", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4041 ตอน บางผึ้ง - โคกยาง จ.กระบี่", 15000000.0], ["สร.", "70022599", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4203 ตอน อ่าวน้ำเมา - หาดนพรัตน์ธารา จ.กระบี่", 15000000.0], ["สร.", "70022979", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4206 ตอน ห้วยน้ำขาว - เกาะกลาง ตอน 2 จ.กระบี่", 9800000.0], ["สร.", "70023636", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4236 ตอน ถนนแพรก - ลำนาว จ.นครศรีธรรมราช", 9000000.0], ["สร.", "70023770", "งานบำรุงพิเศษและบูรณะ ทางหลวงหมายเลข 4258 ตอน บ้านซา - ควนชัน จ.ตรัง", 15000000.0], ["สร.", "70022616", "งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน ตลาดเก่า - คลองท่อม จ.กระบี่", 9800000.0], ["สป.", "70032648", "งานปรับปรุงจุดเสี่ยงและบริเวณอันตรายบนทางหลวง ทางหลวงหมายเลข 4037 ตอน เหนือคลอง - สองแพรก ตอน 2 จ.กระบี่", 9800000.0], ["สป.", "70032351", "งานติดตั้งไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 3 จ.กระบี่", 1300000.0], ["สป.", "70032430", "งานติดตั้งไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4225 ตอน สวนปาล์ม - คลองชี จ.กระบี่", 5500000.0], ["สป.", "70032613", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ (Adaptive Control) ทางหลวงหมายเลข 4204 ตอน ไสไทย - สุสานหอย 75 ล้านปี จ.กระบี่", 4000000.0], ["สป.", "70032688", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ (Adaptive Control) ทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 4 จ.กระบี่", 8000000.0], ["สป.", "70032436", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ (Adaptive Control) ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 4 จ.กระบี่", 4000000.0], ["สป.", "70032628", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ (Adaptive Control) ทางหลวงหมายเลข 4034 ตอน ปากน้ำกระบี่ - เขาทอง จ.กระบี่", 4000000.0], ["สป.", "70032783", "งานยกระดับมาตรฐานการป้องกันอันตรายข้างทางหลวง ทางหลวงหมายเลข 4 ตอน ตลาดเก่า - คลองท่อม ตอน 3 จ.กระบี่", 5000000.0], ["สป.", "70032296", "งานซ่อมไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 2 จ.กระบี่", 2200000.0], ["สป.", "70032427", "งานติดตั้งไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 3 จ.กระบี่", 2500000.0], ["สป.", "70032444", "งานป้ายข้างทาง ทางหลวงหมายเลข 4206 ตอน ห้วยน้ำขาว - เกาะกลาง จ.กระบี่", 1070000.0], ["สป.", "70032322", "งานติดตั้งไฟฟ้าแสงสว่าง เสาสูง ทางหลวงหมายเลข 4 ตอน ตลาดเก่า - คลองท่อม และ ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง จ.กระบี่", 13000000.0], ["สป.", "70032291", "งานซ่อมไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 1 จ.กระบี่", 300000.0], ["สป.", "70032637", "งานราวกันอันตราย ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 5 จ.กระบี่", 5000000.0], ["สป.", "70032772", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ (Adaptive Control) ทางหลวงหมายเลข 4 ตอน ตลาดเก่า - คลองท่อม ตอน 2 จ.กระบี่", 3500000.0], ["สป.", "70032286", "งานซ่อมไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4037 ตอน เหนือคลอง - สองแพรก ตอน 1 จ.กระบี่", 4600000.0], ["สป.", "70032631", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ (Adaptive Control) ทางหลวงหมายเลข 4151 ตอน บางขัน - ลำทับ ตอน 3 จ.กระบี่", 4000000.0], ["สป.", "70032446", "งานยกระดับมาตรฐานการป้องกันอันตรายข้างทางหลวง ทางหลวงหมายเลข 4 ตอน เขาคราม - ตลาดเก่า จ.กระบี่", 5000000.0], ["สผ.", "-", "งานก่อสร้างทางหลวงผ่านชุมชนเพื่อคนทุกกลุ่ม ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง จ.กระบี่", 10500000.0], ["สผ.", "-", "งานก่อสร้างปรับปรุงทางแยกตามมาตรฐานลำดับชั้นทางหลวง ทางหลวงหมายเลข 4034 ตอน ปากน้ำกระบี่ - เขาทอง จ.กระบี่", 22000000.0], ["สผ.", "-", "งานก่อสร้างปรับปรุงทางแยกตามมาตรฐานลำดับชั้นทางหลวง ทางหลวงหมายเลข 4151 ตอน บางขัน - ลำทับ จ.นครศรีธรรมราช", 25000000.0]];
+const SAMPLE = [["สร.", "70022443", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLACE) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน เขาคราม-ตลาดเก่า ระหว่าง กม.958+958-กม.959+226 (LT.,RT.) และ กม.962+117-กม.963+225 (LT.,RT.)", 14500000], ["สร.", "70023165", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLANT) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน คลองท่อม-นาวง ตอน 1 ระหว่าง กม.1009+400-กม.1010+063 (LT.,RT.)", 9800000], ["สร.", "70023291", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLANT) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน คลองท่อม-นาวง ตอน 7 ระหว่าง กม.1025+225-กม.1025+663 (LT.,RT.)", 9800000], ["สร.", "70023177", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLANT) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน คลองท่อม-นาวง ตอน 5 ระหว่าง กม.1035+638-กม.1036+305 (LT.,RT.)", 9800000], ["สร.", "70023180", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLANT) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน คลองท่อม-นาวง ตอน 6 ระหว่าง กม.1014+986-กม.1015+636 (LT.,RT.)", 9600000], ["สร.", "70023921", "กิจกรรมบูรณะโครงข่ายทางหลวงเชื่อมโยงระหว่างภาค งานบูรณะโครงข่าย ทางหลวงหมายเลข 4 ตอน คลองท่อม-นาวง ตอน 2 ระหว่าง กม.1057+145-กม.1058+176 (LT.,RT.)", 25000000], ["สร.", "70023271", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLANT) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4038 ตอน คลองท่อม-ทุ่งใหญ่ ตอน 2 ระหว่าง กม.23+906-กม.24+410 (LT.,RT.)", 9000000], ["สร.", "70023537", "งานฟื้นฟูทางหลวง ทางหลวงหมายเลข 4038 ตอน คลองท่อม-ทุ่งใหญ่ ตอน 2 ระหว่าง กม.24+939-กม.25+850 (LT.,RT.)", 50000000], ["สร.", "70023371", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLACE) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4041 ตอน บางผึ้ง-โคกยาง ระหว่าง กม.1+025-กม.4+393 (LT.,RT.)", 15000000], ["สร.", "70022599", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLACE) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4203 ตอน อ่าวน้ำเมา-หาดนพรัตน์ธารา ระหว่าง กม.1+505-กม.2+978 (LT.,RT.)", 15000000], ["สร.", "70022979", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLANT) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4206 ตอน ห้วยน้ำขาว-เกาะกลาง ตอน 2 ระหว่าง กม.21+658-กม.23+000 (LT.,RT.)", 9800000], ["สร.", "70023636", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLANT) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4236 ตอน ถนนแพรก-ลำนาว ระหว่าง กม.29+600-กม.30+818 (LT.,RT.)", 9000000], ["สร.", "70023770", "งานซ่อมทางผิวแอสฟัลต์ งานบำรุงพิเศษและบูรณะ ทางหลวงหมายเลข 4258 ตอน บ้านซา-ควนชัน ระหว่าง กม.11+850-กม.14+322", 15000000], ["สร.", "70022616", "งานปรับปรุงผิวทางแอสฟัลต์คอนกรีตเดิม นำกลับมาใช้ใหม่ (IN PLANT) งานบำรุงตามกำหนดเวลา ทางหลวงหมายเลข 4 ตอน ตลาดเก่า-คลองท่อม ระหว่าง กม.985+452-กม.985+888 (LT.,RT.)", 9800000], ["สป.", "70032648", "งานปรับปรุงจุดเสี่ยงและบริเวณอันตรายบนทางหลวง โดยปรับปรุงกายภาพ ทางหลวงหมายเลข 4037 ตอน เหนือคลอง-สองแพรก ตอน 2 ระหว่าง กม.30+500-กม.30+900", 9800000], ["สป.", "70032351", "งานติดตั้งไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 3 ระหว่าง กม. 1028+024 - 1028+296 และ กม. 1028+861 - 1028+997 จ.กระบี่", 1300000], ["สป.", "70032430", "งานติดตั้งไฟฟ้าแสงสว่าง LED ทางหลวงหมายเลข 4225 ตอน สวนปาล์ม-คลองชี ระหว่าง กม.5+029-กม.7+813 (RT.)", 5500000], ["สป.", "70032613", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ ทางหลวงหมายเลข 4204 ตอน ไสไทย-สุสานหอย 75 ล้านปี ที่ กม.5+378", 4000000], ["สป.", "70032688", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ (Adaptive Control) ทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 4 ที่ กม. 23+900 และที่ กม. 24+600 จ.กระบี่", 8000000], ["สป.", "70032436", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ (Adaptive Control) ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 4 ที่ กม. 1034+750 จ.กระบี่", 4000000], ["สป.", "70032628", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ ทางหลวงหมายเลข 4034 ตอน ปากน้ำกระบี่-เขาทอง ที่ กม.8+691", 4000000], ["สป.", "70032783", "งานยกระดับมาตรฐานการป้องกันอันตรายข้างทางหลวง ทางหลวงหมายเลข 4 ตอน ตลาดเก่า - คลองท่อม ตอน 3 ระหว่าง กม. 972+727 - 1008+965 จ.กระบี่", 5000000], ["สป.", "70032296", "งานซ่อมไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 2 ระหว่าง กม. 13+000 - 14+645 (RT.) ปริมาณงาน 1 แห่ง (47 EACH)", 2200000], ["สป.", "70032427", "งานติดตั้งไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 3 ระหว่าง กม. 22+370 - 23+594 และ กม. 23+526 - 23+594 จ.กระบี่", 2500000], ["สป.", "70032444", "งานป้ายข้างทาง ทางหลวงหมายเลข 4206 ตอน ห้วยน้ำขาว - เกาะกลาง ระหว่าง กม. 15+000 - 27+000 จ.กระบี่", 1070000], ["สป.", "70032322", "งานติดตั้งไฟฟ้าแสงสว่าง เสาสูง ทางหลวงหมายเลข 4 ตอน ตลาดเก่า-คลองท่อม ระหว่าง กม.1008+010-กม.1008+810 และทางหลวงหมายเลข 4 ตอน คลองท่อม-นาวง ระหว่าง กม.1009+050-กม.1009+370", 13000000], ["สป.", "70032291", "งานซ่อมไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4038 ตอน คลองท่อม - ทุ่งใหญ่ ตอน 1 ระหว่าง กม. 0+950 - 1+300 จ.กระบี่", 300000], ["สป.", "70032637", "งานราวกันอันตราย ทางหลวงหมายเลข 4 ตอน คลองท่อม - นาวง ตอน 5 ระหว่าง กม. 1008+965 - 1060+345 จ.กระบี่", 5000000], ["สป.", "70032772", "งานไฟสัญญาณจราจร ทางหลวงหมายเลข 4 ตอน ตลาดเก่า - คลองท่อม ตอน 2 ที่ กม. 976+827 จ.กระบี่", 3500000], ["สป.", "70032286", "งานซ่อมไฟฟ้าแสงสว่าง ทางหลวงหมายเลข 4037 ตอน เหนือคลอง - สองแพรก ตอน 1 ระหว่าง กม. 0+156 - 0+700 (LT.,RT.) และ กม. 0+735 - 1+279 (LT.) และ กม. 0+735 - 1+247 (RT.) จ.กระบี่", 4600000], ["สป.", "70032631", "งานซ่อมไฟสัญญาณจราจร ระบบควบคุมการจราจรแบบปรับได้ (Adaptive Control) ทางหลวงหมายเลข 4151 ตอน บางขัน - ลำทับ ตอน 3 ระหว่าง กม. 95+533 - 95+534 จ.กระบี่", 4000000], ["สป.", "70032446", "งานยกระดับมาตรฐานการป้องกันอันตรายข้างทางหลวง ทางหลวงหมายเลข 4 ตอน เขาคราม - ตลาดเก่า ระหว่าง กม. 948+127 - 972+727 จ.กระบี่", 5000000], ["สผ.", "-", "กิจกรรมก่อสร้างทางหลวงผ่านชุมชนเพื่อคนทุกกลุ่ม ทางหลวงหมายเลข 4 ตอน คลองท่อม-นาวง ระหว่าง กม. 1023+530-กม.1023+900 (LT.,RT.) ปริมาณงาน 1 แห่ง", 10000000], ["สผ.", "-", "กิจกรรมก่อสร้างปรับปรุงทางแยกตามมาตรฐานลำดับชั้นทางหลวง ทางหลวงหมายเลข 4034 ตอน ปากน้ำกระบี่-เขาทอง ระหว่าง กม.7+400-กม.7+900 (LT.,RT.) ปริมาณงาน 1 แห่ง", 22000000], ["สผ.", "-", "กิจกรรมก่อสร้างปรับปรุงทางแยกตามมาตรฐานลำดับชั้นทางหลวง ทางหลวงหมายเลข 4151 ตอน บางขัน-ลำทับ ระหว่าง กม.89+325-กม.90+100 (LT.,RT.) ปริมาณงาน 1 แห่ง", 25000000]];
+const TIERS = [
+  { name: 'เกิน 50 ล้าน', lo: 50e6, hi: Infinity },
+  { name: 'เกิน 10 – 50 ล้าน', lo: 10e6, hi: 50e6 },
+  { name: '5 – 10 ล้าน', lo: 5e6, hi: 10e6 },
+  { name: '0.5 – 5 ล้าน', lo: 5e5, hi: 5e6 },
+  { name: 'ไม่เกิน 5 แสน', lo: 0, hi: 5e5, note: 'เฉพาะเจาะจง' },
+];
+const STEPS = [
+  { name: 'เตรียมเอกสาร (จัดทำร่าง + แบบ)', g: 0, d: [5, 5, 5, 5, 5] },
+  { name: 'จัดทำราคากลาง', g: 1, d: [5, 5, 4, 3, 3], min: 3, max: 5, price: true },
+  { name: 'เผยแพร่ร่าง TOR / ร่างประกาศ', g: 2, d: [3, 3, 3, 3, 0] },
+  { name: 'ขออนุมัติออกประกาศ', g: 2, d: [2, 2, 1, 1, 1] },
+  { name: 'ประกาศเชิญชวน', g: 3, d: [20, 12, 10, 5, 1], ann: true },
+  { name: 'ยื่นเสนอราคา', g: 4, d: [1, 1, 1, 1, 1] },
+  { name: 'พิจารณาผล', g: 4, d: [5, 5, 5, 5, 1] },
+  { name: 'อนุมัติสั่งจ้าง + ประกาศผู้ชนะ', g: 4, d: [2, 2, 1, 1, 1] },
+  { name: 'ระยะอุทธรณ์', g: 5, d: [7, 7, 7, 7, 7] },
+  { name: 'หนังสือเรียก + ลงนามสัญญา', g: 5, d: [3, 3, 3, 3, 3] },
+];
+const GROUPS = ['เตรียมเอกสาร', 'จัดทำราคากลาง', 'เผยแพร่ร่าง + ขออนุมัติประกาศ', 'ประกาศเชิญชวน', 'ยื่นเสนอราคา / พิจารณาผล / ประกาศผู้ชนะ', 'ระยะอุทธรณ์ + ลงนาม'];
+const ANN = { A: [20, 12, 10, 5, 1], B: [5, 5, 5, 5, 1] };
+const SAMPLE_KM = ["958+958 - 959+233 , 962+117 - 963+375", "1009+265 - 1010+585", "1025+225 - 1025+900", "1035+700 - 1036+668", "1037+331 - 1038+264", "1057+242 - 1058+382", "23+900 - 24+740", "24+942 - 26+000", "1+300 - 3+850", "1+470 - 3+000", "21+562 - 23+000", "29+600 - 32+990", "11+865 14+580", "985+350 - 986+302, 999+892 - 999+927", "30+475 - 30+900", "1028+024 - 1028+296, 1028+861 - 1028+997", "5+029 - 8+395", "5+378 - 5+379", "23+900 - 23+901, 24+600 - 24+601", "1034+750 - 1034+751", "8+691 - 8+692", "972+727 - 1008+965", "13+000 - 14+408", "22+370 - 23+594 23+526 - 23+594", "15+000 - 27+000", "1008+030 - 1008+930, 1009+030 - 1009+530", "0+950 - 1+300", "1008+965 - 1060+345", "976+827 - 976+828", "0+150 - 0+700 0+735 - 2+780 2+815 - 4+200", "95+533 - 95+534", "948+127 - 972+727", "1023+646 - 1023+700", "7+400 - 8+000", "89+600"];
+const sampleProjects = () => SAMPLE.map((p, i) => ({ unit: p[0], id: p[1], name: p[2], km: SAMPLE_KM[i] || '', amt: p[3] }));
+const DEF_SET = {
+  fy: '2570', start: '2026-12-21', dead: '2026-12-25',
+  hols: [['2026-10-23', 'วันปิยมหาราช'], ['2026-12-07', 'ชดเชยวันพ่อแห่งชาติ'], ['2026-12-10', 'วันรัฐธรรมนูญ'], ['2026-12-16', 'วันหยุดราชการกรณีพิเศษ (มติ ครม.)'], ['2026-12-31', 'วันสิ้นปี'], ['2027-01-01', 'วันขึ้นปีใหม่'], ['2027-02-22', 'ชดเชยวันมาฆบูชา (ตามประกาศ ธปท. · ราชการรอ ครม.)']],
+  days: STEPS.map(s => s.d.slice()),
+};
+const TH_M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const TH_D = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+
+// ---- state ----
+const KEY = 'tl-planner-v3';
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+function load() {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (v && v.days && v.days.length === STEPS.length && v.days[0].length === TIERS.length && Array.isArray(v.projects)) return v;
+  } catch (e) {}
+  return null;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} schedulePush(); }
+let S = load() || Object.assign(clone(DEF_SET), { projects: sampleProjects() });
+S.projects.forEach(p => { if (p.km === undefined) { const j = SAMPLE.findIndex(x => x[2] === p.name); p.km = j >= 0 ? SAMPLE_KM[j] : ''; } });
+const UNIT_ORDER = ['สร.', 'สป.', 'สผ.'];
+function unitColor(u) {
+  u = (u || '').trim(); if (!u) return '';
+  let i = UNIT_ORDER.indexOf(u);
+  if (i < 0) { const others = [...new Set(S.projects.map(p => (p.unit || '').trim()).filter(x => x && !UNIT_ORDER.includes(x)))].sort(); i = UNIT_ORDER.length + Math.max(0, others.indexOf(u)); }
+  return `var(--u${(i % 6) + 1})`;
+}
+const uchip = (u, extra = '') => `<span class="uchip" style="--u:${unitColor(u)}">${esc(u)}${extra}</span>`;
+const unitMix = list => { const m = {}; list.forEach(p => { const u = (p.unit || '').trim() || 'ไม่ระบุหน่วย'; m[u] = (m[u] || 0) + 1; }); return `<span class="umix">${Object.entries(m).map(([u, n]) => uchip(u, ` ${n}`)).join('')}</span>`; };
+
+// ---- dates as day numbers (UTC) ----
+const toDN = s => Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5);
+const fromDN = n => new Date(n * 864e5);
+let HOL = new Set();
+const isWork = n => { const w = fromDN(n).getUTCDay(); return w !== 0 && w !== 6 && !HOL.has(n); };
+const onOrAfter = n => { while (!isWork(n)) n++; return n; };
+const onOrBefore = n => { while (!isWork(n)) n--; return n; };
+const nextW = n => onOrAfter(n + 1);
+const addW = (n, k) => { while (k > 0) { n = nextW(n); k--; } while (k < 0) { n--; while (!isWork(n)) n--; k++; } return n; };
+const countW = (a, b) => { let c = 0; for (let n = a; n <= b; n++) if (isWork(n)) c++; return c; };
+const thDate = (n, yr = true) => { const d = fromDN(n); return `${d.getUTCDate()} ${TH_M[d.getUTCMonth()]}` + (yr ? ` ${(d.getUTCFullYear() + 543) % 100}` : ''); };
+const thDay = n => TH_D[fromDN(n).getUTCDay()];
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function schedule(t) {
+  const steps = []; let prev = null; const s0 = onOrAfter(toDN(S.start));
+  STEPS.forEach((st, i) => {
+    const k = S.days[i][t];
+    if (!k) { steps.push(null); return; }
+    const a = prev === null ? s0 : nextW(prev); const b = addW(a, k - 1);
+    steps.push({ a, b }); prev = b;
+  });
+  const sign = prev ?? s0, dl = toDN(S.dead), dlw = onOrBefore(dl);
+  const total = countW(s0, sign);
+  const slack = sign <= dl ? countW(sign + 1, dl) : -countW(dl + 1, sign);
+  const latest = addW(dlw, -(total - 1));
+  const groups = GROUPS.map((_, g) => {
+    const ss = steps.filter((x, i) => x && STEPS[i].g === g);
+    return ss.length ? { a: ss[0].a, b: ss[ss.length - 1].b } : null;
+  });
+  return { s0, steps, sign, total, slack, latest, ok: sign <= dl, groups };
+}
+
+// ---- render ----
+const $ = id => document.getElementById(id);
+function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+const tierOf = amt => (amt > 0 ? TIERS.findIndex(t => amt > t.lo && amt <= t.hi) : -1);
+let counts = [];
+const visible = () => TIERS.map((_, i) => i).filter(i => counts[i] > 0);
+
+function renderControls() {
+  $('fy').value = S.fy; $('fyH').textContent = S.fy;
+  $('start').value = S.start; $('dead').value = S.dead;
+  const ann = S.days[4].join(',');
+  $('pA').setAttribute('aria-pressed', ann === ANN.A.join(','));
+  $('pB').setAttribute('aria-pressed', ann === ANN.B.join(','));
+  $('legend').innerHTML = GROUPS.map((g, i) => `<span><i style="background:var(--p${i + 1})"></i>${g}</span>`).join('') +
+    `<span><svg width="12" height="12" aria-hidden="true"><path d="M6 0 12 6 6 12 0 6Z" fill="var(--ink)"/></svg>วันลงนามสัญญา</span>`;
+}
+
+function renderSteps() {
+  let h = `<thead><tr><th class="l">ขั้นตอน</th>${TIERS.map((t, i) => `<th>${t.name}<br><span class="hint" id="cnt${i}"></span></th>`).join('')}</tr></thead><tbody>`;
+  STEPS.forEach((st, i) => {
+    h += `<tr class="${st.price ? 'price' : ''}"><td class="l"><span class="sw" style="background:var(--p${st.g + 1})"></span>${st.name}${st.price ? ' <span class="hint">(3–5 วัน)</span>' : ''}</td>`;
+    TIERS.forEach((t, j) => {
+      h += `<td><input type="number" id="d${i}_${j}" min="${st.min ?? 0}" max="${st.max ?? 60}" step="1" value="${S.days[i][j]}" aria-label="${st.name} ${t.name}"></td>`;
+    });
+    h += '</tr>';
+  });
+  h += `<tr><td class="l"><b>รวม (วันทำการ)</b></td>${TIERS.map((_, j) => `<td class="num" id="sum${j}"></td>`).join('')}</tr></tbody>`;
+  $('steps').innerHTML = h;
+  STEPS.forEach((st, i) => TIERS.forEach((_, j) => {
+    $(`d${i}_${j}`).addEventListener('change', e => {
+      let v = Math.round(+e.target.value || 0);
+      v = Math.max(st.min ?? 0, Math.min(st.max ?? 60, v));
+      e.target.value = v; S.days[i][j] = v; update();
+    });
+  }));
+}
+
+function renderHols() {
+  S.hols.sort((a, b) => a[0] < b[0] ? -1 : 1);
+  $('hols').innerHTML = S.hols.map((h, i) => `<div class="hol-row"><b style="min-width:5.5em">${thDate(toDN(h[0]))}</b><span>${thDay(toDN(h[0]))} ${esc(h[1])}</span><button type="button" class="x" data-i="${i}" aria-label="ลบ ${h[0]}">×</button></div>`).join('');
+  $('hols').querySelectorAll('.x').forEach(b => b.addEventListener('click', () => { S.hols.splice(+b.dataset.i, 1); update(); renderHols(); }));
+}
+
+function renderChart(R) {
+  const svg = $('chart'), vis = visible();
+  $('chartEmpty').hidden = vis.length > 0; svg.style.display = vis.length ? '' : 'none';
+  if (!vis.length) return;
+  const W = Math.max(760, svg.parentElement.clientWidth), left = 170, right = 170, top = 44, rowH = 90, barH = 38;
+  const H = top + rowH * vis.length + 40;
+  const dl = toDN(S.dead);
+  const VR = vis.map(i => R[i]);
+  const min = Math.min(...VR.map(r => r.s0)) - 1;
+  const max = Math.max(dl + 3, ...VR.map(r => r.sign + 3));
+  const x = n => left + (n - min) / (max - min) * (W - left - right);
+  const ink = cssv('--ink'), ink2 = cssv('--ink-2'), ink3 = cssv('--ink-3'), line2 = cssv('--line-2'), dead = cssv('--deadline'), panel = cssv('--panel');
+  let g = '';
+  const span = max - min, every = span > 120 ? 14 : 7;
+  let wk = 0;
+  for (let n = min; n <= max; n++) {
+    if (fromDN(n).getUTCDay() === 1) {
+      if (wk++ % (every / 7)) continue;
+      g += `<line x1="${x(n)}" x2="${x(n)}" y1="${top - 6}" y2="${H - 24}" stroke="${line2}"/>`;
+      g += `<text x="${x(n)}" y="${H - 8}" font-size="12.5" fill="${ink3}" text-anchor="middle">${thDate(n, false)}</text>`;
+    }
+  }
+  const xd = x(dl + 1);
+  g += `<line x1="${xd}" x2="${xd}" y1="${top - 14}" y2="${H - 24}" stroke="${dead}" stroke-width="2" stroke-dasharray="6 4"/>`;
+  g += `<text x="${xd + 6}" y="${top - 4}" font-size="13.5" fill="${dead}" font-weight="600">กำหนดลงนาม ${thDate(dl)}</text>`;
+  const tdn = todayDN();
+  if (tdn >= min && tdn <= max) {
+    const xt = x(tdn) + (x(tdn + 1) - x(tdn)) / 2, acc = cssv('--accent');
+    g += `<line x1="${xt}" x2="${xt}" y1="${top - 14}" y2="${H - 24}" stroke="${acc}" stroke-width="2"/>`;
+    g += `<text x="${xt - 6}" y="${top - 4}" font-size="13" fill="${acc}" font-weight="700" text-anchor="end">วันนี้ ${thDate(tdn, false)}</text>`;
+  }
+  vis.forEach((i, row) => {
+    const r = R[i];
+    const yc = top + 18 + row * rowH + barH / 2, y0 = yc - barH / 2;
+    g += `<g class="row" data-t="${i}" tabindex="0" role="button" aria-label="ดูรายละเอียด ${TIERS[i].name}"><rect class="hit" x="4" y="${y0 - 26}" width="${W - 8}" height="${rowH - 4}" rx="12"/>`;
+    g += `<text x="${left - 14}" y="${yc - 4}" font-size="15.5" font-weight="600" fill="${ink}" text-anchor="end" style="font-family:var(--f-display)">${TIERS[i].name}</text>`;
+    g += `<text x="${left - 14}" y="${yc + 14}" font-size="13" fill="${ink2}" text-anchor="end">(${counts[i]} โครงการ)</text>`;
+    const gs = r.groups.map((v, k) => v ? { ...v, k } : null).filter(Boolean);
+    const lv = [y0 - 6, y0 + barH + 15, y0 - 21, y0 + barH + 30], lastR = [-1e9, -1e9, -1e9, -1e9];
+    gs.forEach((v, idx) => {
+      const a = v.a, b = idx < gs.length - 1 ? gs[idx + 1].a : r.sign + 1;
+      const xa = x(a), xb = x(b), w = Math.max(xb - xa - 2, 1);
+      g += `<rect x="${xa}" y="${y0}" width="${w}" height="${barH}" fill="var(--p${v.k + 1})" rx="${idx === 0 ? 4 : 0}"/>`;
+      const da = fromDN(v.a).getUTCDate(), db = fromDN(v.b).getUTCDate();
+      const lab = v.a === v.b ? `${da}` : `${da}–${db}`;
+      const tc = (v.k === 0 || v.k === 2) ? 'var(--on-strong)' : 'var(--on-light)';
+      const need = lab.length * 8.2 + 8, mid = xa + w / 2;
+      const annDays = S.days[4][i];
+      if (v.k === 3 && w >= 78) {
+        g += `<text class="n" x="${mid}" y="${yc - 1}" font-size="13.5" font-weight="600" fill="${tc}" text-anchor="middle">${lab}</text>`;
+        g += `<text x="${mid}" y="${yc + 12}" font-size="11.5" fill="${tc}" text-anchor="middle">(${annDays} วันทำการ)</text>`;
+      } else if (w >= need && v.k !== 3) {
+        g += `<text class="n" x="${mid}" y="${yc + 4.5}" font-size="13.5" font-weight="600" fill="${tc}" text-anchor="middle">${lab}</text>`;
+      } else {
+        const t = v.k === 3 ? `${lab} (${annDays} วันทำการ)` : lab;
+        const tw = t.length * 7.2 + 6, l = mid - tw / 2;
+        let L = lv.findIndex((_, q) => lastR[q] < l); if (L < 0) L = 0;
+        lastR[L] = l + tw;
+        g += `<text class="n" x="${mid}" y="${lv[L]}" font-size="12.5" font-weight="600" fill="${ink}" text-anchor="middle">${t}</text>`;
+      }
+    });
+    const xs = x(r.sign) + (x(r.sign + 1) - x(r.sign)) / 2;
+    g += `<path d="M${xs} ${yc - 9} L${xs + 9} ${yc} L${xs} ${yc + 9} L${xs - 9} ${yc} Z" fill="${ink}" stroke="${panel}" stroke-width="2"/>`;
+    g += `<text x="${x(r.sign + 1) + 10}" y="${yc + 5}" font-size="14.5" font-weight="${r.ok ? 500 : 700}" fill="${r.ok ? ink : dead}">ลงนาม ${thDate(r.sign, false)}${r.ok ? '' : ' (ไม่ทัน)'}</text>`;
+    g += '</g>';
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
+  svg.querySelectorAll('.row').forEach(el => {
+    el.addEventListener('click', () => openDrawer(+el.dataset.t));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(+el.dataset.t); } });
+  });
+}
+
+function rangeTxt(s) { return s ? (s.a === s.b ? thDate(s.a, false) : `${thDate(s.a, false)} – ${thDate(s.b, false)}`) : '–'; }
+function renderResults(R) {
+  const vis = visible();
+  let h = '';
+  if (!vis.length) h = `<div class="empty">ยังไม่มีโครงการ เพิ่มได้ที่แท็บ "รายการโครงการ"</div>`;
+  vis.forEach(i => {
+    const r = R[i], st = r.steps;
+    const segs = r.groups.map((v, k) => v ? `<i style="flex:${countW(v.a, v.b)};background:var(--p${k + 1})"></i>` : '').join('');
+    h += `<button type="button" class="card ${r.ok ? '' : 'bad'}" data-t="${i}">
+      <div class="card-top"><div><h3>${TIERS[i].name}</h3><div class="meta">${counts[i]} โครงการ · ${TIERS[i].note || 'e-bidding'}${unitMix(S.projects.filter(p => tierOf(p.amt) === i))}</div></div><span class="pill ${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ ทัน' : '✕ ไม่ทัน'}</span></div>
+      <div class="big">${thDate(r.sign)}<small>วันลงนามสัญญา</small></div>
+      <div class="mini" aria-hidden="true">${segs}</div>
+      <div class="facts"><span>ราคากลาง</span><b>${rangeTxt(st[1])}</b><span>เวลาสำรอง</span><b class="${r.slack < 0 ? 'bad-t' : ''}">${r.slack} วันทำการ</b><span>ต้องเริ่มไม่เกิน</span><b class="${r.ok ? '' : 'bad-t'}">${thDate(r.latest)}</b></div>
+      <span class="more">ดูทุกขั้นตอน →</span>
+    </button>`;
+  });
+  $('cards').innerHTML = h;
+  $('cards').querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openDrawer(+c.dataset.t)));
+  TIERS.forEach((t, j) => { $(`sum${j}`).textContent = R[j].total; $(`cnt${j}`).textContent = `${counts[j]} โครงการ · ${t.note || 'e-bidding'}`; });
+}
+
+// ---- drawer ----
+let drawerTier = null, lastFocus = null;
+function renderDrawer() {
+  if (typeof drawerTier === 'string') { renderStepDrawer(+drawerTier.slice(1)); return; }
+  if (drawerTier === null || !lastR) return;
+  const i = drawerTier, r = lastR[i];
+  $('drTitle').textContent = TIERS[i].name;
+  $('drSub').innerHTML = `${counts[i]} โครงการ · ${TIERS[i].note || 'e-bidding'} · <span class="pill ${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ ลงนามทัน' : '✕ ลงนามไม่ทัน'}</span>`;
+  const items = STEPS.map((st, k) => {
+    const s = r.steps[k], n = S.days[k][i];
+    return `<li class="${s ? '' : 'skip'}${k === STEPS.length - 1 ? ' final' : ''}"><span class="dot" style="background:var(--p${st.g + 1})"></span>
+      <div class="nm">${st.name}<small>${s ? n + ' วันทำการ' : 'ไม่มีขั้นตอนนี้'}</small></div><div class="dt">${rangeTxt(s)}</div></li>`;
+  }).join('');
+  const projs = S.projects.filter(p => tierOf(p.amt) === i);
+  $('drBody').innerHTML = `
+    <div class="kpis"><div><b>${thDate(r.sign)}</b><span>ลงนามสัญญา</span></div><div><b class="${r.slack < 0 ? 'bad-t' : ''}">${r.slack}</b><span>วันทำการสำรอง</span></div><div><b class="${r.ok ? '' : 'bad-t'}">${thDate(r.latest)}</b><span>ต้องเริ่มไม่เกิน</span></div></div>
+    <div><h3>ทุกขั้นตอน · รวม ${r.total} วันทำการ</h3><ol class="stepper">${items}</ol></div>
+    <div><h3>โครงการในกลุ่มนี้ (${projs.length})</h3><div style="margin:0 0 8px">${unitMix(projs)}</div><div class="plist">${projs.map(p => `<div><span>${p.unit ? uchip(p.unit) : ''}${esc(p.name)}${(p.id && p.id !== '-') || p.km ? `<span class="kmline">${p.id && p.id !== '-' ? `ID ${esc(p.id)}` : ''}${p.id && p.id !== '-' && p.km ? ' · ' : ''}${p.km ? `กม. ${esc(p.km)}` : ''}</span>` : ''}</span><b>${Number(p.amt).toLocaleString('en-US')}</b></div>`).join('') || '<span class="hint">ไม่มีโครงการ</span>'}</div></div>`;
+}
+function openDrawer(i) {
+  drawerTier = i; lastFocus = document.activeElement; renderDrawer();
+  $('scrim').hidden = false; $('drawer').hidden = false;
+  requestAnimationFrame(() => { $('scrim').classList.add('on'); $('drawer').classList.add('on'); $('drClose').focus(); });
+}
+function closeDrawer() {
+  if (drawerTier === null) return;
+  drawerTier = null; $('scrim').classList.remove('on'); $('drawer').classList.remove('on');
+  setTimeout(() => { if (drawerTier === null) { $('scrim').hidden = true; $('drawer').hidden = true; } }, 260);
+  lastFocus?.focus?.();
+}
+$('drClose').addEventListener('click', closeDrawer);
+$('scrim').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+function fitTA(t) { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+function fitAll() { document.querySelectorAll('#projects textarea').forEach(fitTA); }
+// ---- tabs ----
+const TABS = ['result', 'prog', 'steps', 'proj', 'hol'];
+function showTab(t) {
+  TABS.forEach(x => { $(`tab-${x}`).setAttribute('aria-selected', x === t); $(`pane-${x}`).hidden = x !== t; });
+  try { localStorage.setItem('tl-tab', t); } catch (e) {}
+  if (t === 'proj') requestAnimationFrame(fitAll);
+  if (t === 'prog') renderProgress(true);
+}
+TABS.forEach(t => $(`tab-${t}`).addEventListener('click', () => showTab(t)));
+document.querySelector('.tabs').addEventListener('keydown', e => {
+  const k = TABS.findIndex(t => $(`tab-${t}`).getAttribute('aria-selected') === 'true');
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = TABS[(k + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length]; showTab(n); $(`tab-${n}`).focus(); }
+});
+
+// ---- projects (editable) ----
+function projCells(p, R) {
+  const i = tierOf(p.amt);
+  if (i < 0) return { grp: '<span class="hint">ใส่วงเงิน</span>', price: '–', sign: '–', res: '' };
+  const r = R[i], s = r.steps[1];
+  return { grp: TIERS[i].name, price: s ? `${thDate(s.a, false)} – ${thDate(s.b, false)}` : '–', sign: `<b>${thDate(r.sign)}</b>`, res: `<span class="pill ${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ ทัน' : '✕ ไม่ทัน'}</span>` };
+}
+function renderProjects(R) {
+  let h = `<thead><tr><th>ลำดับ</th><th>หน่วย</th><th>ID</th><th class="l">ชื่อโครงการ</th><th class="l">กม. ดำเนินการ</th><th>วงเงิน (บาท)</th><th>กลุ่ม</th><th>ราคากลาง</th><th>ลงนาม</th><th>ผล</th><th><span class="hint">ลบ</span></th></tr></thead><tbody>`;
+  if (!S.projects.length) h += `<tr><td colspan="11" class="empty">ยังไม่มีโครงการ กด "+ เพิ่มโครงการ" หรือ "วางรายการจาก Excel"</td></tr>`;
+  S.projects.forEach((p, k) => {
+    const c = projCells(p, R);
+    h += `<tr data-k="${k}" style="--u:${unitColor(p.unit) || 'transparent'}"><td class="num">${k + 1}</td>
+      <td><input type="text" class="unit" id="pu${k}" data-f="unit" value="${esc(p.unit)}" aria-label="หน่วย"></td>
+      <td><input type="text" class="pid" id="pi${k}" data-f="id" value="${esc(p.id)}" aria-label="ID"></td>
+      <td class="l"><textarea id="pn${k}" data-f="name" rows="2" aria-label="ชื่อโครงการ">${esc(p.name)}</textarea></td>
+      <td class="l"><textarea class="km" id="pk${k}" data-f="km" rows="1" aria-label="กม. ดำเนินการ" placeholder="เช่น 23+900 - 24+740">${esc(p.km)}</textarea></td>
+      <td><input type="text" inputmode="decimal" class="amt" id="pa${k}" data-f="amt" value="${p.amt ? Number(p.amt).toLocaleString('en-US') : ''}" aria-label="วงเงินงบประมาณ"></td>
+      <td id="pg${k}">${c.grp}</td><td id="pp${k}">${c.price}</td><td id="ps${k}">${c.sign}</td><td id="pr${k}">${c.res}</td>
+      <td><button type="button" class="x" data-del="${k}" aria-label="ลบโครงการลำดับ ${k + 1}">×</button></td></tr>`;
+  });
+  $('projects').innerHTML = h + '</tbody>';
+  $('ulegend').innerHTML = S.projects.length ? `<span class="hint">สีของหน่วย:</span>${unitMix(S.projects)}` : '';
+  fitAll(); applySearch();
+  $('projects').querySelectorAll('textarea').forEach(t => t.addEventListener('input', () => fitTA(t)));
+  $('projects').querySelectorAll('[data-f]').forEach(el => el.addEventListener('change', e => {
+    const k = +e.target.closest('tr').dataset.k, f = e.target.dataset.f;
+    if (f === 'amt') { const v = parseAmt(e.target.value); S.projects[k].amt = v; e.target.value = v ? v.toLocaleString('en-US') : ''; }
+    else if (f === 'name' || f === 'id') {
+      const oldKey = pkey(S.projects[k]);
+      S.projects[k][f] = e.target.value.trim();
+      const newKey = pkey(S.projects[k]);
+      if (oldKey !== newKey && typeof PROG !== 'undefined' && PROG[oldKey] && !PROG[newKey]) {
+        PROG[newKey] = Object.assign({}, PROG[oldKey], { name: S.projects[k].name }); delete PROG[oldKey];
+        FULLSAVE[newKey] = true; saveProg(newKey);
+        if (progDb) progDb.doc('progress/' + oldKey).delete().catch(() => {});
+      } else if (typeof PROG !== 'undefined' && PROG[newKey]) { PROG[newKey].name = S.projects[k].name; saveProg(newKey); }
+    }
+    else S.projects[k][f] = e.target.value.trim();
+    update(f === 'unit');
+  }));
+  $('projects').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.del, name = S.projects[k].name || `ลำดับ ${k + 1}`;
+    S.projects.splice(k, 1); update(true); say(`ลบ "${name.slice(0, 40)}" แล้ว`);
+  }));
+}
+function refreshProjectCells(R) {
+  S.projects.forEach((p, k) => {
+    const c = projCells(p, R);
+    $(`pg${k}`).innerHTML = c.grp; $(`pp${k}`).innerHTML = c.price; $(`ps${k}`).innerHTML = c.sign; $(`pr${k}`).innerHTML = c.res;
+  });
+}
+const parseAmt = t => { const v = parseFloat(String(t).replace(/[^\d.]/g, '')); return isFinite(v) ? v : 0; };
+let msgT;
+function say(t) { $('projMsg').textContent = t; clearTimeout(msgT); msgT = setTimeout(() => $('projMsg').textContent = '', 5000); }
+
+function parsePaste(text) {
+  const out = []; let skip = 0;
+  text.split(/\r?\n/).forEach(line => {
+    if (!line.trim()) return;
+    const c = line.split('\t').map(x => x.trim());
+    let p;
+    if (c.length >= 5) p = { unit: c[0], id: c[1], name: c[2], km: c[3], amt: parseAmt(c[4]) };
+    else if (c.length === 4) p = { unit: c[0], id: c[1], name: c[2], km: '', amt: parseAmt(c[3]) };
+    else if (c.length === 3) p = { unit: c[0], id: '', name: c[1], km: '', amt: parseAmt(c[2]) };
+    else if (c.length === 2) p = { unit: '', id: '', name: c[0], km: '', amt: parseAmt(c[1]) };
+    if (p && p.name && p.amt > 0) out.push(p); else skip++;
+  });
+  return { out, skip };
+}
+
+let lastR = null;
+function update(fullProjects) {
+  HOL = new Set(S.hols.map(h => toDN(h[0])));
+  counts = TIERS.map((_, i) => S.projects.filter(p => tierOf(p.amt) === i).length);
+  const R = TIERS.map((_, i) => schedule(i)); lastR = R;
+  const vis = visible();
+  const valid = S.projects.filter(p => tierOf(p.amt) >= 0).length;
+  const ok = vis.reduce((s, i) => s + (R[i].ok ? counts[i] : 0), 0);
+  $('nProj').textContent = S.projects.length; $('nProj2').textContent = `${S.projects.length} โครงการ`;
+  $('tOk').className = 'tile ok'; $('tOk').querySelector('.v').innerHTML = `${ok} <small>/ ${valid} โครงการ</small>`;
+  $('tBad').className = 'tile' + (valid - ok ? ' bad' : ''); $('tBad').querySelector('.v').innerHTML = `${valid - ok} <small>โครงการ</small>`;
+  $('tFirst').textContent = vis.length ? thDate(Math.min(...vis.map(i => R[i].sign))) : '–';
+  $('tLast').textContent = vis.length ? thDate(Math.max(...vis.map(i => R[i].sign))) : '–';
+  $('bProj').textContent = S.projects.length; $('bHol').textContent = S.hols.length;
+  renderControls(); renderChart(R); renderResults(R); renderDrawer(); renderProgress(false);
+  if (fullProjects) renderProjects(R); else refreshProjectCells(R);
+  save();
+}
+
+$('fy').addEventListener('change', e => { const v = String(Math.round(+e.target.value || 0)); if (v.length === 4) { S.fy = v; update(); } else e.target.value = S.fy; });
+$('start').addEventListener('change', e => { if (e.target.value) { S.start = e.target.value; update(); } });
+$('dead').addEventListener('change', e => { if (e.target.value) { S.dead = e.target.value; update(); } });
+$('pA').addEventListener('click', () => { S.days[4] = ANN.A.slice(); renderSteps(); update(); });
+$('pB').addEventListener('click', () => { S.days[4] = ANN.B.slice(); renderSteps(); update(); });
+$('reset').addEventListener('click', () => { S.days = clone(DEF_SET.days); renderSteps(); update(); });
+$('addHol').addEventListener('click', () => { const v = $('newHol').value; if (v && !S.hols.some(h => h[0] === v)) { S.hols.push([v, $('newHolName').value.trim()]); $('newHol').value = ''; $('newHolName').value = ''; update(); renderHols(); } });
+$('addProj').addEventListener('click', () => {
+  S.projects.push({ unit: '', id: '', name: '', km: '', amt: 0 }); update(true);
+  const k = S.projects.length - 1; $(`pn${k}`).focus(); $(`pn${k}`).scrollIntoView({ block: 'center', behavior: 'smooth' });
+});
+$('togglePaste').addEventListener('click', () => { $('pastePanel').hidden = !$('pastePanel').hidden; if (!$('pastePanel').hidden) $('pasteBox').focus(); });
+function doPaste(replace) {
+  const { out, skip } = parsePaste($('pasteBox').value);
+  if (!out.length) { say('ไม่พบแถวที่มีชื่อโครงการและวงเงิน ตรวจว่าคัดลอกมาจาก Excel พร้อมคอลัมน์วงเงิน'); return; }
+  S.projects = replace ? out : S.projects.concat(out);
+  $('pasteBox').value = ''; $('pastePanel').hidden = true; update(true);
+  say(`${replace ? 'แทนที่ด้วย' : 'เพิ่ม'} ${out.length} โครงการแล้ว${skip ? ` · ข้าม ${skip} แถว (เช่น หัวตาราง หรือไม่มีวงเงิน)` : ''}`);
+}
+$('pasteAppend').addEventListener('click', () => doPaste(false));
+$('pasteReplace').addEventListener('click', () => doPaste(true));
+$('copyAll').addEventListener('click', () => {
+  const tsv = ['หน่วย\tID\tชื่อโครงการ\tกม. ดำเนินการ\tวงเงินงบประมาณ', ...S.projects.map(p => [p.unit, p.id, p.name, p.km || '', p.amt].join('\t'))].join('\n');
+  const fallback = () => { $('pastePanel').hidden = false; $('pasteBox').value = tsv; $('pasteBox').select(); say('เลือกข้อความไว้ให้แล้ว กด Ctrl+C เพื่อคัดลอก'); };
+  try { navigator.clipboard.writeText(tsv).then(() => say(`คัดลอก ${S.projects.length} โครงการแล้ว วางใน Excel ได้เลย`), fallback); } catch (e) { fallback(); }
+});
+$('loadSample').addEventListener('click', () => { S.projects = sampleProjects(); update(true); say('โหลดรายการปีงบ 2570 (35 โครงการ) แล้ว'); });
+let armT;
+$('clearAll').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'กดอีกครั้งเพื่อยืนยันลบทั้งหมด'; clearTimeout(armT); armT = setTimeout(() => { b.classList.remove('arm'); b.textContent = 'ลบทั้งหมด'; }, 4000); return; }
+  clearTimeout(armT); b.classList.remove('arm'); b.textContent = 'ลบทั้งหมด';
+  const n = S.projects.length; S.projects = []; update(true); say(`ลบ ${n} โครงการแล้ว`);
+});
+let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => lastR && renderChart(lastR), 120); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => lastR && renderChart(lastR));
+new MutationObserver(() => lastR && renderChart(lastR)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+renderSteps(); renderHols(); update(true);
+let t0 = 'result'; try { const h = location.hash.slice(1); t0 = TABS.includes(h) ? h : (localStorage.getItem('tl-tab') || 'result'); } catch (e) {}
+showTab(TABS.includes(t0) ? t0 : 'result');
+/* ---- ค้นหาโครงการ ---- */
+var Q = '', FS = '', FSS = 'all', FS2 = '', FSS2 = 'todo';
+function applySearch() {
+  const toks = String(Q || '').toLowerCase().split(/\s+/).filter(Boolean);
+  const total = S.projects.length;
+  const hits = new Set();
+  S.projects.forEach((p, k) => {
+    const hay = [p.unit, p.id, p.name, p.km, p.amt ? Number(p.amt).toLocaleString('en-US') : ''].join(' ').toLowerCase();
+    const hayN = hay.replace(/\s+/g, '');
+    if (!toks.length || toks.every(t => hay.includes(t) || hayN.includes(t))) hits.add(k);
+  });
+  const fj = FS === '' ? -1 : +FS, fj2 = FS2 === '' ? -1 : +FS2;
+  const conds = []; if (fj >= 0 && FSS !== 'all') conds.push([fj, FSS]); if (fj2 >= 0) conds.push([fj2, FSS2]);
+  const fOn = conds.length > 0;
+  const condOK = (st, j, s) => { const m = MS[j]; if (!m) return false; const done = isoOK(st.rec[m.k]), pl = m.p(st.r), over = !done && pl != null && pl < st.today;
+    return s === 'done' ? done : s === 'todo' ? !done : s === 'over' ? over : s === 'cur' ? st.lastDone === j : s === 'note' ? !!(st.notes || {})[m.k] : true; };
+  const hitsP = new Set();
+  hits.forEach(k => {
+    if (!fOn) { hitsP.add(k); return; }
+    const st = projStatus(S.projects[k]); if (!st) return;
+    if (conds.every(([j, s]) => condOK(st, j, s))) hitsP.add(k);
+  });
+  [['progTable', hitsP], ['projects', hits]].forEach(([id, set]) => {
+    const t = document.getElementById(id); if (!t) return;
+    t.querySelectorAll('tbody tr[data-k]').forEach(tr => { const h = !set.has(+tr.dataset.k); if (tr.hidden !== h) tr.hidden = h; });
+  });
+  let fcs = document.getElementById('fcolStyle'); if (!fcs) { fcs = document.createElement('style'); fcs.id = 'fcolStyle'; document.head.appendChild(fcs); }
+  const css = [fj, fj2].filter(x => x >= 0).map(x => `#progTable tr > :nth-child(${x + 2}) { outline: 3px solid var(--accent); outline-offset: -3px; }`).join('\n');
+  if (fcs.textContent !== css) fcs.textContent = css;
+  ['qcProg', 'qcProj'].forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    const set = id === 'qcProg' ? hitsP : hits, act = toks.length > 0 || (id === 'qcProg' && fOn);
+    const txt = act ? (set.size ? `พบ ${set.size} จาก ${total} โครงการ` : 'ไม่พบโครงการที่ตรงกับตัวกรอง') : '';
+    if (el.textContent !== txt) el.textContent = txt;
+    el.classList.toggle('none', act && !set.size);
+  });
+  document.querySelectorAll('.qclear').forEach(b => { const a = toks.length > 0 || (b.dataset.q === 'qProg' && (fj >= 0 || fj2 >= 0)); if (b.hidden !== !a) b.hidden = !a; });
+  document.querySelectorAll('#progTable tbody tr:not([hidden]) textarea.note').forEach(fitNote);
+}
+function setQ(v, from) {
+  Q = v;
+  ['qProg', 'qProj'].forEach(id => { const el = document.getElementById(id); if (el && el !== from && el.value !== v) el.value = v; });
+  applySearch();
+}
+['qProg', 'qProj'].forEach(id => {
+  const el = document.getElementById(id); if (!el) return;
+  el.addEventListener('input', e => setQ(e.target.value, e.target));
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); setQ('', null); } });
+});
+document.querySelectorAll('.qclear').forEach(b => b.addEventListener('click', () => { if (b.dataset.q === 'qProg') { setFilter('', 'all', '', 'todo'); } setQ('', null); document.getElementById(b.dataset.q)?.focus(); }));
+applySearch();
+
+/* ---- edit lock: ต้องใส่รหัสก่อนปรับ Timeline ---- */
+const PW_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+const PW_PROG = 'edee29f882543b956620b26d0ee0e7e950399b1c4222f5de05e06425b4c995e9';
+const EDIT_SEL = '#pushAll, .controls input, .controls button, #steps input, #projects input, #projects textarea, #projects button, #addProj, #togglePaste, #loadSample, #clearAll, #pasteAppend, #pasteReplace, #hols button, #newHol, #newHolName, #addHol';
+let unlocked = false, progUnlocked = false;
+const PROG_ONLY = ['design']; /* รหัสผู้บันทึกผลแก้ได้เฉพาะช่องเหล่านี้ */
+try { const s = sessionStorage.getItem('tl-unlock'); unlocked = s === PW_HASH; progUnlocked = unlocked || s === PW_PROG; } catch (e) {}
+function setText(el, t) { if (el.textContent !== t) el.textContent = t; }
+function applyLock() {
+  document.body.classList.toggle('unlocked', unlocked);
+  document.querySelectorAll(EDIT_SEL).forEach(el => { if (el.disabled !== !unlocked) el.disabled = !unlocked; });
+  document.querySelectorAll('#progTable input, #progTable textarea').forEach(el => { const ok = unlocked || (progUnlocked && PROG_ONLY.includes(el.dataset.m)); if (el.disabled !== !ok) el.disabled = !ok; });
+  if ($('pasteBox').readOnly !== !unlocked) $('pasteBox').readOnly = !unlocked;
+  const tb = $('pasteAppend').closest('.toolbar'); if (tb.hidden !== !unlocked) tb.hidden = !unlocked;
+  document.body.classList.toggle('prog-unlocked', progUnlocked);
+  setText($('lockState'), unlocked ? '🔓 โหมดแก้ไข · ปรับ Timeline และบันทึกผลได้' : progUnlocked ? '🔓 โหมดบันทึกผล · แก้ได้เฉพาะช่อง "แบบ" เท่านั้น' : '🔒 ดูอย่างเดียว · ต้องใส่รหัสก่อนแก้ไข');
+  setText($('lockBtn'), (unlocked || progUnlocked) ? 'ล็อกการแก้ไข' : 'ใส่รหัสเพื่อแก้ไข');
+  $('lockBtn').classList.toggle('primary', !(unlocked || progUnlocked));
+}
+new MutationObserver(applyLock).observe(document.querySelector('.wrap'), { childList: true, subtree: true });
+async function sha256(t) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function openPw() { $('pwBg').hidden = false; $('pwIn').value = ''; try { $('pwName').value = localStorage.getItem('tl-who') || ''; } catch (e) {} $('pwErr').textContent = ''; setTimeout(() => $('pwIn').focus(), 30); }
+function closePw() { $('pwBg').hidden = true; $('lockBtn').focus(); }
+$('lockBtn').addEventListener('click', () => {
+  if (unlocked || progUnlocked) { unlocked = false; progUnlocked = false; try { sessionStorage.removeItem('tl-unlock'); } catch (e) {} applyLock(); }
+  else openPw();
+});
+$('pwCancel').addEventListener('click', closePw);
+$('pwBg').addEventListener('click', e => { if (e.target === $('pwBg')) closePw(); });
+$('pwBg').addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closePw(); } });
+let pwBusy = false;
+$('pwForm').addEventListener('submit', async e => {
+  e.preventDefault(); if (pwBusy) return; pwBusy = true;
+  let ok = false, hv = ''; try { hv = await sha256($('pwIn').value.trim()); ok = hv === PW_HASH || hv === PW_PROG; } catch (err) { $('pwErr').textContent = 'เบราว์เซอร์นี้ตรวจรหัสไม่ได้ ลองเปิดด้วย Chrome หรือ Edge'; pwBusy = false; return; }
+  if (ok) {
+    unlocked = hv === PW_HASH; progUnlocked = true; try { sessionStorage.setItem('tl-unlock', hv); } catch (err) {}
+    { const nm = $('pwName').value.trim().slice(0, 40); if (nm) { try { localStorage.setItem('tl-who', nm); } catch (err) {} MYID = nm; } }
+    if (!unlocked) showTab('prog');
+    pwBusy = false; closePw(); applyLock();
+  } else {
+    $('pwErr').textContent = 'รหัสไม่ถูกต้อง'; $('pwIn').select();
+    const f = $('pwForm'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    setTimeout(() => { pwBusy = false; }, 700);
+  }
+});
+applyLock();
+
+/* ---- ผู้แก้ไข: เก็บเฉพาะ id แล้วดึงชื่อตอนแสดง ---- */
+var USER = null, MYID = null, NAMES = {}, PLAN_BY = '', PLAN_AT = null;
+function fmtWhen(ms) { const d = new Date(ms); return `${d.getDate()} ${TH_M[d.getMonth()]} ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} น.`; }
+function whoName(id) { return id ? (NAMES[id] || 'ไม่ระบุชื่อ') : ''; }
+function whoText(st, mk) {
+  const w = ((st && st.w) || {})[mk], t = ((st && st.t) || {})[mk];
+  if (!w && !t) return '';
+  return `✎ ${w ? whoName(w) : 'ไม่ระบุชื่อ'}${t ? ' · ' + fmtWhen(t) : ''}`;
+}
+function showPlanSync() {
+  setSync('ok', `☁️ ใช้ข้อมูลกลาง${PLAN_AT ? ` · อัปเดต ${fmtWhen(PLAN_AT.getTime())}` : ''}${PLAN_BY ? ` โดย ${whoName(PLAN_BY)}` : ''}`);
+}
+function stamp(key, mk) {
+  const o = (typeof PROG !== 'undefined' && PROG[key]) || {};
+  const w = Object.assign({}, o.w || {}), t = Object.assign({}, o.t || {});
+  if (MYID) w[mk] = MYID; else delete w[mk];
+  t[mk] = Date.now();
+  return { w, t };
+}
+async function refreshNames() {
+  if (!USER) return;
+  const ids = new Set();
+  if (typeof PROG !== 'undefined') Object.values(PROG).forEach(r => Object.values((r && r.w) || {}).forEach(i => i && ids.add(i)));
+  if (PLAN_BY) ids.add(PLAN_BY);
+  const need = [...ids].filter(i => !(i in NAMES));
+  if (!need.length) return;
+  let ps = null; try { ps = await USER.profiles(need); } catch (e) { ps = null; }
+  need.forEach(i => { NAMES[i] = (ps && ps[i] && ps[i].name) || ''; });
+  if (PLAN_BY && remoteReady) showPlanSync();
+  renderProgress(false); if (typeof drawerTier === 'string') renderDrawer();
+}
+(async () => {
+  try { USER = await window.claude?.use?.('user'); } catch (e) { USER = null; }
+  if (!USER) return;
+  try { MYID = await USER.id(); } catch (e) { MYID = null; }
+  refreshNames();
+})();
+
+/* ---- ข้อมูลกลาง: ทุกเครื่องเห็นข้อมูลชุดเดียวกัน ---- */
+var dbRef = null, remoteReady = false, applying = false, lastSent = '', pushT = null, armPush = null;
+const pick = () => ({ fy: S.fy, start: S.start, dead: S.dead, hols: S.hols, days: S.days, projects: S.projects });
+const tnow = () => { const d = new Date(); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')} น.`; };
+function setSync(s, t) { const el = $('syncState'); if (!el) return; el.dataset.s = s; el.textContent = t; }
+function applyRemote(d) {
+  if (!d || !Array.isArray(d.days) || d.days.length !== STEPS.length || !Array.isArray(d.days[0]) || d.days[0].length !== TIERS.length || !Array.isArray(d.projects) || !Array.isArray(d.hols)) return false;
+  applying = true;
+  try {
+    S.fy = String(d.fy || S.fy); S.start = d.start || S.start; S.dead = d.dead || S.dead;
+    S.hols = d.hols.map(h => [String(h[0]), String(h[1] || '')]);
+    S.days = d.days.map(r => r.map(v => Math.max(0, Math.min(60, Math.round(+v || 0)))));
+    S.projects = d.projects.map(p => ({ unit: String(p.unit || ''), id: String(p.id || ''), name: String(p.name || ''), km: String(p.km || ''), amt: +p.amt || 0 }));
+    renderSteps(); renderHols(); update(true);
+  } finally { applying = false; }
+  return true;
+}
+function pushNow(force) {
+  if (!dbRef || (!remoteReady && !force)) return;
+  const body = JSON.stringify(pick());
+  if (body === lastSent && !force) return;
+  lastSent = body;
+  setSync('wait', 'กำลังบันทึกข้อมูลกลาง…');
+  dbRef.set(Object.assign(JSON.parse(body), { updatedAt: Date.now(), by: MYID || '' }))
+    .then(() => { remoteReady = true; setSync('ok', `☁️ ข้อมูลกลาง · บันทึกแล้ว ${tnow()}`); })
+    .catch(() => { lastSent = ''; setSync('err', 'บันทึกข้อมูลกลางไม่สำเร็จ · รหัสนี้ไม่มีสิทธิ์ หรือเชื่อมต่อไม่ได้ การแก้นี้อยู่ในเครื่องนี้เท่านั้น'); });
+}
+function schedulePush() {
+  if (applying || !dbRef || !remoteReady || !unlocked) return;
+  clearTimeout(pushT); pushT = setTimeout(() => pushNow(false), 250);
+}
+$('pushAll').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains('arm')) { b.classList.add('arm'); b.textContent = 'กดอีกครั้งเพื่อแทนที่ข้อมูลกลาง'; clearTimeout(armPush); armPush = setTimeout(() => { b.classList.remove('arm'); b.textContent = 'ใช้ข้อมูลในเครื่องนี้เป็นข้อมูลกลาง'; }, 4000); return; }
+  clearTimeout(armPush); b.classList.remove('arm'); b.textContent = 'ใช้ข้อมูลในเครื่องนี้เป็นข้อมูลกลาง';
+  if (!dbRef) { setSync('local', 'ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ข้อมูลกลาง จึงบันทึกข้อมูลกลางไม่ได้'); return; }
+  pushNow(true);
+});
+$('pushAll').hidden = true;
+(async () => {
+  const giveUp = setTimeout(() => { if (!remoteReady) setSync('local', 'เชื่อมต่อข้อมูลกลางไม่ได้ · แสดงข้อมูลในเครื่องนี้'); }, 10000);
+  let db = null;
+  try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
+  if (!db) { clearTimeout(giveUp); setSync('local', 'ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ข้อมูลกลาง · แสดงข้อมูลในเครื่องนี้'); return; }
+  dbRef = db.doc('plan/main');
+  $('pushAll').hidden = false;
+  dbRef.onSnapshot(snap => {
+    const cached = !!(snap.metadata && snap.metadata.fromCache);
+    if (snap.exists) {
+      clearTimeout(giveUp);
+      const d = snap.data();
+      const body = JSON.stringify({ fy: d.fy, start: d.start, dead: d.dead, hols: d.hols, days: d.days, projects: d.projects });
+      if (body !== JSON.stringify(pick())) applyRemote(d);
+      lastSent = JSON.stringify(pick());
+      if (!cached) remoteReady = true;
+      const at = d.updatedAt ? new Date(d.updatedAt) : null;
+      PLAN_AT = at; PLAN_BY = typeof d.by === 'string' ? d.by : ''; showPlanSync(); refreshNames();
+    } else if (!cached) {
+      clearTimeout(giveUp);
+      remoteReady = false;
+      setSync('empty', 'ยังไม่มีข้อมูลกลาง · ปลดล็อกแล้วกด "ใช้ข้อมูลในเครื่องนี้เป็นข้อมูลกลาง"');
+    }
+  }, () => { clearTimeout(giveUp); setSync('local', 'อ่านข้อมูลกลางไม่ได้ · แสดงข้อมูลในเครื่องนี้'); });
+})();
+
+/* ---- บันทึกผลการดำเนินงานจริง เทียบแผน ---- */
+var PROG = {}, progDb = null, progT = {};
+const PKEY = 'tl-progress-v1';
+const MS = [
+  { k: 'agree', n: 'เห็นชอบ', p: r => r.steps[0] && r.steps[0].b },
+  { k: 'pplan', n: 'ประกาศแผน', p: r => r.steps[0] && r.steps[0].b },
+  { k: 'plan', n: 'เล่มแผน', p: r => r.steps[0] && r.steps[0].b },
+  { k: 'planf', n: 'ไฟล์เล่มแผน', p: r => r.steps[0] && r.steps[0].b },
+  { k: 'design', n: 'แบบ', p: r => r.steps[0] && r.steps[0].b },
+  { k: 'tor', n: 'ร่าง TOR', p: r => r.steps[0] && r.steps[0].b },
+  { k: 'req', n: 'ขออนุมัติ<br>ดำเนินการ', t: 'ขออนุมัติดำเนินการ', p: r => r.steps[0] && r.steps[0].b },
+  { k: 'price', n: 'ราคากลาง', p: r => r.steps[1] && r.steps[1].b },
+  { k: 'preq', n: 'ขออนุมัติ<br>ราคากลาง', t: 'ขออนุมัติราคากลาง', p: r => r.steps[1] && r.steps[1].b },
+  { k: 'draft', n: 'ขึ้นร่าง TOR', p: r => r.steps[2] && r.steps[2].a },
+  { k: 'ann', n: 'ประกาศ', p: r => r.steps[4] && r.steps[4].a },
+  { k: 'bid', n: 'เสนอราคา', p: r => r.steps[5] && r.steps[5].a },
+  { k: 'eval', n: 'พิจารณาผล', p: r => r.steps[6] && r.steps[6].b },
+  { k: 'accept', n: 'ขอความเห็นชอบ<br>รับราคา', t: 'ขอความเห็นชอบรับราคา', p: r => r.steps[6] && r.steps[6].b },
+  { k: 'win', n: 'ประกาศผู้ชนะ', p: r => r.steps[7] && r.steps[7].b },
+  { k: 'appeal', n: 'ครบกำหนด<br>อุทธรณ์', t: 'ครบกำหนดอุทธรณ์', p: r => r.steps[8] && r.steps[8].b },
+  { k: 'call', n: 'เรียกลงนาม', p: r => r.steps[9] && r.steps[9].a },
+  { k: 'sign', n: 'ลงนามในสัญญา', p: r => r.sign },
+];
+const MC = ['#2563eb', '#0891b2', '#7c3aed', '#db2777', '#ea580c', '#16a34a', '#ca8a04', '#0d9488', '#9333ea', '#dc2626', '#4f46e5', '#65a30d', '#be123c', '#0284c7', '#a16207', '#c026d3', '#15803d', '#e11d48'];
+function fitNote(t) { if (!t) return; if (!t.offsetParent) { t.style.height = ''; return; } t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+function renderStepDrawer(j) {
+  const m = MS[j]; if (!m || !lastR) return;
+  const nm = m.t || m.n.replace(/<br>/g, ' ');
+  const done = [], ov = [], wait = [];
+  S.projects.forEach((p, k) => {
+    const st = projStatus(p); if (!st) return;
+    const v = st.rec[m.k], pl = m.p(st.r), note = (st.notes || {})[m.k] || '';
+    const it = { p, k, v, pl, note, st };
+    if (isoOK(v)) { it.d = pl != null ? wdiff(toDN(v), pl) : null; done.push(it); }
+    else if (pl != null && pl < st.today) { it.late = countW(pl + 1, st.today); ov.push(it); }
+    else wait.push(it);
+  });
+  ov.sort((a, b) => b.late - a.late); done.sort((a, b) => (a.v < b.v ? -1 : a.v > b.v ? 1 : 0));
+  const tot = done.length + ov.length + wait.length;
+  const head = p => `${p.unit ? uchip(p.unit) : ''}<b style="font-weight:500">${esc(p.name)}</b>`;
+  const idl = p => (p.id && p.id !== '-' ? `ID ${esc(p.id)} · ` : '') + `${Number(p.amt || 0).toLocaleString('en-US')} บาท`;
+  const noteH = n => n ? `<div class="sdn">⚠ ${esc(n)}</div>` : '';
+  const item = (it, extra) => `<div class="sditem">${it.k + 1}. ${head(it.p)}<div class="sdm">${extra}<span>${idl(it.p)}</span></div>${noteH(it.note)}</div>`;
+  const sec = (cls, title, list, fn, empty) => `<div class="sdgrp"><h3 class="${cls}">${title} <span class="cnt">${list.length}</span></h3>${list.length ? list.map(fn).join('') : `<span class="hint">${empty}</span>`}</div>`;
+  $('drTitle').innerHTML = `<span style="color:${MC[j % MC.length]}">${j + 1}.</span> ${esc(nm)}`;
+  $('drSub').innerHTML = `เสร็จแล้ว <b>${done.length}</b> / ${tot} โครงการ${ov.length ? ` · <span class="bad-t">เลยแผน ${ov.length}</span>` : ''}`;
+  const H_ov =
+    sec('ov', 'เลยกำหนดแผนแล้ว ยังไม่เสร็จ', ov, it => item(it, `<span class="mb late">เลย ${it.late} วันทำการ</span><span>แผน ${thDate(it.pl)}</span>`), 'ไม่มี');
+  const H_wait = sec('', 'ยังไม่ถึงกำหนดแผน', wait, it => item(it, `<span>แผน ${it.pl != null ? thDate(it.pl) : '–'}</span>`), 'ไม่มี');
+  const H_ok = sec('ok', 'เสร็จแล้ว', done, it => item(it, `<b>✓ ${thDate(toDN(it.v))}</b>${whoText(it.st, m.k) ? `<span class="who">${esc(whoText(it.st, m.k))}</span>` : ''}${it.d == null ? '' : it.d > 0 ? `<span class="mb late">ช้า ${it.d}</span>` : it.d < 0 ? `<span class="mb ok">เร็ว ${-it.d}</span>` : '<span class="mb ok">ตรงแผน</span>'}`), 'ยังไม่มีโครงการที่เสร็จขั้นนี้');
+  $('drBody').innerHTML = H_ok + H_ov + H_wait;
+}
+$('stepSum').addEventListener('click', e => {
+  const b = e.target.closest('button.sc'); if (!b) return;
+  drawerTier = 'S' + b.dataset.j; lastFocus = b; renderDrawer();
+  $('scrim').hidden = false; $('drawer').hidden = false;
+  requestAnimationFrame(() => { $('scrim').classList.add('on'); $('drawer').classList.add('on'); $('drClose').focus(); });
+});
+function todayDN() { const d = new Date(); return toDN(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`); }
+function pkey(p) {
+  const id = String(p.id || '').trim();
+  if (id && id !== '-' && /^[\w.-]+$/.test(id)) return 'id_' + id;
+  let h = 5381; const s = String(p.name || ''); for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return 'n_' + h.toString(36);
+}
+const wdiff = (a, p) => a > p ? countW(p + 1, a) : a < p ? -countW(a + 1, p) : 0;
+const isoOK = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
+function projStatus(p) {
+  const i = tierOf(p.amt); if (i < 0 || !lastR) return null;
+  const r = lastR[i], rec = (PROG[pkey(p)] || {}).d || {}, notes = (PROG[pkey(p)] || {}).n || {}, today = todayDN();
+  let lastDone = -1, overdue = null;
+  MS.forEach((m, j) => { if (isoOK(rec[m.k])) lastDone = j; });
+  for (let j = lastDone + 1; j < MS.length; j++) { const pl = MS[j].p(r); if (pl != null && pl < today && !isoOK(rec[MS[j].k])) { overdue = { j, days: countW(pl + 1, today) }; break; } }
+  let delay = null; if (lastDone >= 0) { const pl = MS[lastDone].p(r); if (pl != null) delay = wdiff(toDN(rec[MS[lastDone].k]), pl); }
+  return { r, rec, notes, lastDone, overdue, delay, today, w: (PROG[pkey(p)] || {}).w || {}, t: (PROG[pkey(p)] || {}).t || {} };
+}
+function cellInfo(m, r, rec, today) {
+  const pl = m.p(r), v = rec[m.k];
+  if (isoOK(v) && pl != null) { const d = wdiff(toDN(v), pl); return { cls: '', badge: d > 0 ? `<span class="mb late">ช้า ${d}</span>` : d < 0 ? `<span class="mb ok">เร็ว ${-d}</span>` : '<span class="mb ok">ตรงแผน</span>' }; }
+  if (!isoOK(v) && pl != null && pl < today) return { cls: 'over', badge: `<span class="mb over">เลย ${countW(pl + 1, today)}</span>` };
+  return { cls: '', badge: '' };
+}
+function statusHTML(st) {
+  if (!st) return '<span class="hint">ใส่วงเงิน</span>';
+  let h = st.lastDone >= 0 ? `ล่าสุด: <b>${MS[st.lastDone].t || MS[st.lastDone].n}</b>${st.delay > 0 ? ` <span class="mb late">ช้า ${st.delay}</span>` : st.delay != null ? ` <span class="mb ok">${st.delay < 0 ? 'เร็ว ' + (-st.delay) : 'ตรงแผน'}</span>` : ''}` : '<span class="hint">ยังไม่บันทึก</span>';
+  if (st.overdue) h += `<br>ค้าง: ${MS[st.overdue.j].t || MS[st.overdue.j].n} <span class="mb over">เลย ${st.overdue.days}</span>`;
+  const noteJ = st.overdue ? st.overdue.j : (st.lastDone + 1 < MS.length ? st.lastDone + 1 : st.lastDone);
+  const why = (st.notes || {})[MS[noteJ] && MS[noteJ].k] || (st.lastDone >= 0 ? (st.notes || {})[MS[st.lastDone].k] : '');
+  if (why) h += `<small class="why">หมายเหตุ: ${esc(why)}</small>`;
+  return h;
+}
+function renderProgress(force) {
+  if (typeof PROG === 'undefined' || !lastR) return;
+  const tbl = $('progTable'); if (!tbl) return;
+  let done = 0, late = 0, over = 0, none = 0, recs = 0;
+  const rows = S.projects.map(p => { const st = projStatus(p); if (st) { if (isoOK(st.rec.sign)) done++; if (st.lastDone >= 0) recs++; else none++; if ((st.delay || 0) > 0) late++; if (st.overdue) over++; } return st; });
+  $('bProg').textContent = `${recs}/${S.projects.length}`;
+  if ($('pane-prog').hidden && !force) return;
+  $('progSum').innerHTML = `<span class="g">ลงนามแล้ว ${done}</span><span>บันทึกแล้ว ${recs} โครงการ</span><span class="r">ขั้นล่าสุดช้ากว่าแผน ${late}</span><span class="w">มีขั้นเลยกำหนดแผน ${over}</span><span>ยังไม่เริ่มบันทึก ${none}</span>`;
+  { const valid = rows.filter(Boolean), tot = valid.length;
+    $('stepSum').innerHTML = MS.map((m, j) => {
+      let done = 0, cur = 0, ov = 0;
+      valid.forEach(st => { if (isoOK(st.rec[m.k])) done++; else { const pl = m.p(st.r); if (pl != null && pl < st.today) ov++; } if (st.lastDone === j) cur++; });
+      const pct = tot ? Math.round(done / tot * 100) : 0;
+      return `<button type="button" class="sc" data-j="${j}" style="--c:${MC[j % MC.length]}"><div class="sch"><span class="mn">${j + 1}</span><span>${esc(m.t || m.n.replace(/<br>/g, ' '))}</span></div><div class="scn"><b>${done}</b>/ ${tot} โครงการที่เสร็จแล้ว</div><div class="bar" title="${pct}%"><i style="width:${pct}%"></i></div><div class="scs">${cur ? `<span class="cur">อยู่ขั้นนี้ ${cur}</span>` : ''}<span>ยังไม่เสร็จ ${tot - done}</span>${ov ? `<span class="ov">เลยแผน ${ov}</span>` : ''}</div><span class="scmore">ดูรายชื่อโครงการ →</span></button>`;
+    }).join(''); }
+  const ae = document.activeElement;
+  if (!force && ae && tbl.contains(ae) && tbl.rows.length === S.projects.length + 1) {
+    S.projects.forEach((p, k) => { const st = rows[k]; if (!st) return;
+      MS.forEach((m, j) => { const inp = $(`pg_${k}_${j}`); if (!inp) return; if (inp !== ae) inp.value = st.rec[m.k] || ''; const ci = cellInfo(m, st.r, st.rec, st.today); const td = inp.parentElement; const nv = (st.notes || {})[m.k] || ''; td.className = 'mc ' + ci.cls + (nv ? ' has-note' : ''); td.querySelector('.bd').innerHTML = ci.badge; const ta = $(`pt_${k}_${j}`); if (ta && ta !== ae && ta.value !== nv) { ta.value = nv; fitNote(ta); } const we = $(`pw_${k}_${j}`); if (we) { const wt = whoText(st, m.k); if (we.textContent !== wt) we.textContent = wt; } });
+      $(`pst_${k}`).innerHTML = statusHTML(st); });
+    return;
+  }
+  let h = `<thead><tr><th class="pj">โครงการ</th>${MS.map((m, j) => `<th class="mh" style="--c:${MC[j % MC.length]}"><span class="mn">${j + 1}</span>${m.n}</th>`).join('')}<th class="l">สถานะ</th></tr></thead><tbody>`;
+  S.projects.forEach((p, k) => {
+    const st = rows[k];
+    h += `<tr data-k="${k}"><td class="pj" style="--u:${unitColor(p.unit) || 'transparent'}"><span class="pjn" title="${esc(p.name)}">${p.unit ? uchip(p.unit) : ''}${k + 1}. ${esc(p.name)}</span><small>${p.id && p.id !== '-' ? 'ID ' + esc(p.id) + ' · ' : ''}${Number(p.amt || 0).toLocaleString('en-US')} บาท</small></td>`;
+    MS.forEach((m, j) => {
+      if (!st) { h += '<td class="mc">–</td>'; return; }
+      const pl = m.p(st.r), ci = cellInfo(m, st.r, st.rec, st.today);
+      h += `<td class="mc ${ci.cls}${(st.notes || {})[m.k] ? ' has-note' : ''}" style="--c:${MC[j % MC.length]}"><input type="date" id="pg_${k}_${j}" data-k="${k}" data-m="${m.k}" value="${esc(st.rec[m.k] || '')}" aria-label="${esc(m.t || m.n)} โครงการลำดับ ${k + 1}"><span class="pl">แผน ${pl != null ? thDate(pl, false) : '–'}</span><span class="bd">${ci.badge}</span><span class="who" id="pw_${k}_${j}">${esc(whoText(st, m.k))}</span><textarea class="note" id="pt_${k}_${j}" data-k="${k}" data-m="${m.k}" rows="1" placeholder="หมายเหตุ / ปัญหา" aria-label="หมายเหตุ ${esc(m.t || m.n)} โครงการลำดับ ${k + 1}">${esc((st.notes || {})[m.k] || '')}</textarea></td>`;
+    });
+    h += `<td class="st" id="pst_${k}">${statusHTML(st)}</td></tr>`;
+  });
+  tbl.innerHTML = h + '</tbody>';
+  tbl.querySelectorAll('input[type="date"]').forEach(inp => inp.addEventListener('change', e => {
+    const p = S.projects[+e.target.dataset.k]; if (!p) return;
+    const key = pkey(p), mk = e.target.dataset.m, v = e.target.value;
+    const rec = Object.assign({}, (PROG[key] || {}).d || {});
+    if (isoOK(v)) rec[mk] = v; else delete rec[mk];
+    PROG[key] = Object.assign({ d: rec, n: Object.assign({}, (PROG[key] || {}).n || {}), name: p.name }, stamp(key, mk));
+    markPending(key, 'd', mk, isoOK(v) ? v : '');
+    renderProgress(false); saveProg(key);
+  }));
+  tbl.querySelectorAll('textarea.note').forEach(ta => ta.addEventListener('change', e => {
+    const p = S.projects[+e.target.dataset.k]; if (!p) return;
+    const key = pkey(p), mk = e.target.dataset.m, v = e.target.value.trim().slice(0, 500);
+    const n = Object.assign({}, (PROG[key] || {}).n || {});
+    if (v) n[mk] = v; else delete n[mk];
+    PROG[key] = Object.assign({ d: Object.assign({}, (PROG[key] || {}).d || {}), n, name: p.name }, stamp(key, mk));
+    markPending(key, 'n', mk, v);
+    renderProgress(false); saveProg(key);
+  }));
+  tbl.querySelectorAll('textarea.note').forEach(t => t.addEventListener('input', () => fitNote(t)));
+  applySearch();
+  tbl.querySelectorAll('textarea.note').forEach(fitNote);
+}
+function saveProg(key) {
+  lastLocalEdit = Date.now();
+  try { localStorage.setItem(PKEY, JSON.stringify(PROG)); } catch (e) {}
+  if (!progDb) { $('progMsg').textContent = 'บันทึกไว้ในเครื่องนี้ (ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ข้อมูลกลาง)'; return; }
+  clearTimeout(progT[key]);
+  progT[key] = setTimeout(() => {
+    const rec = PROG[key] || { d: {} }, pt = PENDING[key] || {}, full = FULLSAVE[key]; delete PENDING[key]; delete FULLSAVE[key];
+    const ref = progDb.doc('progress/' + key);
+    const whole = { d: rec.d || {}, n: rec.n || {}, w: rec.w || {}, t: rec.t || {}, by: MYID || '', name: rec.name || '', updatedAt: Date.now() };
+    const patch = { by: MYID || '', name: rec.name || '', updatedAt: Date.now() };
+    ['d', 'n', 'w', 't'].forEach(f => { if (pt[f] && Object.keys(pt[f]).length) patch[f] = pt[f]; });
+    /* ส่งเฉพาะช่องที่แก้ (update = merge) ไม่เขียนทับทั้งเอกสาร กันเครื่องที่ถือข้อมูลเก่าลบสิ่งที่คนอื่นกรอก */
+    (full ? ref.set(whole) : ref.get().then(s => s.exists ? ref.update(patch) : ref.set(whole)))
+      .then(() => { $('progMsg').textContent = `☁️ บันทึกผลเข้าข้อมูลกลางแล้ว ${tnow()}`; })
+      .catch(() => { $('progMsg').textContent = 'บันทึกเข้าข้อมูลกลางไม่สำเร็จ · รหัสนี้ไม่มีสิทธิ์แก้ช่องนี้ หรือเชื่อมต่อไม่ได้ (บันทึกไว้ในเครื่องนี้แล้ว)'; });
+  }, 120);
+}
+(() => {
+  const a = $('fStep'), s = $('fStat'); if (!a || !s) return;
+  a.innerHTML = '<option value="">ทุกขั้นตอน</option>' + MS.map((m, j) => `<option value="${j}">${j + 1}. ${esc(m.t || m.n.replace(/<br>/g, ' '))}</option>`).join('');
+  a.addEventListener('change', () => {
+    FS = a.value; s.disabled = FS === '';
+    if (FS === '') { FSS = 'all'; s.value = 'all'; } else if (FSS === 'all') { FSS = 'todo'; s.value = 'todo'; }
+    applySearch();
+    if (FS !== '') { const th = $('progTable').querySelectorAll('thead th')[+FS + 1]; const sc = th && th.closest('.prog-scroll'); if (th && sc) sc.scrollTo({ left: Math.max(0, th.offsetLeft - sc.clientWidth / 2 + th.offsetWidth / 2), behavior: 'smooth' }); }
+  });
+  s.addEventListener('change', () => { FSS = s.value; applySearch(); });
+  const a2 = $('fStep2'), s2 = $('fStat2');
+  a2.innerHTML = '<option value="">เงื่อนไขที่ 2 (ไม่ใช้)</option>' + MS.map((m, j) => `<option value="${j}">${j + 1}. ${esc(m.t || m.n.replace(/<br>/g, ' '))}</option>`).join('');
+  a2.addEventListener('change', () => { FS2 = a2.value; s2.disabled = FS2 === ''; applySearch(); });
+  s2.addEventListener('change', () => { FSS2 = s2.value; applySearch(); });
+  const ix = k => MS.findIndex(m => m.k === k);
+  const PRE = [
+    ['เห็นชอบแล้ว แต่แบบยังไม่มา', 'agree', 'done', 'design', 'todo'],
+    ['เห็นชอบแล้ว แต่เล่มแผนยังไม่มา', 'agree', 'done', 'plan', 'todo'],
+    ['แบบมาแล้ว แต่ยังไม่มีราคากลาง', 'design', 'done', 'price', 'todo'],
+  ].filter(x => ix(x[1]) >= 0 && ix(x[3]) >= 0);
+  $('fPresets').innerHTML = '<span class="hint">ตัวกรองด่วน:</span>' + PRE.map((x, i) => `<button type="button" class="fchip" data-i="${i}">${esc(x[0])}</button>`).join('');
+  $('fPresets').querySelectorAll('.fchip').forEach(b => b.addEventListener('click', () => { const x = PRE[+b.dataset.i]; setFilter(String(ix(x[1])), x[2], String(ix(x[3])), x[4]); }));
+})();
+function setFilter(f1, s1, f2, s2v) {
+  FS = f1; FSS = f1 === '' ? 'all' : s1; FS2 = f2; FSS2 = s2v || 'todo';
+  const a = $('fStep'), s = $('fStat'), a2 = $('fStep2'), s2 = $('fStat2');
+  if (a) a.value = FS; if (s) { s.value = FSS; s.disabled = FS === ''; }
+  if (a2) a2.value = FS2; if (s2) { s2.value = FSS2; s2.disabled = FS2 === ''; }
+  applySearch();
+}
+try { PROG = JSON.parse(localStorage.getItem(PKEY) || '{}') || {}; } catch (e) { PROG = {}; }
+renderProgress(false);
+(async () => {
+  let db = null; try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
+  if (!db) return;
+  progDb = db;
+  db.collection('progress').onSnapshot(qs => {
+    const m = {};
+    (qs.docs || []).forEach(s => { const id = s.id || (s.ref && s.ref.id); const d = s.data(); if (id && d) m[id] = { d: Object.assign({}, d.d || {}), n: Object.assign({}, d.n || {}), w: Object.assign({}, d.w || {}), t: Object.assign({}, d.t || {}), name: d.name || '' }; });
+    if (qs.metadata && qs.metadata.fromCache && !Object.keys(m).length) return;
+    PROG = m; try { localStorage.setItem(PKEY, JSON.stringify(PROG)); } catch (e) {}
+    renderProgress(false); refreshNames(); markPulled();
+  }, () => {});
+})();
+/* ---- ดึงข้อมูลล่าสุด: กดปุ่ม · กลับมาที่หน้านี้ · ทุก 15 วินาทีขณะเปิดหน้าไว้ ---- */
+var lastLocalEdit = 0, pulling = false, lastPull = 0, PENDING = {}, FULLSAVE = {};
+function markPending(key, f, mk, val) {
+  const o = PENDING[key] || (PENDING[key] = {});
+  (o[f] = o[f] || {})[mk] = val;
+  const r = (typeof PROG !== 'undefined' && PROG[key]) || {};
+  if ((r.w || {})[mk]) (o.w = o.w || {})[mk] = r.w[mk];
+  if ((r.t || {})[mk]) (o.t = o.t || {})[mk] = r.t[mk];
+}
+function markPulled() { lastPull = Date.now(); const el = $('pullAt'); if (el) el.textContent = `ข้อมูลล่าสุด ${tnow()}`; }
+function mapProg(qs) { const m = {}; (qs.docs || []).forEach(s => { const id = s.id || (s.ref && s.ref.id); const d = s.data(); if (id && d) m[id] = { d: Object.assign({}, d.d || {}), n: Object.assign({}, d.n || {}), w: Object.assign({}, d.w || {}), t: Object.assign({}, d.t || {}), name: d.name || '' }; }); return m; }
+async function pullNow(manual) {
+  if (pulling) return; pulling = true;
+  const btn = $('pullBtn'); if (manual && btn) { btn.disabled = true; btn.textContent = '⏳ กำลังดึงข้อมูล…'; }
+  try {
+    if (!progDb) { if (manual) $('progMsg').textContent = 'ยังไม่ได้ตั้งค่าเซิร์ฟเวอร์ข้อมูลกลาง จึงดึงข้อมูลไม่ได้'; }
+    else {
+      if (Date.now() - lastLocalEdit > 2500) {
+        const qs = await progDb.collection('progress').get();
+        const m = mapProg(qs);
+        if (Object.keys(m).length || !(qs.metadata && qs.metadata.fromCache)) { PROG = m; try { localStorage.setItem(PKEY, JSON.stringify(PROG)); } catch (e) {} renderProgress(false); refreshNames(); }
+      }
+      if (dbRef && !unlocked && !applying) {
+        const snap = await dbRef.get();
+        if (snap.exists) { const d = snap.data(); const body = JSON.stringify({ fy: d.fy, start: d.start, dead: d.dead, hols: d.hols, days: d.days, projects: d.projects }); if (body !== JSON.stringify(pick())) applyRemote(d); lastSent = JSON.stringify(pick()); }
+      }
+      markPulled();
+      if (manual) $('progMsg').textContent = `🔄 ดึงข้อมูลล่าสุดแล้ว ${tnow()}`;
+    }
+  } catch (e) { if (manual) $('progMsg').textContent = 'ดึงข้อมูลไม่สำเร็จ ลองกดอีกครั้ง'; }
+  if (btn) { btn.disabled = false; btn.textContent = '🔄 ดึงข้อมูลล่าสุด'; }
+  pulling = false;
+}
+$('pullBtn').addEventListener('click', () => pullNow(true));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullNow(false); });
+window.addEventListener('focus', () => { if (Date.now() - lastPull > 3000) pullNow(false); });
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastPull > 12000) pullNow(false); }, 15000);
+</script>
+
+
+
+</body></html>
