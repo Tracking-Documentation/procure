@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">354</span> · <span id="appDate">24 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">355</span> · <span id="appDate">24 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='354',APP_DATE='24 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='355',APP_DATE='24 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -4561,13 +4561,18 @@ const LED_FILES=['led-guideline-drawing.pdf','led-design-install-guideline.pdf',
 /* เอกสารอ้างอิงงานไฟ LED แยกเป็นแผ่น — ๑ ฉบับ ๑ แผ่น (ปก/หน้าแรกของเอกสาร พร้อม QR ดาวน์โหลด) ตามลำดับข้อย่อย (๓)–(๖) ของข้อ ๑.๑
    ปกฉบับทางการอยู่ใน led/cover-*.jpg (QR บนปกเป็นของกรม) · ฉบับที่ไม่มีปก (๕) สร้างปกให้ พร้อม QR ไปยังไฟล์ใน led/ */
 const LED_COVERS=['led/cover-memo.jpg','led/cover-guide.jpg','led/cover-supervision.jpg','led/cover-qc.jpg'].map(f=>f+'?q=drive1');
+/* หมายเหตุท้ายเอกสารแนบแบบ QR Code — ผลทางกฎหมายของเอกสารที่เข้าถึงผ่าน QR (ผู้ใช้อนุมัติถ้อยคำ แบบที่ ๑ — 24 ธ.ค. 2569) */
+const QR_NOTE=`<div class="qr-note" style="margin:4mm 2mm 0;border:.6pt solid #000;border-radius:1.5mm;padding:2.2mm 3.5mm;font-size:12px;line-height:1.5;text-align:justify;text-justify:inter-character">`+
+ `<b><u>หมายเหตุ</u></b>&ensp;เพื่อเป็นการประหยัดทรัพยากรและงบประมาณแผ่นดิน และเป็นไปตามแนวทางการปฏิบัติราชการทางอิเล็กทรอนิกส์ เอกสารแนบท้ายรายการนี้จึงจัดทำในรูปแบบคิวอาร์โค้ด (QR Code) ซึ่งเชื่อมโยงไปยังข้อมูลอิเล็กทรอนิกส์ของเอกสารฉบับสมบูรณ์ ให้ถือว่าเอกสารที่เข้าถึงได้จากคิวอาร์โค้ดดังกล่าวเป็นส่วนหนึ่งของเอกสารประกวดราคาและสัญญานี้ มีผลผูกพันเช่นเดียวกับการแนบเอกสารฉบับเต็ม ทั้งนี้ ตามพระราชบัญญัติว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๔๔ และพระราชบัญญัติการปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. ๒๕๖๕`+
+ `<div style="text-indent:8mm;margin-top:1mm">ผู้ยื่นข้อเสนอหรือผู้รับจ้างมีหน้าที่ตรวจสอบและศึกษาเอกสารดังกล่าวให้เข้าใจโดยละเอียด และจะยกเหตุว่าไม่ได้รับหรือไม่สามารถเข้าถึงเอกสารมาเป็นข้ออ้างไม่ได้ หากไม่สามารถเข้าถึงเอกสารได้ ให้ติดต่อขอรับเอกสารฉบับเต็มได้ที่แขวงทางหลวงกระบี่ในวันและเวลาราชการ</div>`+
+ `<div style="text-indent:8mm;margin-top:1mm">หากข้อความในเอกสารที่เข้าถึงจากคิวอาร์โค้ดขัด แย้ง หรือไม่ตรงกับต้นฉบับของกรมทางหลวง ให้ถือตามต้นฉบับของกรมทางหลวงเป็นสำคัญ</div></div>`;
 function repBxLedPages(p){const no=bidNoOf(p,/แบบแนะนำไฟฟ้าส่องสว่าง|แนวทางปฏิบัติสำหรับงานออกแบบและติดตั้งไฟฟ้าแสงสว่าง/,'๑.๑');const F=letterFont();
   const L=bidList(p)||[];const t=(L.find(x=>x.no===no)||{}).t||'';
   const sub=d=>{const k=d.slice(0,24).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const m=t.match(new RegExp('\\(([๐-๙]+)\\)\\s*'+k));return m?' ('+m[1]+')':''};
   const head=d=>`<div class="c">เอกสารแนบท้ายเอกสารประกวดราคาอิเล็กทรอนิกส์ ข้อ ${no}${sub(d)}</div>`;
   return LED_DOCS.map((d,i)=>{const img=LED_COVERS[i];
     if(img)return `<div class="paper ev anx bx${wm()}" style="--lf:${esc(F.lf)};--ls:${F.ls}">${head(d)}
-      <div class="c" style="margin-top:3mm"><img src="${img}" alt="${esc(d.slice(0,60))}" style="display:block;margin:0 auto;max-width:100%;max-height:232mm;object-fit:contain"></div>${bxSigHtml(p)}</div>`;
+      <div class="c" style="margin-top:3mm"><img src="${img}" alt="${esc(d.slice(0,60))}" style="display:block;margin:0 auto;max-width:100%;max-height:192mm;object-fit:contain;border:.4pt solid #bbb"></div>${QR_NOTE}${bxSigHtml(p)}</div>`;
     const u=(LED_URLS[i]||'')||LED_BASE+LED_FILES[i];const q=qrImg(u,4);
     return `<div class="paper ev anx bx${wm()}" style="--lf:${esc(F.lf)};--ls:${F.ls}">${head(d)}
      <div class="c" style="margin-top:40mm"><img src="doh-seal.png" alt="ตรากรมทางหลวง" style="width:48mm;height:48mm;object-fit:contain"></div>
