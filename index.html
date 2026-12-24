@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">352</span> · <span id="appDate">24 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">353</span> · <span id="appDate">24 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='352',APP_DATE='24 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='353',APP_DATE='24 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -4425,7 +4425,7 @@ function repBxCredit(p){const no=bidNoOf(p,/หนังสือรับรอ
 /* --- ๑.๑๒ รายการงานและเงื่อนไขความชำรุดบกพร่อง --- */
 /* มีงานไฟฟ้าแสงสว่าง/ไฟสัญญาณ (แบบหมายเหตุงานไฟฟ้า หรือ BOQ มีเสา/ดวงโคม/ไฟสัญญาณ/สายไฟ) → มีหมวดรับประกัน ๓ ปี */
 function bxElec(p){return anxKind(p)==='light'||(p.items||[]).some(i=>i.kind==='item'&&/ไฟฟ้า|ไฟสัญญาณ|ดวงโคม|เสาไฟ|POLE|LAMP|LUMINAIRE|LED|สายไฟ|CABLE/i.test(i.name||''))}
-function repBxWarranty(p){const no=bidNoOf(p,/ความชำรุดบกพร่อง/,'๑.๑๒');const w=warrantyOf(p)||2;
+function repBxWarranty(p){const no=bidNoOf(p,/ความชำรุดบกพร่อง/,'๑.๑๒');const w=2;/* ข้อ ๑ ตามแบบของกรมฯ = ๒ ปีคงที่ ไม่อิงระยะประกันใน TOR (ผู้ใช้กำหนด 24 ธ.ค. 2569) */
   const one=['งานคันทางดิน (ถนนดิน)','งานผิวทางลูกรัง','รางระบายน้ำที่ไม่ดาดคอนกรีต (Concrete)','ไหล่ทางลูกรัง','ลาดข้างทางและลาดคอสะพานที่ไม่มีการป้องกันการกัดเซาะ','ลาดดินตัด (Back Slope) ที่ไม่มีการป้องกันการกัดเซาะ','งานปลูกหญ้า','งานปลูกต้นไม้','งานตีเส้นโดยใช้สีชนิดโรยลูกแก้ว (ยกเว้นสีเทอร์โมพลาสติก (Thermoplastic) ประกัน ๒ ปี)','งานทาสีทั่วไป'];
   return thDig(bxPage(p,no,'รายการงานและเงื่อนไขที่ผู้รับจ้างต้องรับผิดชอบในความชำรุดบกพร่องของงานจ้าง<br><span style="font-weight:400">หรือความเสียหายภายในกำหนดเวลา</span>',
    `<div class="b" style="margin-top:4mm"><u>๑. ภายในกำหนด ${w} ปี</u></div>${bxP(`ผู้รับจ้างซึ่งได้ทำสัญญาจ้างกับกรมทางหลวงจะต้องรับประกันความชำรุดบกพร่องของงานตามเงื่อนไขที่กำหนดภายในระยะเวลาไม่น้อยกว่า ${w} ปี นับถัดจากวันที่กรมทางหลวงได้รับมอบงานยกเว้นงานจ้างตาม ข้อ ๒${bxElec(p)?(ledOn(p)?', ข้อ ๓ และข้อ ๔':' และข้อ ๓'):''}`)}
