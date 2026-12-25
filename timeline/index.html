@@ -361,7 +361,7 @@ button.sc:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -12px colo
 .sumcard .sps { text-align: center; font-size: .92rem; color: #334155; font-weight: 500; }
 .sumcard .snote { margin: 0; font-size: .8rem; color: #475569; text-align: center; }
 @media (max-width: 860px) {
-  .sumcard .sg1 { grid-template-columns: 1fr 1fr; } .sumcard .sbig { grid-column: 1 / -1; }
+  .sumcard .sg1 { grid-template-columns: 1fr 1fr !important; } .sumcard .sbig { grid-column: 1 / -1; }
   .sumcard .sg2, .sumcard .sg3 { grid-template-columns: 1fr; }
   .sumcard .sorg { display: none; } .sumcard .st3 .stv { font-size: 2.3rem; }
 }
@@ -1288,51 +1288,61 @@ function sumLbl(m) {
 }
 var SUMJ = null, sumFrom = null;
 const AUTH_CUT = 10e6; /* อำนาจเขต > 10 ล้านบาท · อำนาจแขวง ≤ 10 ล้านบาท */
+const SUM_PAL = ['#f5b301', '#f97316', '#8b5cf6', '#0ea5e9', '#ec4899', '#84cc16', '#14b8a6', '#a16207'];
+/* นับสถานะ: done = เสร็จ · issue = แยกตามข้อความหมายเหตุ (ช่องแบบ: มีวันที่+หมายเหตุ / ขั้นอื่น: ไม่มีวันที่แต่มีหมายเหตุ) · none = ยังไม่ดำเนินการ */
 function sumData(j) {
-  const m = MS[j], c = { done: [0, 0], issue: [0, 0], none: [0, 0] };
+  const m = MS[j], c = { done: [0, 0], issue: [0, 0], none: [0, 0], iss: new Map() };
   S.projects.forEach(p => {
     const st = projStatus(p); if (!st) return;
     const a = (+p.amt || 0) > AUTH_CUT ? 0 : 1;
-    const nt = String((st.notes || {})[m.k] || '').trim(), has = isoOK(st.rec[m.k]);
-    /* ช่องแบบ: วันที่ = ได้รับไฟล์แบบจาก วบ. · มีวันที่+หมายเหตุ = ตีกลับ วบ.แก้ไข · มีวันที่ไม่มีหมายเหตุ = ส่งพัสดุ/ตรวจเอกสารแล้ว */
+    const nt = String((st.notes || {})[m.k] || '').replace(/\s+/g, ' ').trim(), has = isoOK(st.rec[m.k]);
+    /* ช่องแบบ: วันที่ = ได้รับไฟล์แบบจาก วบ. · มีวันที่+หมายเหตุ = ตีกลับ วบ. (แยกสถานะตามข้อความหมายเหตุ) · มีวันที่ไม่มีหมายเหตุ = ส่งพัสดุ/ตรวจเอกสารแล้ว */
     const k = m.k === 'design' ? (has ? (nt ? 'issue' : 'done') : 'none') : (has ? 'done' : (nt ? 'issue' : 'none'));
     c[k][a]++;
+    if (k === 'issue') { const key = m.k === 'design' ? nt : L_ISSUE_GENERIC; if (!c.iss.has(key)) c.iss.set(key, [0, 0]); c.iss.get(key)[a]++; }
   });
   return c;
 }
+const L_ISSUE_GENERIC = '';
 function renderSum() {
   if (SUMJ == null || !lastR) return;
   const m = MS[SUMJ]; if (!m) return; const L = sumLbl(m), c = sumData(SUMJ);
   const sum = a => a[0] + a[1], done = sum(c.done), issue = sum(c.issue), none = sum(c.none), tot = done + issue + none, recv = done + issue;
   const pct = n => tot ? (n / tot * 100).toFixed(2) : '0.00';
+  /* รายการสถานะย่อย (ตีกลับ/ติดปัญหา) แยกตามข้อความหมายเหตุ เรียงจากมากไปน้อย */
+  const IS = [...c.iss.entries()].map(([t, a], i) => ({ t: t || L.issue, a })).sort((x, y) => sum(y.a) - sum(x.a)).map((x, i) => Object.assign(x, { col: SUM_PAL[i % SUM_PAL.length] }));
   const td = new Date(), dt = `${td.getDate()} ${['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'][td.getMonth()]} ${td.getFullYear() + 543}`;
-  /* donut */
   const R = 70, C = 2 * Math.PI * R; let off = 0;
   const seg = (n, col) => { if (!n) return ''; const len = n / tot * C; const s = `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${col}" stroke-width="36" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`; off += len; return s; };
-  const donut = `<svg viewBox="0 0 180 180" class="sdonut" role="img" aria-label="สัดส่วน">${tot ? seg(done, '#16a34a') + seg(issue, '#f5b301') + seg(none, '#e11d2e') : ''}<text x="90" y="86" text-anchor="middle" class="dn1">${tot}</text><text x="90" y="108" text-anchor="middle" class="dn2">งานทั้งหมด</text></svg>`;
+  const donut = `<svg viewBox="0 0 180 180" class="sdonut" role="img" aria-label="สัดส่วน">${tot ? seg(done, '#16a34a') + IS.map(x => seg(sum(x.a), x.col)).join('') + seg(none, '#e11d2e') : ''}<text x="90" y="86" text-anchor="middle" class="dn1">${tot}</text><text x="90" y="108" text-anchor="middle" class="dn2">งานทั้งหมด</text></svg>`;
   const row = (cls, ic, lb, a) => `<tr class="${cls}"><td class="l">${ic}${esc(lb)}</td><td>${a[0]}</td><td>${a[1]}</td><td><b>${a[0] + a[1]}</b></td></tr>`;
   const recvA = [c.done[0] + c.issue[0], c.done[1] + c.issue[1]], totA = [recvA[0] + c.none[0], recvA[1] + c.none[1]], leftA = [totA[0] - c.done[0], totA[1] - c.done[1]];
+  const nCards = 2 + Math.max(1, IS.length);
+  const issCards = IS.length ? IS.map(x => `<div class="st3 y" style="border-color:${x.col}"><div class="stl" style="color:${x.col}">🔄 ${esc(x.t)}</div><div class="stv" style="color:${x.col};background:color-mix(in srgb, ${x.col} 10%, #fff)">${sum(x.a)} <small>งาน</small></div></div>`).join('')
+    : `<div class="st3 y"><div class="stl">🔄 ${esc(L.issue)}</div><div class="stv">0 <small>งาน</small></div></div>`;
+  const issRows = IS.length ? IS.map(x => row('', `<i class="dt" style="background:${x.col}">↻</i>`, x.t, x.a)).join('') : row('', '<i class="dt y">↻</i>', L.issue, [0, 0]);
+  const issLeg = IS.map(x => `<span><i style="background:${x.col}"></i>${esc(x.t)} ${sum(x.a)} งาน (${pct(sum(x.a))}%)</span>`).join('');
   $('sumCard').innerHTML = `
    <div class="sh"><img src="../doh-seal.png" alt="ตรากรมทางหลวง" onerror="this.remove()"><div class="sorg">แขวงทางหลวงกระบี่<br>กรมทางหลวง</div>
      <div class="stt"><h2>${esc(L.t)} ปี <span>${esc(S.fy)}</span></h2><span class="sdate">📅 ณ วันที่ ${dt}</span></div>
      <div class="sbtn"><button type="button" class="btn" id="sumList">ดูรายชื่อโครงการ →</button><button type="button" class="close" id="sumClose" aria-label="ปิด">×</button></div></div>
-   <div class="sg1">
+   <div class="sg1" style="grid-template-columns:1.35fr repeat(${Math.min(nCards, 5)}, minmax(0, 1fr))">
      <div class="sbig"><div class="sbl">${esc(L.recv)}<small>${esc(L.recvSub)}</small></div><div class="sbv"><b>${recv}</b> จาก <b>${tot}</b> งาน</div><div class="sbp">คิดเป็น <b>${pct(recv)}%</b></div></div>
      <div class="st3 g"><div class="stl">✅ ${esc(L.done)}</div><div class="stv">${done} <small>งาน</small></div></div>
-     <div class="st3 y"><div class="stl">🔄 ${esc(L.issue)}</div><div class="stv">${issue} <small>งาน</small></div></div>
+     ${issCards}
      <div class="st3 r"><div class="stl">⛔ ${esc(L.none)}</div><div class="stv">${none} <small>งาน</small></div></div>
    </div>
    <div class="sg2">
-     <div class="sdw">${donut}<div class="slg"><span><i style="background:#16a34a"></i>${esc(L.done)} ${done} งาน (${pct(done)}%)</span><span><i style="background:#f5b301"></i>${esc(L.issue)} ${issue} งาน (${pct(issue)}%)</span><span><i style="background:#e11d2e"></i>${esc(L.none)} ${none} งาน (${pct(none)}%)</span></div></div>
+     <div class="sdw">${donut}<div class="slg"><span><i style="background:#16a34a"></i>${esc(L.done)} ${done} งาน (${pct(done)}%)</span>${issLeg}<span><i style="background:#e11d2e"></i>${esc(L.none)} ${none} งาน (${pct(none)}%)</span></div></div>
      <div class="stw"><table class="stab"><thead><tr><th class="l">สถานะ</th><th class="ak">อำนาจเขต<br><small>(&gt; 10 ล้านบาท)</small></th><th class="ag">อำนาจแขวง<br><small>(≤ 10 ล้านบาท)</small></th><th>รวม</th></tr></thead><tbody>
-       ${row('rv', '', L.recv, recvA)}${row('', '<i class="dt g">✓</i>', L.done, c.done)}${row('', '<i class="dt y">↻</i>', L.issue, c.issue)}${row('', '<i class="dt r">✕</i>', L.none, c.none)}${row('rv', '', 'รวมทั้งหมด', totA)}${row('lf', '', `งานคงค้าง (ยังไม่${L.done})`, leftA)}
+       ${row('rv', '', L.recv, recvA)}${row('', '<i class="dt g">✓</i>', L.done, c.done)}${issRows}${row('', '<i class="dt r">✕</i>', L.none, c.none)}${row('rv', '', 'รวมทั้งหมด', totA)}${row('lf', '', `งานคงค้าง (ยังไม่${L.done})`, leftA)}
      </tbody></table></div>
    </div>
    <div class="sg3">
      <div class="spb"><div class="spl">${esc(L.pRecv)}</div><div class="spv b">${pct(recv)}%</div><div class="sbar"><i style="width:${pct(recv)}%;background:#1d5fa8"></i></div><div class="sps">${esc(L.vRecv)} ${recv} งาน จากทั้งหมด ${tot} งาน</div></div>
      <div class="spb"><div class="spl">${esc(L.pDone)}</div><div class="spv g">${pct(done)}%</div><div class="sbar"><i style="width:${pct(done)}%;background:#16a34a"></i></div><div class="sps">${esc(L.vDone)} ${done} งาน จากทั้งหมด ${tot} งาน</div></div>
    </div>
-   <p class="snote">${m.k === 'design' ? `นับจากช่องแบบ: มีวันที่ (ได้รับไฟล์แบบจาก วบ.) และไม่มีหมายเหตุ = ${esc(L.done)} · มีวันที่และมีหมายเหตุ = ${esc(L.issue)} · ไม่มีวันที่ = ${esc(L.none)}` : `นับจากตารางบันทึกผล: มีวันที่ = ${esc(L.done)} · ยังไม่มีวันที่แต่มีหมายเหตุ = ${esc(L.issue)} · ไม่มีทั้งสองอย่าง = ${esc(L.none)}`}</p>`;
+   <p class="snote">${m.k === 'design' ? `นับจากช่องแบบ: มีวันที่ (ได้รับไฟล์แบบจาก วบ.) และไม่มีหมายเหตุ = ${esc(L.done)} · มีวันที่และมีหมายเหตุ = แยกสถานะตามข้อความหมายเหตุ (ข้อความเหมือนกันนับเป็นสถานะเดียวกัน) · ไม่มีวันที่ = ${esc(L.none)}` : `นับจากตารางบันทึกผล: มีวันที่ = ${esc(L.done)} · ยังไม่มีวันที่แต่มีหมายเหตุ = ${esc(L.issue)} · ไม่มีทั้งสองอย่าง = ${esc(L.none)}`}</p>`;
   $('sumClose').onclick = closeSum;
   $('sumList').onclick = () => { const j = SUMJ; closeSum(); openStepDrawer(j, sumFrom); };
 }
