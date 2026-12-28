@@ -1297,13 +1297,26 @@ function sumData(j) {
     const a = (+p.amt || 0) > AUTH_CUT ? 0 : 1;
     const nt = String((st.notes || {})[m.k] || '').replace(/\s+/g, ' ').trim(), has = isoOK(st.rec[m.k]);
     /* ช่องแบบ: วันที่ = ได้รับไฟล์แบบจาก วบ. · มีวันที่+หมายเหตุ = ตีกลับ วบ. (แยกสถานะตามข้อความหมายเหตุ) · มีวันที่ไม่มีหมายเหตุ = ส่งพัสดุ/ตรวจเอกสารแล้ว */
-    const k = m.k === 'design' ? (has ? (nt ? 'issue' : 'done') : 'none') : (has ? 'done' : (nt ? 'issue' : 'none'));
+    /* ช่องแบบ: หมายเหตุคือสถานะ — ตัดวันที่ท้ายข้อความ (เช่น 20/12/69) ออกก่อนจัดกลุ่ม · “ส่งพัสดุ…” = ส่งพัสดุแล้ว · “ยังไม่ได้รับแบบ…” = ยังไม่ได้รับแบบ
+       ไม่มีหมายเหตุ: มีวันที่ = ส่งพัสดุแล้ว · ไม่มีวันที่ = ยังไม่ได้รับแบบ */
+    let k, key = '';
+    if (m.k === 'design') {
+      key = designStatus(nt);
+      k = !key ? (has ? 'done' : 'none') : /^ส่งพัสดุ/.test(key) ? 'done' : /^ยังไม่ได้รับแบบ|^ยังไม่ได้รับ/.test(key) ? 'none' : 'issue';
+    } else k = has ? 'done' : (nt ? 'issue' : 'none');
     c[k][a]++;
-    if (k === 'issue') { const key = m.k === 'design' ? nt : L_ISSUE_GENERIC; if (!c.iss.has(key)) c.iss.set(key, [0, 0]); c.iss.get(key)[a]++; }
+    if (k === 'issue') { if (!c.iss.has(key)) c.iss.set(key, [0, 0]); c.iss.get(key)[a]++; }
   });
   return c;
 }
 const L_ISSUE_GENERIC = '';
+/* ข้อความสถานะจากหมายเหตุช่องแบบ: ตัดวันที่/เวลา/เครื่องหมายท้ายข้อความ ให้ข้อความเดียวกันต่างวันที่นับเป็นสถานะเดียว */
+function designStatus(t) {
+  return String(t || '').replace(/\s+/g, ' ')
+    .replace(/(ว(ัน)?ที่|ลว\.?|เมื่อ)?\s*[0-9๐-๙]{1,2}\s*[\/.\-]\s*[0-9๐-๙]{1,2}\s*[\/.\-]\s*[0-9๐-๙]{2,4}/g, ' ')
+    .replace(/[0-9๐-๙]{1,2}:[0-9๐-๙]{2}\s*(น\.)?/g, ' ')
+    .replace(/[\s.,:;\-–\/()]+$/g, '').replace(/^[\s.,:;\-–\/()]+/g, '').replace(/\s+/g, ' ').trim();
+}
 function renderSum() {
   if (SUMJ == null || !lastR) return;
   const m = MS[SUMJ]; if (!m) return; const L = sumLbl(m), c = sumData(SUMJ);
@@ -1342,7 +1355,7 @@ function renderSum() {
      <div class="spb"><div class="spl">${esc(L.pRecv)}</div><div class="spv b">${pct(recv)}%</div><div class="sbar"><i style="width:${pct(recv)}%;background:#1d5fa8"></i></div><div class="sps">${esc(L.vRecv)} ${recv} งาน จากทั้งหมด ${tot} งาน</div></div>
      <div class="spb"><div class="spl">${esc(L.pDone)}</div><div class="spv g">${pct(done)}%</div><div class="sbar"><i style="width:${pct(done)}%;background:#16a34a"></i></div><div class="sps">${esc(L.vDone)} ${done} งาน จากทั้งหมด ${tot} งาน</div></div>
    </div>
-   <p class="snote">${m.k === 'design' ? `นับจากช่องแบบ: มีวันที่ (ได้รับไฟล์แบบจาก วบ.) และไม่มีหมายเหตุ = ${esc(L.done)} · มีวันที่และมีหมายเหตุ = แยกสถานะตามข้อความหมายเหตุ (ข้อความเหมือนกันนับเป็นสถานะเดียวกัน) · ไม่มีวันที่ = ${esc(L.none)}` : `นับจากตารางบันทึกผล: มีวันที่ = ${esc(L.done)} · ยังไม่มีวันที่แต่มีหมายเหตุ = ${esc(L.issue)} · ไม่มีทั้งสองอย่าง = ${esc(L.none)}`}</p>`;
+   <p class="snote">${m.k === 'design' ? `นับจากช่องแบบ: หมายเหตุคือสถานะ (ตัดวันที่ในข้อความออกก่อนนับ · ข้อความเดียวกันนับรวมกัน) · หมายเหตุขึ้นต้น “ส่งพัสดุ” = ${esc(L.done)} · “ยังไม่ได้รับแบบ” = ${esc(L.none)} · ไม่มีหมายเหตุ: มีวันที่ = ${esc(L.done)} · ไม่มีวันที่ = ${esc(L.none)}` : `นับจากตารางบันทึกผล: มีวันที่ = ${esc(L.done)} · ยังไม่มีวันที่แต่มีหมายเหตุ = ${esc(L.issue)} · ไม่มีทั้งสองอย่าง = ${esc(L.none)}`}</p>`;
   $('sumClose').onclick = closeSum;
   $('sumList').onclick = () => { const j = SUMJ; closeSum(); openStepDrawer(j, sumFrom); };
 }
@@ -1425,7 +1438,7 @@ function renderProgress(force) {
     if (isoOK(v)) rec[mk] = v; else delete rec[mk];
     PROG[key] = Object.assign({ d: rec, n: Object.assign({}, (PROG[key] || {}).n || {}), name: p.name }, stamp(key, mk));
     markPending(key, 'd', mk, isoOK(v) ? v : '');
-    renderProgress(false); saveProg(key);
+    setTimeout(() => renderProgress(false), 0); saveProg(key); /* รอให้โฟกัสย้ายไปช่องถัดไปก่อน ไม่สร้างตารางใหม่ทับช่องที่กำลังจะพิมพ์ */
   }));
   tbl.querySelectorAll('textarea.note').forEach(ta => ta.addEventListener('change', e => {
     const p = S.projects[+e.target.dataset.k]; if (!p) return;
@@ -1434,7 +1447,7 @@ function renderProgress(force) {
     if (v) n[mk] = v; else delete n[mk];
     PROG[key] = Object.assign({ d: Object.assign({}, (PROG[key] || {}).d || {}), n, name: p.name }, stamp(key, mk));
     markPending(key, 'n', mk, v);
-    renderProgress(false); saveProg(key);
+    setTimeout(() => renderProgress(false), 0); saveProg(key); /* รอให้โฟกัสย้ายไปช่องถัดไปก่อน ไม่สร้างตารางใหม่ทับช่องที่กำลังจะพิมพ์ */
   }));
   tbl.querySelectorAll('textarea.note').forEach(t => t.addEventListener('input', () => fitNote(t)));
   applySearch();
