@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">364</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">365</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='364',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='365',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -627,19 +627,25 @@ function planSiteOf(X,wb){const o={};const K={'พื้นที่ตำบล
       if(m&&ok(cl(m[1]))&&!(o.tambon&&o.amphoe&&o.province)){o.tambon=o.tambon||cl(m[1]);o.amphoe=o.amphoe||cl(m[2]);o.province=o.province||cl(m[3])}}}
     if(o.tambon&&o.amphoe&&o.province)break}return (o.tambon||o.amphoe||o.province)?o:null}
 /* ราคาที่กำหนด หน่วยละ จากเล่มแผน → item.planU (ใช้ในรายงานขอซื้อขอจ้าง) — จับคู่ตามลำดับ เมื่อจำนวนรายการและปริมาณตรงกัน */
-function planUFill(p,X,wb){try{const sm=parseSummary(X,wb);const PI=(p.items||[]).filter(i=>i.kind==='item');if(sm.items.length!==PI.length)return 0;let n=0;
-  sm.items.forEach((a,i)=>{const b=PI[i];if(a.um>0&&Math.abs(num(a.qty)-num(b.qty))<1e-6&&num(b.planU)!==a.um){b.planU=a.um;n++}});return n}catch(e){return 0}}
+function planUFill(p,X,wb){const o={n:0,m:0,why:[]};let sm;try{sm=parseSummary(X,wb)}catch(e){o.why.push('อ่านชีต SUMMARY ไม่ได้: '+e.message);return o}
+  const PI=(p.items||[]).filter(i=>i.kind==='item'),A=sm.items||[];const nz=t=>String(t||'').toUpperCase().replace(/[\s.,()\-]+/g,'');const used=new Set();
+  if(A.length!==PI.length)o.why.push(`จำนวนรายการ: เล่มแผน ${A.length} · ระบบ ${PI.length} (จับคู่ตามชื่อรายการแทน)`);
+  PI.forEach((b,i)=>{let k=A.length===PI.length?i:-1;if(k<0){k=A.findIndex((a,j)=>!used.has(j)&&nz(a.name)===nz(b.name));if(k<0)k=A.findIndex((a,j)=>!used.has(j)&&stdSim(a.name,b.name)>=0.9)}
+    const a=A[k];if(!a){o.why.push(`รายการที่ ${i+1} “${String(b.name).slice(0,30)}” ไม่พบในเล่มแผน`);return}used.add(k);
+    const dq=Math.abs(num(a.qty)-num(b.qty));if(dq>0.006&&dq>Math.abs(num(a.qty))*1e-4){o.why.push(`รายการที่ ${i+1}: ปริมาณ เล่มแผน ${fQ(num(a.qty))} · ระบบ ${fQ(num(b.qty))}`);return}
+    if(a.um>0){o.m++;if(num(b.planU)!==a.um){b.planU=a.um;o.n++}}});return o}
 const siteTried=new Set();
 async function siteFromXls(p,loud){const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];
   if(!f||!central()){if(loud)alert('ยังไม่มีไฟล์ Excel เล่มแผนที่แนบไว้ในขั้นเตรียมการ');return}
   if(!loud&&siteTried.has(p.id+'|'+f.id))return;siteTried.add(p.id+'|'+f.id);
   try{if(loud)toast('กำลังอ่าน '+f.name+'…');const j=await srvCall({action:'files.get',id:f.id});if(!j||!j.b64)throw new Error('ดาวน์โหลดไฟล์ '+f.name+' ไม่สำเร็จ');
     const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-    const X=await loadXLSX();const wb=X.read(u,{type:'array'});const st=planSiteOf(X,wb);const pc=S.projects.find(x=>x.id===p.id)||p;const nPU=planUFill(pc,X,wb);
-    pc.site=Object.assign({},st||{},{src:f.name,fid:f.id,pu:1});touch(pc);if(loud||tab==='report'||nPU)render();
+    const X=await loadXLSX();const wb=X.read(u,{type:'array'});const st=planSiteOf(X,wb);const pc=S.projects.find(x=>x.id===p.id)||p;const PU=planUFill(pc,X,wb),nPU=PU.n;pc.site=Object.assign({},pc.site||{});
+    pc.site=Object.assign({},st||{},{src:f.name,fid:f.id,pu:2});touch(pc);if(loud||tab==='report'||nPU)render();
+    if(loud==='pu'){alert(`หน่วยละตามเล่มแผน (${f.name})\nตรงกัน ${PU.m} จาก ${(pc.items||[]).filter(i=>i.kind==='item').length} รายการ`+(PU.why.length?'\n\n'+PU.why.join('\n'):''));return}
     if(loud){if(st)toast('ดึงสถานที่จาก Excel แล้ว: ต.'+(st.tambon||'-')+' อ.'+(st.amphoe||'-')+' จ.'+(st.province||'-'));else alert('ไม่พบ “พื้นที่ตำบล / พื้นที่อำเภอ / พื้นที่จังหวัด” ในไฟล์ '+f.name+' — กรอกในช่องสถานที่ก่อสร้างของสัญญาได้เลย')}}
   catch(e){if(loud)alert(e.message)}}
-function siteOf(p){const st=p.site||{};const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(f&&(st.fid!==f.id||!st.pu))siteFromXls(p);return st}
+function siteOf(p){const st=p.site||{};const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(f&&(st.fid!==f.id||st.pu!==2))siteFromXls(p);return st}
 async function planTitleFromXls(p,quiet){const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(!f||!central()){if(!quiet)alert('ยังไม่มีไฟล์ Excel ที่แนบไว้ในขั้นเตรียมการ — กด “เลือกไฟล์” แทน');return}
   try{if(!quiet)toast('กำลังอ่าน '+f.name+'…');const j=await srvCall({action:'files.get',id:f.id});const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     const X=await loadXLSX();const t=planTitleOf(X,X.read(u,{type:'array'}));const pc=S.projects.find(x=>x.id===p.id)||p;
@@ -658,7 +664,7 @@ function planMeta(X,wb){const o={};try{o.planTitle=planTitleOf(X,wb)}catch(e){}c
   return o}
 const kmKeys=t=>(String(t||'').replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).match(/\d+\+\d{3}/g)||[]);
 function planPick(){const f=document.createElement('input');f.type='file';f.accept='.xlsm,.xlsx,.xls';f.onchange=async()=>{const file=f.files[0];if(!file)return;toast('กำลังอ่านไฟล์เล่มแผน…');
-  try{const X=await loadXLSX();const wb=X.read(await file.arrayBuffer(),{type:'array',cellDates:true});let plan=null,sum=null;try{plan=parsePlanSheet(X,wb)}catch(e){}try{sum=parseSummary(X,wb)}catch(e){}
+  try{const X=await loadXLSX();const wb=X.read(await file.arrayBuffer(),{type:'array',cellDates:true});let plan=null,sum=null;try{plan=parsePlanSheet(X,wb)}catch(e){}try{sum=parseSummary(X,wb)}catch(e){}if(sum&&planUFill(P(),X,wb).n)touch(P());
     planCheckDialog(P(),Object.assign({},plan||{},planMeta(X,wb)),sum,file.name)}catch(e){alert(e.message)}};f.click()}
 function planCheckDialog(p,pl,sum,fname){const rows=[];const nz=t=>String(t||'').toUpperCase().replace(/[\s.()]+/g,'');const add=(k,label,sys,pln,ok,apply,applyLabel)=>rows.push({k,label,sys,pln,ok,apply,applyLabel});
   const nm=p.name||'';
@@ -675,6 +681,11 @@ function planCheckDialog(p,pl,sum,fname){const rows=[];const nz=t=>String(t||'')
     A.forEach((a,i)=>{const b=PI[i];if(!b){add('it'+i,`รายการที่ ${i+1}`,'(ไม่มีในระบบ)',a.name,false);return}
       const okN=nz(a.name)===nz(b.name)||stdSim(a.name,b.name)>=0.9,okQ=!a.qty||Math.abs(num(a.qty)-num(b.qty))<1e-6,okU=!a.unit||nz(a.unit)===nz(b.unit);
       add('it'+i,`รายการที่ ${i+1}`,`${esc(b.name)}<br><span class="muted">${fQ(num(b.qty))} ${esc(b.unit||'')}</span>`,`${esc(a.name)}<br><span class="muted">${a.qty?fQ(a.qty):'-'} ${esc(a.unit||'')}</span>`,okN&&okQ&&okU,okQ&&okU?null:()=>{if(a.qty)b.qty=a.qty;if(a.unit)b.unit=a.unit},'ใช้ปริมาณ/หน่วยจากเล่มแผน',true)})}
+  /* ราคากลางรายรายการ ↔ SUMMARY ของเล่มแผน (ปรับให้ตรงได้: ราคากลาง + หน่วยละตามเล่มแผน) */
+  if(sum&&sum.items&&sum.items.length){const SA=sum.items,nz2=t=>String(t||'').toUpperCase().replace(/[\s.,()\-]+/g,''),usedS=new Set();
+    PI.forEach((b,i)=>{let k=SA.length===PI.length?i:SA.findIndex((a,j)=>!usedS.has(j)&&(nz2(a.name)===nz2(b.name)||stdSim(a.name,b.name)>=0.9));const a=SA[k];if(!a)return;usedS.add(k);
+      const sm=r2(midOf(p,b)/100),pm=r2(num(a.mid)),ok=Math.abs(sm-pm)<0.005;
+      add('itm'+i,`ราคากลางรายการที่ ${i+1}`,`${esc(String(b.name).slice(0,60))}<br><b>${fmt(sm)}</b>`,`${esc(String(a.name).slice(0,60))}<br><b>${fmt(pm)}</b>${a.um?` <span class="muted">(${fQ(num(a.qty))} × ${fmt(a.um)})</span>`:''}`,ok,ok?null:()=>{b.midOverride=pm;if(a.um)b.planU=a.um},'ใช้ราคากลางจากเล่มแผน',true)})}
   const bad=rows.filter(r=>!r.ok);
   const m=modal('ตรวจข้อมูลโครงการกับไฟล์เล่มแผน',`<p class="muted" style="margin-top:0">ไฟล์ ${esc(fname)}${pl.code?' · รหัสงาน '+esc(pl.code):''} · ${bad.length?`<b class="pc-bad">ไม่ตรงกัน ${bad.length} จุด</b>`:'<b class="pc-ok">✓ ข้อมูลตรงกันทั้งหมด</b>'}</p>
     <div class="tbl-wrap"><table class="t pc-t"><thead><tr><th>หัวข้อ</th><th>ในระบบ</th><th>ในเล่มแผน</th><th>ผล</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${r.ok?'':' style="background:var(--warn-bg)"'}><td>${esc(r.label)}</td><td>${r.k.startsWith('it')?r.sys:esc(r.sys)}</td><td>${r.k.startsWith('it')?r.pln:esc(r.pln)}</td><td style="white-space:nowrap">${r.ok?'<span class="pc-ok">✓ ตรง</span>':`<span class="pc-bad">✕ ไม่ตรง</span>${r.apply?`<br><label class="switch" style="font-size:12.5px"><input type="checkbox" data-pca="${i}"> ${esc(r.applyLabel)}</label>`:''}`}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">ไม่พบข้อมูลที่ตรวจได้ในไฟล์นี้ (ต้องมีแผ่น “ปกแผน” หรือ “ข้อมูลและผลงาน”)</td></tr>'}</tbody></table></div>
@@ -974,7 +985,7 @@ function rEdit(){
      <div class="card-b row" style="padding-block:10px;font-size:14px"><span>ช่องค่างานต้นทุนกรอกเป็น</span><div class="seg" id="costModeSeg"><button type="button" data-cm="total" class="${(p.costMode||'total')==='total'?'on':''}">ยอดรวมของรายการ</button><button type="button" data-cm="unit" class="${p.costMode==='unit'?'on':''}">ราคาต่อหน่วย</button></div><span class="muted" style="font-size:13px">เช่น เสา 83 ต้น ค่างานต้นทุนรวม 3,083,508.10 → เลือก “ยอดรวมของรายการ”</span></div>
      <div class="tbl-wrap"><table class="t boq"><thead><tr><th>ที่</th><th style="min-width:360px">รายการ</th><th class="un">หน่วย</th><th class="n">จำนวน</th><th class="n">${(p.costMode||'total')==='total'?'ค่างานต้นทุน (รวม)':'ค่างานต้นทุน/หน่วย'}</th><th>หมวด</th><th class="n">ราคากลาง (บาท)</th><th title="ติ๊กเพื่อไม่ปรับลดรายการนี้">ไม่ลด</th><th></th></tr></thead><tbody id="boqBody"></tbody>
      <tfoot><tr><td colspan="6" class="n">ราคากลางรวม</td><td class="n" id="boqTotal"></td><td colspan="2"></td></tr></tfoot></table></div>
-     <div class="card-b muted" style="font-size:13px;padding-top:10px">ราคากลาง = ค่างานต้นทุนรวม × Factor (ตัดเศษทศนิยมเกิน 2 ตำแหน่ง) · ถ้าราคากลางรายการไม่ตรงกับ ปร.5 ให้พิมพ์ทับในช่องราคากลางได้ (ลบออกเพื่อกลับไปคำนวณอัตโนมัติ) · ช่องราคากลางขอบแดง = ไม่ตรงกับค่างานต้นทุน × Factor ให้ตรวจค่างานต้นทุนหรือ Factor</div></div>
+     <div class="card-b muted" style="font-size:13px;padding-top:10px">ราคากลาง = ค่างานต้นทุนรวม × Factor (ตัดเศษทศนิยมเกิน 2 ตำแหน่ง) · ถ้าราคากลางรายการไม่ตรงกับ ปร.5 ให้พิมพ์ทับในช่องราคากลางได้ (ลบออกเพื่อกลับไปคำนวณอัตโนมัติ) · ช่องราคากลางขอบแดง = ไม่ตรงกับค่างานต้นทุน × Factor และไม่ตรงกับหน่วยละในเล่มแผน ให้ตรวจค่างานต้นทุนหรือ Factor <button class="btn sm" type="button" data-puget style="margin-left:6px">ตรวจหน่วยละกับเล่มแผน</button></div></div>
    <div class="card"><div class="card-h"><h2><span class="step">4</span>ผู้ลงนามในรายงาน</h2></div><div class="card-b grid g12" id="signBox"></div></div>
   </div>
   <aside class="card side" id="sideSum"></aside></div>`;
@@ -5340,6 +5351,7 @@ async function planAuditAll(){if(!central())return alert('ต้องเชื�
   const xb=m.root.querySelector('[data-paxl]');if(xb){xb.disabled=false;xb.onclick=()=>{const rows=[['#','โครงการ','ไฟล์เล่มแผน','ราคากลาง เล่มแผน','ราคากลาง ระบบ','รวมในรายงานขอซื้อขอจ้าง','วงเงิน เล่มแผน','วงเงิน ระบบ','ผล','รายละเอียด']];
     res.forEach((r,i)=>rows.push([i+1,r.p.name||'',r.file||'',r.planMid||'',r.sysMid||'',r.req==null?'':r.req,r.planBud||'',r.sysBud||num(r.p.budget)||'',r.st==='ok'?'ตรง':r.st==='bad'?'ไม่ตรง':r.st,(r.W||[]).join('\n')]));
     const wb=X.utils.book_new();const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:4},{wch:60},{wch:36},{wch:16},{wch:16},{wch:18},{wch:16},{wch:16},{wch:10},{wch:90}];X.utils.book_append_sheet(wb,ws,'ผลตรวจ');X.writeFile(wb,'ตรวจเล่มแผน-รายงานขอซื้อขอจ้าง.xlsx')}}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-puget]');if(!b)return;e.preventDefault();const p=P();if(p)siteFromXls(p,'pu')});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-paudit]');if(!b)return;e.preventDefault();planAuditAll()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ovxl]');if(!b)return;e.preventDefault();stepXlsx('*',S.projects||[],true)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;ovSel=ovSel===b.dataset.ov?'':b.dataset.ov;const c=$('#ovCard');if(c)c.outerHTML=overviewCard()});
