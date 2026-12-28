@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">372</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">373</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='372',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='373',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -2063,7 +2063,9 @@ function digitsApply(root,mode){mode=mode===undefined?S.settings.digits||'':mode
   L.forEach(n=>{const doc=n.ownerDocument;const fr=doc.createDocumentFragment();n.nodeValue.split(/([0-9][0-9,.:\/\-]*)/).forEach((t,i)=>{if(!t)return;if(i%2){const sp=doc.createElement('span');sp.className='dar';sp.textContent=t;fr.appendChild(sp)}else fr.appendChild(doc.createTextNode(t))});n.replaceWith(fr)});return root}
 function digitsHtml(html){if(!S.settings.digits||!html)return html;const t=document.createElement('template');t.innerHTML=html;digitsApply(t.content);const d=document.createElement('div');d.appendChild(t.content);return d.innerHTML}
 const docHash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
-const docEd=(p,k)=>(p.docEdits||{})[k]||null;
+/* ฉบับแก้ไขที่บันทึกไว้ → ใช้ตามเดิม แต่แก้ถ้อยคำที่แม่แบบแก้ภายหลังให้ด้วย (ไม่ต้องล้างการแก้ไข) */
+const DOC_ED_FIX=[[/วันที่จังหวัดได้รับมอบงาน/g,'วันที่กรมได้รับมอบงาน']];
+const docEd=(p,k)=>{const e=(p.docEdits||{})[k]||null;if(!e||typeof e.html!=='string')return e;let h=e.html;DOC_ED_FIX.forEach(([r,t])=>{h=h.replace(r,t)});return h===e.html?e:Object.assign({},e,{html:h})};
 function docClean(root){const c=root.cloneNode(true);c.querySelectorAll('.esig,.esig-note,.ed-tip').forEach(x=>x.remove());c.querySelectorAll('.esh').forEach(x=>x.replaceWith(...x.childNodes));
   c.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));c.querySelectorAll('.paper').forEach(x=>{x.classList.remove('wm','fk','edm');['--pz','--fk','--pw'].forEach(v=>x.style.removeProperty(v))});return c.innerHTML.replace(/\u2060/g,'').trim()}
 /* ไม่ให้ตัดบรรทัดตรง - หรือ / กลางคำ (e-bidding, ซื้อ/จ้าง, คัน/วัน) — ใส่ word joiner */
