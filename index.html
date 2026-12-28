@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">368</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">369</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='368',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='369',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -616,6 +616,15 @@ function planTitleOf(X,wb){const nz=n=>n.replace(/\s/g,'').toUpperCase();const L
 /* ดึงชื่อแผนจากไฟล์ Excel ที่แนบไว้ในขั้นเตรียมการ (ถ้ายังไม่ได้ตั้ง) */
 const ptTried=new Set();
 /* ตำบล/อำเภอ/จังหวัดของพื้นที่ก่อสร้าง จากไฟล์ Excel เล่มแผน (แผ่น HOME: “พื้นที่จังหวัด / พื้นที่อำเภอ / พื้นที่ตำบล”) — ใช้เติมในสัญญาข้อ ๑ เท่านั้น */
+const TH_PROV=new Set('กระบี่ กรุงเทพมหานคร กาญจนบุรี กาฬสินธุ์ กำแพงเพชร ขอนแก่น จันทบุรี ฉะเชิงเทรา ชลบุรี ชัยนาท ชัยภูมิ ชุมพร เชียงราย เชียงใหม่ ตรัง ตราด ตาก นครนายก นครปฐม นครพนม นครราชสีมา นครศรีธรรมราช นครสวรรค์ นนทบุรี นราธิวาส น่าน บึงกาฬ บุรีรัมย์ ปทุมธานี ประจวบคีรีขันธ์ ปราจีนบุรี ปัตตานี พระนครศรีอยุธยา พะเยา พังงา พัทลุง พิจิตร พิษณุโลก เพชรบุรี เพชรบูรณ์ แพร่ ภูเก็ต มหาสารคาม มุกดาหาร แม่ฮ่องสอน ยโสธร ยะลา ร้อยเอ็ด ระนอง ระยอง ราชบุรี ลพบุรี ลำปาง ลำพูน เลย ศรีสะเกษ สกลนคร สงขลา สตูล สมุทรปราการ สมุทรสงคราม สมุทรสาคร สระแก้ว สระบุรี สิงห์บุรี สุโขทัย สุพรรณบุรี สุราษฎร์ธานี สุรินทร์ หนองคาย หนองบัวลำภู อ่างทอง อำนาจเจริญ อุดรธานี อุตรดิตถ์ อุทัยธานี อุบลราชธานี'.split(' '));
+/* ตรวจค่าที่อ่านได้: จังหวัดต้องเป็นชื่อจังหวัดจริง · ตำบล/อำเภอต้องเป็นอักษรไทย (กันค่าขยะ เช่น ชื่อผู้ใช้/อีเมลในไฟล์) */
+/* กันเบราว์เซอร์/ตัวจัดการรหัสผ่านเติมชื่อผู้ใช้หรือรหัสผ่านลงช่องข้อมูลเอกสาร (เคยเกิดที่ช่องจังหวัดในสัญญา และตำแหน่งผู้อนุมัติ) */
+(()=>{const fix=r=>{(r.querySelectorAll?r.querySelectorAll('input:not([autocomplete]):not([type=password]):not([type=file]):not([type=checkbox]):not([type=radio]),textarea:not([autocomplete])'):[]).forEach(i=>{i.setAttribute('autocomplete','off');i.setAttribute('data-lpignore','true');i.setAttribute('data-1p-ignore','')})};
+  const go=()=>{fix(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches&&n.matches('input,textarea')&&!n.hasAttribute('autocomplete')&&!/password|file|checkbox|radio/.test(n.type))n.setAttribute('autocomplete','off');fix(n)}}))).observe(document.body,{childList:true,subtree:true})};
+  if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();
+function siteClean(o){if(!o)return {};const th=v=>/^[\u0E00-\u0E7F][\u0E00-\u0E7F\s.()-]*$/.test(String(v||'').trim());const r={};
+  if(o.province&&TH_PROV.has(String(o.province).trim().replace(/^จ\.|^จังหวัด/,'')))r.province=String(o.province).trim().replace(/^จ\.|^จังหวัด/,'');
+  if(o.amphoe&&th(o.amphoe))r.amphoe=String(o.amphoe).trim();if(o.tambon&&th(o.tambon))r.tambon=String(o.tambon).trim();return r}
 function planSiteOf(X,wb){const o={};const K={'พื้นที่ตำบล':'tambon','พื้นที่อำเภอ':'amphoe','พื้นที่จังหวัด':'province','ตำบล':'tambon','อำเภอ':'amphoe','จังหวัด':'province','ต.':'tambon','อ.':'amphoe','จ.':'province'};
   const cl=v=>String(v==null?'':v).replace(/\s+/g,' ').trim().replace(/^(ตำบล|ต\.|อำเภอ|อ\.|จังหวัด|จ\.)\s*/,'').replace(/^[:：]\s*/,'');
   const ok=v=>v&&!/^[-–.…]+$|^#N\/A$|^0$|^(ตำบล|อำเภอ|จังหวัด)$/.test(v)&&v.length<40;
@@ -625,7 +634,7 @@ function planSiteOf(X,wb){const o={};const K={'พื้นที่ตำบล
       /* ข้อความในเซลล์เดียว เช่น “ต.ไสไทย อ.เมืองกระบี่ จ.กระบี่” หรือ “ตำบลไสไทย อำเภอเมืองกระบี่ จังหวัดกระบี่” */
       const m=raw.match(/(?:ตำบล|ต\.)\s*([^\s,]+)\s*(?:อำเภอ|อ\.)\s*([^\s,]+)\s*(?:จังหวัด|จ\.)\s*([^\s,]+)/);
       if(m&&ok(cl(m[1]))&&!(o.tambon&&o.amphoe&&o.province)){o.tambon=o.tambon||cl(m[1]);o.amphoe=o.amphoe||cl(m[2]);o.province=o.province||cl(m[3])}}}
-    if(o.tambon&&o.amphoe&&o.province)break}return (o.tambon||o.amphoe||o.province)?o:null}
+    if(o.tambon&&o.amphoe&&o.province)break}const c=siteClean(o);return (c.tambon||c.amphoe||c.province)?c:null}
 /* ราคาที่กำหนด หน่วยละ จากเล่มแผน → item.planU (ใช้ในรายงานขอซื้อขอจ้าง) — จับคู่ตามลำดับ เมื่อจำนวนรายการและปริมาณตรงกัน */
 function planUFill(p,X,wb){const o={n:0,m:0,why:[]};let sm;try{sm=parseSummary(X,wb)}catch(e){o.why.push('อ่านชีต SUMMARY ไม่ได้: '+e.message);return o}
   const PI=(p.items||[]).filter(i=>i.kind==='item'),A=sm.items||[];const nz=t=>String(t||'').toUpperCase().replace(/[\s.,()\-]+/g,'');const used=new Set();
@@ -642,11 +651,11 @@ async function siteFromXls(p,loud){const f=(prepOf(p).xlsFiles||[]).slice(-1)[0]
   try{if(loud)toast('กำลังอ่าน '+f.name+'…');const j=await srvCall({action:'files.get',id:f.id});if(!j||!j.b64)throw new Error('ดาวน์โหลดไฟล์ '+f.name+' ไม่สำเร็จ');
     const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     const X=await loadXLSX();const wb=X.read(u,{type:'array'});const st=planSiteOf(X,wb);const pc=S.projects.find(x=>x.id===p.id)||p;const PU=planUFill(pc,X,wb),nPU=PU.n;pc.site=Object.assign({},pc.site||{});
-    pc.site=Object.assign({},st||{},{src:f.name,fid:f.id,pu:2});touch(pc);if(loud||tab==='report'||nPU)render();
+    pc.site=Object.assign({},st||{},{src:f.name,fid:f.id,pu:3});touch(pc);if(loud||tab==='report'||nPU)render();
     if(loud==='pu'){alert(`หน่วยละตามเล่มแผน (${f.name})\nตรงกัน ${PU.m} จาก ${(pc.items||[]).filter(i=>i.kind==='item').length} รายการ`+(PU.why.length?'\n\n'+PU.why.join('\n'):''));return}
     if(loud){if(st)toast('ดึงสถานที่จาก Excel แล้ว: ต.'+(st.tambon||'-')+' อ.'+(st.amphoe||'-')+' จ.'+(st.province||'-'));else alert('ไม่พบ “พื้นที่ตำบล / พื้นที่อำเภอ / พื้นที่จังหวัด” ในไฟล์ '+f.name+' — กรอกในช่องสถานที่ก่อสร้างของสัญญาได้เลย')}}
   catch(e){if(loud==='pu'){if(confirm('เปิดไฟล์เล่มแผนจากระบบกลางไม่ได้ ('+e.message+')\n\nเลือกไฟล์ Excel เล่มแผนจากเครื่องแทน — ระบบจะใช้หน่วยละและตรวจราคากลางทุกรายการกับไฟล์นั้น'))planPick();return}if(loud)alert(e.message)}}
-function siteOf(p){const st=p.site||{};const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(f&&(st.fid!==f.id||st.pu!==2))siteFromXls(p);return st}
+function siteOf(p){const st=p.site||{};const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(f&&(st.fid!==f.id||st.pu!==3))siteFromXls(p);return st}
 async function planTitleFromXls(p,quiet){const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(!f||!central()){if(!quiet)alert('ยังไม่มีไฟล์ Excel ที่แนบไว้ในขั้นเตรียมการ — กด “เลือกไฟล์” แทน');return}
   try{if(!quiet)toast('กำลังอ่าน '+f.name+'…');const j=await srvCall({action:'files.get',id:f.id});const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     const X=await loadXLSX();const t=planTitleOf(X,X.read(u,{type:'array'}));const pc=S.projects.find(x=>x.id===p.id)||p;
@@ -3540,7 +3549,7 @@ function repReq(p){siteOf(p);const c=reqCalc(p),R=c.R;const title=String(R.title
   const hb=!!String(R.hireMethod||'').trim(),bb=!!String(R.buyMethod||'').trim();const SJ=hb&&!bb?'<s>ซื้อ</s>/จ้าง':bb&&!hb?'ซื้อ/<s>จ้าง</s>':'ซื้อ/จ้าง';
   const sjTxt=t=>esc(t).replace('ซื้อ/จ้าง',SJ);
   const dots=(v,n=6)=>'.'.repeat(n)+esc(v||'')+'.'.repeat(n);
-  const sg=(name,pos,extra='')=>`<div class="rqsg"><div>(ลงนาม).............................................</div><div class="c">(${esc(name)||'..............................................'})</div><div>ตำแหน่ง&nbsp;&nbsp; ${esc(pos)||'..............................................'}</div>${extra}</div>`;
+  const sg=(name,pos,extra='')=>{const jk=v=>/^[A-Za-z0-9._@-]+$/.test(String(v||'').trim())?'':v;/* ตัดค่าที่เบราว์เซอร์เติมเอง (ชื่อผู้ใช้/รหัส) */name=jk(name);pos=jk(pos);return `<div class="rqsg"><div>(ลงนาม).............................................</div><div class="c">(${esc(name)||'..............................................'})</div><div>ตำแหน่ง&nbsp;&nbsp; ${esc(pos)||'..............................................'}</div>${extra}</div>`};
   const F=letterFont();
   return `<style>@media print{@page{margin-bottom:9mm;@bottom-center{content:counter(page${S.settings.thaiDigits===false?'':', thai'});font-family:"TH SarabunIT๙","Sarabun",sans-serif;font-size:16pt;vertical-align:top;padding-top:1mm}}}</style><div class="paper rq${wm()}" style="--lf:${esc(F.lf)};--ls:${F.ls}">
    <div class="rqtop"><div class="rqdoh">กรมทางหลวง<br>แบบขอ${SJ}</div><div class="rqform">พ.1-01<br>กรมทางหลวง<br>เริ่มใช้ 19 ธค.2545</div></div>
@@ -4729,7 +4738,7 @@ function repContract(p){const T=window.CONTRACT_TPL;if(!T){loadConTpl().then(()=
     if(o.i>=41&&o.i<=58){if(o.i===48)t=t.replace(/ร้อยละ\.+\(\.+\)/,'ร้อยละ ....-.... (....-....)');P(conFill(t,V),o.l,o.b);continue}
     t=t.replace(/^ข้อ ๔ \(ก\)/,'ข้อ ๔').replace(/^ข้อ ๗ \([กข]\)/,'ข้อ ๗').replace(/ข้อ ๔ \(ก\)/g,'ข้อ ๔').replace(/ข้อ ๕\.๓ \(ก\)/g,'ข้อ ๕.๓');
     if(o.i===6)t=t.replace(/\{\{SITE\|[^}]*\}\}\s*ตำบล\/แขวง\{\{TAMBON\|[^}]*\}\}\s*อำเภอ\/เขต\{\{AMPHOE\|[^}]*\}\}\s*จังหวัด\{\{PROVINCE\|[^}]*\}\}/,`ตำบล{{TAMBON|....................}} อำเภอ{{AMPHOE|....................}} จังหวัด{{PROVINCE|....................}}`).replace(/\{\{WORK\|/,' {{WORK|')+'';
-    const ST=siteOf(p);const V2=Object.assign({},V,{TAMBON:C.siteTambon||ST.tambon,AMPHOE:C.siteAmphoe||ST.amphoe,PROVINCE:C.siteProvince||ST.province||conProvince(p)});
+    const ST=siteClean(siteOf(p));const CS=siteClean({tambon:C.siteTambon,amphoe:C.siteAmphoe,province:C.siteProvince});/* ค่าที่กรอกเองต้องเป็นชื่อสถานที่ภาษาไทย/จังหวัดจริง — กันค่าที่เบราว์เซอร์เติมให้อัตโนมัติ (ชื่อผู้ใช้/รหัสผ่าน) */const V2=Object.assign({},V,{TAMBON:CS.tambon||ST.tambon,AMPHOE:CS.amphoe||ST.amphoe,PROVINCE:CS.province||ST.province||conProvince(p)||((ST.tambon||ST.amphoe)?((String((S.settings||{}).addr3||'').match(/จังหวัด\s*(\S+)/)||[])[1]||''):'')});
     if(o.i===40&&!adv){P(esc(t),0,1);continue}
     const hd=/^ข้อ [๐-๙]+ /.test(t)&&t.length<90;P((pf[o.i]||'')+conFill(t,V2),hd?0:o.l,hd||o.b)}
   const bk=(p.book&&p.book.booking)||{};const sg=anxSigner(p)||(bk.signerName?`${bk.signerName} ${bk.signerSurname||''}`.trim():'');const [w1,w2]=[C.witness1||anxWit(p)[0],C.witness2||anxWit(p)[1]];
@@ -4811,7 +4820,7 @@ function conCard(p){const C=conOf(p);const F=(k,l,ph='',cls='s3',type='text')=>`
    <div class="s12 muted" style="font-size:13px;margin-top:4px"><b>หลักประกันสัญญา</b> (จำนวนเงิน = ร้อยละ ๕ จากการ์ดเรียกลงนาม)</div>
    ${F('bondType','ประเภท',bk.secType||'หนังสือค้ำประกันของธนาคาร','s3')}${F('bondBank','ธนาคาร/สาขา','ธนาคารกรุงไทย จำกัด (มหาชน) ...','s4')}${F('bondNo','เลขที่','','s2')}${F('bondDate','ลงวันที่','','s3','date')}
    <div class="s12 muted" style="font-size:13px;margin-top:4px"><b>สถานที่ก่อสร้าง</b> · ว่าง = ใช้ค่าจากไฟล์ Excel เล่มแผน <button type="button" class="btn sm" data-siteget style="margin-left:6px">ดึงจาก Excel เล่มแผน</button></div>
-   ${F('siteTambon','ตำบล',(p.site||{}).tambon||'','s4')}${F('siteAmphoe','อำเภอ',(p.site||{}).amphoe||'','s4')}${F('siteProvince','จังหวัด',(p.site||{}).province||conProvince(p),'s4')}
+   ${F('siteTambon','ตำบล',siteClean(p.site).tambon||'','s4')}${F('siteAmphoe','อำเภอ',siteClean(p.site).amphoe||'','s4')}${F('siteProvince','จังหวัด',siteClean(p.site).province||conProvince(p),'s4')}
    <details class="s12"><summary class="muted" style="cursor:pointer;font-size:13px">เงื่อนไขอื่นในสัญญา (ค่าเริ่มต้นตามเอกสารประกวดราคา — ตรวจให้ตรงกับที่แขวงใช้)</summary><div class="grid g12" style="margin-top:8px">
     ${F('bondDays','ข้อ ๓ หาหลักประกันใหม่ภายใน (วัน)','','s3')}${F('retPct','ข้อ ๖ หักประกันผลงาน (ร้อยละ)','','s3')}${F('retMin','ข้อ ๖ ขอคืนเมื่อถูกหักไม่ต่ำกว่า (บาท)','','s3')}${F('planDays','ข้อ ๗ (ก) เสนอแผนงานภายใน (วัน)','','s3')}
     ${F('warrM','ข้อ ๘ รับประกัน + เดือน','-','s3')}${F('fixDays','ข้อ ๘ แก้ไขภายใน (วัน)','','s3')}${F('subPct','ข้อ ๙ ค่าปรับจ้างช่วง (ร้อยละ)','','s3')}${F('ctrl','ข้อ ๑๗ ค่าควบคุมงานวันละ (บาท)','-','s3')}
@@ -5457,7 +5466,7 @@ async function prepUpload(p,key,files){if(!central())return alert('แนบไ�
     const j=await srvCall({action:'files.upload',projectId:p.projectNo||p.id,label:PREP_FLABEL[key]||'',name:file.name,mime:file.type,b64});
     const pc=S.projects.find(x=>x.id===p.id)||p;const Rc=prepOf(pc);Rc[key]=(Rc[key]||[]).concat([j.file]);if(key==='planFiles')Rc.plan=true;if(PLAN_KEYS.includes(key))qualReset(pc);n++;
       /* แนบเล่มแผนใหม่ → ใช้ปริมาณ(ตามที่แสดง)/หน่วยละ/สถานที่ จากไฟล์ในเครื่องทันที ไม่ต้องดึงจาก Drive */
-      if(key==='xlsFiles'&&/\.xls[mx]?$/i.test(file.name)){try{const X=await loadXLSX();const wb=X.read(await file.arrayBuffer(),{type:'array'});const o=planUFill(pc,X,wb);const st=planSiteOf(X,wb);pc.site=Object.assign({},st||{},{src:file.name,fid:j.file.id,pu:2});if(o.why.length)toast('ใช้ข้อมูลจากเล่มแผนแล้ว '+o.m+' รายการ · ไม่ตรง '+o.why.length+' จุด (กด ⟳ ตรวจกับไฟล์เล่มแผน)')}catch(e){}}
+      if(key==='xlsFiles'&&/\.xls[mx]?$/i.test(file.name)){try{const X=await loadXLSX();const wb=X.read(await file.arrayBuffer(),{type:'array'});const o=planUFill(pc,X,wb);const st=planSiteOf(X,wb);pc.site=Object.assign({},st||{},{src:file.name,fid:j.file.id,pu:3});if(o.why.length)toast('ใช้ข้อมูลจากเล่มแผนแล้ว '+o.m+' รายการ · ไม่ตรง '+o.why.length+' จุด (กด ⟳ ตรวจกับไฟล์เล่มแผน)')}catch(e){}}
       touch(pc)}catch(e){alert(/ไม่รู้จักคำสั่ง|ตอบกลับไม่ถูกต้อง/.test(e.message)?'เซิร์ฟเวอร์ยังไม่รองรับการแนบไฟล์ — ต้องอัปเดต Code.gs และ Deploy เป็น New version':e.message)}}
   if(n)toast(`แนบแล้ว ${n} ไฟล์`);render()}
 function bindPrep(el,p){const R=prepOf(p);
