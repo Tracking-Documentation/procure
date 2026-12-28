@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">367</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">368</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='367',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='368',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -633,6 +633,7 @@ function planUFill(p,X,wb){const o={n:0,m:0,why:[]};let sm;try{sm=parseSummary(X
   PI.forEach((b,i)=>{let k=A.length===PI.length?i:-1;if(k<0){k=A.findIndex((a,j)=>!used.has(j)&&nz(a.name)===nz(b.name));if(k<0)k=A.findIndex((a,j)=>!used.has(j)&&stdSim(a.name,b.name)>=0.9)}
     const a=A[k];if(!a){o.why.push(`รายการที่ ${i+1} “${String(b.name).slice(0,30)}” ไม่พบในเล่มแผน`);return}used.add(k);
     const dq=Math.abs(num(a.qty)-num(b.qty));if(dq>0.006&&dq>Math.abs(num(a.qty))*1e-4){o.why.push(`รายการที่ ${i+1}: ปริมาณ เล่มแผน ${fQ(num(a.qty))} · ระบบ ${fQ(num(b.qty))}`);return}
+    if(a.qtyW&&b.planQ!==a.qtyW){b.planQ=a.qtyW;o.n++}
     if(a.um>0){o.m++;if(num(b.planU)!==a.um){b.planU=a.um;o.n++}}});return o}
 const siteTried=new Set();
 async function siteFromXls(p,loud){const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];
@@ -1121,14 +1122,14 @@ function pasteDialog(){const p=P();
 function summaryPick(){const f=document.createElement('input');f.type='file';f.accept='.xlsm,.xlsx,.xls';f.onchange=async()=>{const file=f.files[0];if(!file)return;toast('กำลังอ่านไฟล์…');
   try{const X=await loadXLSX();const wb=X.read(await file.arrayBuffer(),{type:'array',cellDates:true});let plan=null;try{plan=parsePlanSheet(X,wb)}catch(e){}try{const st=planSiteOf(X,wb);if(st)plan=Object.assign(plan||{},{site:st})}catch(e){}(d=>{try{d.audit=sumAudit(X,wb,d)}catch(e){d.audit={E:[],N:[]}}summaryDialog(d,file.name,plan,file)})(parseSummary(X,wb))}catch(e){alert(e.message)}};f.click()}
 function parseSummary(X,wb){const sn=wb.SheetNames.find(n=>n.replace(/\s/g,'').toUpperCase()==='SUMMARY');if(!sn)throw new Error('ไม่พบชีต SUMMARY ในไฟล์นี้');
-  const R=sheetAOA(X,wb.Sheets[sn]);const s=v=>v==null?'':String(v).trim();const n=v=>typeof v==='number'&&isFinite(v)?v:num(String(v||'').replace(/,/g,''));
+  const R=sheetAOA(X,wb.Sheets[sn]);const RW=(()=>{try{const ws=wb.Sheets[sn];const A=X.utils.sheet_to_json(ws,{header:1,raw:false,defval:''});const g=X.utils.decode_range(ws['!ref']);const pad=Array(g.s.c).fill('');return Array.from({length:g.s.r},()=>[]).concat(A.map(x=>pad.concat(x)))}catch(e){return []}})();const s=v=>v==null?'':String(v).trim();const n=v=>typeof v==='number'&&isFinite(v)?v:num(String(v||'').replace(/,/g,''));
   const isN=v=>typeof v==='number'&&isFinite(v);const items=[];let costSum=0,midSum=0,grand=0,adj=0;
-  R.forEach(r=>{const lab=s(r[12])+s(r[13]);if(/รวมเป็นเงินทั้งสิ้น/.test(lab)&&isN(r[14]))grand=r[14];else if(/รวมเป็นเงินทั้งสิ้น/.test(s(r[12]))&&isN(r[13]))grand=r[13];
+  R.forEach((r,ri)=>{const lab=s(r[12])+s(r[13]);if(/รวมเป็นเงินทั้งสิ้น/.test(lab)&&isN(r[14]))grand=r[14];else if(/รวมเป็นเงินทั้งสิ้น/.test(s(r[12]))&&isN(r[13]))grand=r[13];
     if(/ปรับยอด/.test(lab)&&isN(r[14]))adj=r[14];
     if(+r[0]!==1||!isN(r[4])||r[4]<=0||!s(r[5]))return;
     /* ราคากลางใช้คอลัมน์ “ราคาที่กำหนด” (N หน่วยละ · O เป็นเงิน) · ราคาประเมิน (L · M) เก็บไว้เทียบ */
     const qty=n(r[6]),k=isN(r[10])?r[10]:0,cost=isN(r[9])?r[9]:qty*n(r[8]),mid=isN(r[14])?r[14]:isN(r[13])?qty*r[13]:isN(r[12])?r[12]:qty*n(r[11]);
-    items.push({seq:r[4],name:s(r[5]),qty,unit:s(r[7]),cost,factor:k,mid,uc:isN(r[8])?r[8]:0,um:isN(r[13])?r[13]:isN(r[11])?r[11]:0,eu:isN(r[11])?r[11]:0,et:isN(r[12])?r[12]:0,hasCost:isN(r[8])||isN(r[9]),grp:s(r[27])||(k?'':'ไม่คิด Factor')});costSum+=cost;midSum+=mid});
+    items.push({seq:r[4],name:s(r[5]),qty,qtyW:s((RW[ri]||[])[6]).replace(/\s+/g,''),unit:s(r[7]),cost,factor:k,mid,uc:isN(r[8])?r[8]:0,um:isN(r[13])?r[13]:isN(r[11])?r[11]:0,eu:isN(r[11])?r[11]:0,et:isN(r[12])?r[12]:0,hasCost:isN(r[8])||isN(r[9]),grp:s(r[27])||(k?'':'ไม่คิด Factor')});costSum+=cost;midSum+=mid});
   const hd=[2,3,4,5].map(i=>s((R[i]||[])[4])).filter(Boolean);
   const cm=[1,2,3,4].map(i=>R[i]||[]).filter(r=>s(r[31])).map(r=>({role:s(r[29]),name:s(r[31]),position:s(r[33])}));
   if(!grand)grand=Math.round((midSum+adj)*100)/100;
@@ -1157,7 +1158,7 @@ function summaryDialog(d,fname,plan,file){const p=P();const chk=planCheck(d,plan
       if(!c){c={id:uid(),name:'งานก่อสร้าง (Factor '+k+')',kind:'construction',factor:k};p.categories.push(c)}c.factor=k;catFor.set(k,c);ci++});
     let sp=p.categories.find(c=>c.kind==='special');if(!sp&&d.items.some(x=>!x.factor)){sp={id:uid(),name:'ค่าใช้จ่ายพิเศษตามข้อกำหนด',kind:'special',factor:1};p.categories.push(sp)}
     const nw=d.items.map(x=>{const c=x.factor?catFor.get(x.factor):sp;const mo=x.factor?Math.round(x.mid*100)/100:'';
-      return {id:uid(),kind:'item',name:x.name,unit:x.unit,qty:x.qty,costTotal:x.factor?x.cost:x.mid,unitCost:x.qty?(x.factor?x.cost:x.mid)/x.qty:0,catId:c.id,midOverride:mo!==''&&Math.floor(x.cost*x.factor*100+1e-6)!==Math.round(x.mid*100)?mo:'',fixed:false,planU:x.um||''}});
+      return {id:uid(),kind:'item',name:x.name,unit:x.unit,qty:x.qty,costTotal:x.factor?x.cost:x.mid,unitCost:x.qty?(x.factor?x.cost:x.mid)/x.qty:0,catId:c.id,midOverride:mo!==''&&Math.floor(x.cost*x.factor*100+1e-6)!==Math.round(x.mid*100)?mo:'',fixed:false,planU:x.um||'',planQ:x.qtyW||''}});
     const rep=q('#smRep')?q('#smRep').checked:true;
     if(rep){const old=p.items.filter(i=>i.kind==='item');nw.forEach((x,i)=>{const e=old.length===nw.length?old[i]:old.find(e=>normName(e.name)===normName(x.name));if(e&&e.est!==''&&e.est!=null)x.est=e.est})}
     p.items=rep?nw:p.items.concat(nw);p.costMode='total';
@@ -3501,7 +3502,7 @@ function rReq(){const el=$('#v-req');if(needProject(el))return;const p=P();const
     <button class="btn sm" id="rqUseMid" type="button">ใช้ราคากลางต่อหน่วยเป็นราคาประมาณ</button><button class="btn sm" id="rqSum" type="button" title="ไฟล์คำนวณราคากลาง (.xlsm/.xlsx) ที่มีชีต SUMMARY">แนบไฟล์ราคากลาง (SUMMARY)</button><button class="btn ghost-brand sm" id="rqGoBoq" type="button">ไปหน้า BOQ ราคากลาง →</button></div>
    <div class="card-b muted" style="font-size:13.5px;padding-bottom:0">ชื่อรายการ หน่วย และจำนวน มาจากแท็บ “โครงการและ BOQ” แก้ที่ใดที่หนึ่งก็เปลี่ยนตรงกัน · กรอกเฉพาะ <b>ราคาที่สืบทราบ/ประมาณได้ ต่อหน่วย</b> ที่นี่ (ราคาก่อนทำราคากลาง)</div>
    <div class="tbl-wrap"><table class="t dash"><thead><tr><th class="n">ที่</th><th>รายการ</th><th class="un">หน่วย</th><th class="n">จำนวน</th><th class="n">ราคาประมาณ/หน่วย</th><th class="n">รวม</th><th class="n"><a href="#" id="rqGoBoq2" title="แก้ราคากลางที่หน้า BOQ ราคากลาง" style="color:inherit">ราคากลาง/หน่วย ↗</a></th></tr></thead><tbody>
-    ${c.rows.length?c.rows.map(x=>`<tr><td class="n">${x.no}</td><td style="min-width:260px">${escBr(x.it.name)}</td><td>${esc(x.it.unit)}</td><td class="n">${fmt(x.q,Math.abs(Math.round(x.q*100)/100-x.q)>1e-9?(Math.abs(Math.round(x.q*1000)/1000-x.q)>1e-9?4:3):2)}</td>
+    ${c.rows.length?c.rows.map(x=>`<tr><td class="n">${x.no}</td><td style="min-width:260px">${escBr(x.it.name)}</td><td>${esc(x.it.unit)}</td><td class="n">${(x.it.planQ?esc(x.it.planQ):fmt(x.q,2))}</td>
       <td class="n"><input class="i r" data-est="${x.it.id}" value="${x.u===null||x.auto?'':fmt(x.u)}" placeholder="${x.auto?fmt(x.u):''}" title="${x.auto?'ใช้ราคากลางต่อหน่วยอัตโนมัติ · พิมพ์ราคาเองเพื่อเปลี่ยน':''}" inputmode="decimal" style="width:140px">${x.auto?'<div class="muted" style="font-size:11.5px">ตามราคากลาง</div>':''}</td><td class="n">${x.tot===null?'<span class="muted">-</span>':fmt(x.tot)}</td><td class="n muted">${x.mid?fmt(x.mid):'-'}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">ยังไม่มีรายการ · นำเข้าไฟล์ขออนุมัติซื้อ/จ้าง หรือเพิ่มรายการในแท็บ “โครงการและ BOQ”</td></tr>`}
     </tbody><tfoot><tr><td></td><td colspan="4"><b>รวมเป็นเงิน</b>${c.missing?` <span class="pill p-nego">ยังไม่กรอกราคา ${c.missing} รายการ</span>`:''}</td><td class="n"><b>${fmt(c.sum)}</b></td><td></td></tr>
      ${R.roundTo==='budget'?`<tr><td></td><td colspan="4">ปรับยอด</td><td class="n">${fmt(c.adj)}</td><td></td></tr><tr><td></td><td colspan="4"><b>รวมเป็นเงินทั้งสิ้น</b></td><td class="n"><b>${fmt(c.grand)}</b></td><td></td></tr>`:''}</tfoot></table></div></div>
@@ -3556,7 +3557,7 @@ function repReq(p){siteOf(p);const c=reqCalc(p),R=c.R;const title=String(R.title
    <table class="pt rqt"><thead><tr><th rowspan="2" style="width:9mm">ลำดับ<br>ที่</th><th rowspan="2" style="width:16mm">จำนวน</th><th rowspan="2" class="un" style="width:13mm">หน่วย</th><th rowspan="2">รายการ</th><th colspan="2">ราคาครั้งหลังสุด</th><th colspan="2">ราคาที่สืบทราบ/ประมาณได้</th></tr>
     <tr><th style="width:15mm">ว.ด.ป.</th><th style="width:16mm">หน่วยละ</th><th style="width:21mm">หน่วยละ</th><th style="width:26mm">รวม</th></tr></thead><tbody>
     ${title.map((t,i)=>`<tr><td></td><td></td><td></td><td>${esc(t)}</td><td class="ct">${i?'':esc(R.lastPrice)}</td><td></td><td></td><td></td></tr>`).join('')}
-    ${c.rows.map(x=>`<tr><td class="ct">${x.no}</td><td class="n">${fmt(x.q,Math.abs(Math.round(x.q*100)/100-x.q)>1e-9?(Math.abs(Math.round(x.q*1000)/1000-x.q)>1e-9?4:3):2)}</td><td class="ct un">${esc(x.it.unit)}</td><td>${escBr(x.it.name)}</td><td></td><td></td><td class="n">${x.u===null?'':fmt(x.u)}</td><td class="n">${x.tot===null?'':fmt(x.tot)}</td></tr>`).join('')}
+    ${c.rows.map(x=>`<tr><td class="ct">${x.no}</td><td class="n">${(x.it.planQ?esc(x.it.planQ):fmt(x.q,2))}</td><td class="ct un">${esc(x.it.unit)}</td><td>${escBr(x.it.name)}</td><td></td><td></td><td class="n">${x.u===null?'':fmt(x.u)}</td><td class="n">${x.tot===null?'':fmt(x.tot)}</td></tr>`).join('')}
     <tr class="tot"><td></td><td></td><td></td><td>รวมเป็นเงิน</td><td></td><td></td><td></td><td class="n">${fmt(c.sum)}</td></tr>
     ${R.roundTo==='budget'?`<tr><td></td><td></td><td></td><td>ปรับยอด</td><td></td><td></td><td></td><td class="n">${fmt(c.adj)}</td></tr><tr class="tot"><td></td><td></td><td></td><td>รวมเป็นเงินทั้งสิ้น</td><td></td><td></td><td></td><td class="n">${fmt(c.grand)}</td></tr>`:''}
    </tbody></table>
@@ -5454,7 +5455,10 @@ async function prepUpload(p,key,files){if(!central())return alert('แนบไ�
   for(const file of files){try{if(file.size>10*1024*1024)throw new Error(file.name+' ใหญ่เกิน 10 MB');toast(`กำลังอัปโหลด ${file.name}…`);
     const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=no;r.readAsDataURL(file)});
     const j=await srvCall({action:'files.upload',projectId:p.projectNo||p.id,label:PREP_FLABEL[key]||'',name:file.name,mime:file.type,b64});
-    const pc=S.projects.find(x=>x.id===p.id)||p;const Rc=prepOf(pc);Rc[key]=(Rc[key]||[]).concat([j.file]);if(key==='planFiles')Rc.plan=true;if(PLAN_KEYS.includes(key))qualReset(pc);n++;touch(pc)}catch(e){alert(/ไม่รู้จักคำสั่ง|ตอบกลับไม่ถูกต้อง/.test(e.message)?'เซิร์ฟเวอร์ยังไม่รองรับการแนบไฟล์ — ต้องอัปเดต Code.gs และ Deploy เป็น New version':e.message)}}
+    const pc=S.projects.find(x=>x.id===p.id)||p;const Rc=prepOf(pc);Rc[key]=(Rc[key]||[]).concat([j.file]);if(key==='planFiles')Rc.plan=true;if(PLAN_KEYS.includes(key))qualReset(pc);n++;
+      /* แนบเล่มแผนใหม่ → ใช้ปริมาณ(ตามที่แสดง)/หน่วยละ/สถานที่ จากไฟล์ในเครื่องทันที ไม่ต้องดึงจาก Drive */
+      if(key==='xlsFiles'&&/\.xls[mx]?$/i.test(file.name)){try{const X=await loadXLSX();const wb=X.read(await file.arrayBuffer(),{type:'array'});const o=planUFill(pc,X,wb);const st=planSiteOf(X,wb);pc.site=Object.assign({},st||{},{src:file.name,fid:j.file.id,pu:2});if(o.why.length)toast('ใช้ข้อมูลจากเล่มแผนแล้ว '+o.m+' รายการ · ไม่ตรง '+o.why.length+' จุด (กด ⟳ ตรวจกับไฟล์เล่มแผน)')}catch(e){}}
+      touch(pc)}catch(e){alert(/ไม่รู้จักคำสั่ง|ตอบกลับไม่ถูกต้อง/.test(e.message)?'เซิร์ฟเวอร์ยังไม่รองรับการแนบไฟล์ — ต้องอัปเดต Code.gs และ Deploy เป็น New version':e.message)}}
   if(n)toast(`แนบแล้ว ${n} ไฟล์`);render()}
 function bindPrep(el,p){const R=prepOf(p);
   $$('[data-xup]',el).forEach(b=>b.onclick=()=>summaryPick());
