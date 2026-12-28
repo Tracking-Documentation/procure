@@ -493,7 +493,7 @@ body.exec .hdr{padding-bottom:12px}
   <section class="view" id="v-legal" hidden></section>
   <section class="view" id="v-manual" hidden></section>
   <section class="view" id="v-set" hidden></section>
-  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">363</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
+  <div class="foot no-print"><div><a href="privacy.html" target="_blank" rel="noopener" style="color:inherit">การคุ้มครองข้อมูลส่วนบุคคล</a> · Developed by Miss Narama Woraklan (Version <span id="appVer">364</span> · <span id="appDate">28 ธ.ค. 2569</span>)</div><div style="margin-top:4px;font-size:12px;line-height:1.6">© 2026 Narama Woraklan · ระบบนี้เป็นทรัพย์สินทางปัญญาของผู้พัฒนา ได้รับความคุ้มครองตามพระราชบัญญัติลิขสิทธิ์ พ.ศ. 2537 · สงวนลิขสิทธิ์ ห้ามทำซ้ำ ดัดแปลง เผยแพร่ หรือนำไปใช้ในเชิงพาณิชย์ ไม่ว่าทั้งหมดหรือบางส่วน โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร<br>This system is the intellectual property of its developer, protected under the Thai Copyright Act B.E. 2537 (1994). All rights reserved. No reproduction, modification, distribution or commercial use, in whole or in part, without prior written permission.</div><div style="margin-top:4px;font-size:12px">ข้อมูลโครงการเก็บในระบบกลาง ใช้ร่วมกันทุกเครื่องที่เข้าสู่ระบบ · ควรสำรองข้อมูลเป็นไฟล์เป็นระยะจากหน้า "ตั้งค่า"</div></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div id="modalRoot"></div>
@@ -557,7 +557,7 @@ const ICON={
 };
 
 /* ================= state ================= */
-const APP_VER='363',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
+const APP_VER='364',APP_DATE='28 ธ.ค. 2569';/* อัปเดตพร้อม sw.js ทุกครั้งที่ออกเวอร์ชันใหม่ */
 const LS='boqNego.v1';
 let syncing=false,syncAgain=false,syncT=null,syncErr='';
 /* ใส่ URL /exec ของเซิร์ฟเวอร์กลางตรงนี้ เพื่อให้ทุกเครื่องที่เปิดแอปต้องเข้าสู่ระบบ (ว่าง = ใช้ค่าที่ตั้งในเครื่อง หรือจากลิงก์ ?server=) */
@@ -635,8 +635,8 @@ async function siteFromXls(p,loud){const f=(prepOf(p).xlsFiles||[]).slice(-1)[0]
   if(!loud&&siteTried.has(p.id+'|'+f.id))return;siteTried.add(p.id+'|'+f.id);
   try{if(loud)toast('กำลังอ่าน '+f.name+'…');const j=await srvCall({action:'files.get',id:f.id});if(!j||!j.b64)throw new Error('ดาวน์โหลดไฟล์ '+f.name+' ไม่สำเร็จ');
     const bin=atob(j.b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-    const X=await loadXLSX();const wb=X.read(u,{type:'array'});const st=planSiteOf(X,wb);const pc=S.projects.find(x=>x.id===p.id)||p;planUFill(pc,X,wb);
-    pc.site=Object.assign({},st||{},{src:f.name,fid:f.id,pu:1});touch(pc);if(loud||tab==='report')render();
+    const X=await loadXLSX();const wb=X.read(u,{type:'array'});const st=planSiteOf(X,wb);const pc=S.projects.find(x=>x.id===p.id)||p;const nPU=planUFill(pc,X,wb);
+    pc.site=Object.assign({},st||{},{src:f.name,fid:f.id,pu:1});touch(pc);if(loud||tab==='report'||nPU)render();
     if(loud){if(st)toast('ดึงสถานที่จาก Excel แล้ว: ต.'+(st.tambon||'-')+' อ.'+(st.amphoe||'-')+' จ.'+(st.province||'-'));else alert('ไม่พบ “พื้นที่ตำบล / พื้นที่อำเภอ / พื้นที่จังหวัด” ในไฟล์ '+f.name+' — กรอกในช่องสถานที่ก่อสร้างของสัญญาได้เลย')}}
   catch(e){if(loud)alert(e.message)}}
 function siteOf(p){const st=p.site||{};const f=(prepOf(p).xlsFiles||[]).slice(-1)[0];if(f&&(st.fid!==f.id||!st.pu))siteFromXls(p);return st}
@@ -744,7 +744,7 @@ function midOf(p,it){ // satang
 function hasTotal(it){return it.costTotal!==null&&it.costTotal!==undefined&&it.costTotal!==''}
 function costBase(it){return hasTotal(it)?num(it.costTotal):num(it.qty)*num(it.unitCost)} // baht
 function costOf(it){return Math.round(costBase(it)*100)}
-function midMismatch(p,it){if(!(it.midOverride!==''&&it.midOverride!=null&&String(it.midOverride).trim()!==''))return false;const f=num(catOf(p,it.catId).factor)||0;const calc=costBase(it)*f,ov=num(it.midOverride);return calc>0&&Math.abs(calc-ov)/ov>0.005}
+function midMismatch(p,it){if(!(it.midOverride!==''&&it.midOverride!=null&&String(it.midOverride).trim()!==''))return false;const f=num(catOf(p,it.catId).factor)||0;const calc=costBase(it)*f,ov=num(it.midOverride);/* ตรงกับเล่มแผน (ราคาที่กำหนด หน่วยละ × ปริมาณ) → ไม่ต้องเตือน เช่น ป้ายจราจรที่ใช้ราคาที่กำหนด ไม่ใช่ต้นทุน × Factor */if(num(it.planU)>0&&Math.abs(r2(num(it.planU)*num(it.qty))-ov)<=0.02)return false;return calc>0&&Math.abs(calc-ov)/ov>0.005}
 function eqMigrate(){let n=0;(S.projects||[]).forEach(p=>{if(p.equipReduce===undefined&&(p.status==='ลงนามสัญญาแล้ว'||p.contractNo)&&p.items&&p.items.some(i=>i.kind==='item'&&catOf(p,i.catId).kind==='equipment')){p.equipReduce=false;n++}});return n}
 function eqRed(p){return !!p&&p.equipReduce!==false} // ครุภัณฑ์ปรับลดได้ตาม ว 651 · false เฉพาะโครงการที่ลงนามสัญญาไปแล้วก่อนปรับปรุง (คงตัวเลขเดิม)
 function isFixed(p,it){const k=catOf(p,it.catId).kind;return k==='special'||(k==='equipment'&&!eqRed(p))||!!it.fixed}
@@ -1008,7 +1008,7 @@ function rCats(){const p=P();const b=$('#catBody');
   b.onchange=e=>{if(e.target.dataset.c==='factor')e.target.value=fmt(num(e.target.value),4)};
   b.onclick=e=>{if(!e.target.closest('[data-cdel]'))return;const id=e.target.closest('[data-cid]').dataset.cid;if(p.items.some(i=>i.catId===id&&i.kind==='item')){toast('ยังมีรายการในหมวดนี้ ย้ายหรือลบรายการก่อน');return}p.categories=p.categories.filter(c=>c.id!==id);touch(p);rCats();rBoq()};
 }
-function rBoq(){const p=P();const b=$('#boqBody');let n=0;
+function rBoq(){const p=P();siteOf(p);const b=$('#boqBody');let n=0;
   const catOpts=sel=>p.categories.map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.name)}</option>`).join('');
   const acts=`<button class="icon-btn" data-mv="-1" type="button" title="เลื่อนขึ้น">${ICON.up}</button><button class="icon-btn" data-mv="1" type="button" title="เลื่อนลง">${ICON.down}</button><button class="icon-btn del" data-rm type="button" title="ลบ">${ICON.x}</button>`;
   b.innerHTML=p.items.length?p.items.map(it=>{
